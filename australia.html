@@ -1,0 +1,214 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study in Australia - Universities & Programs</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="map" patternUnits="userSpaceOnUse" width="1200" height="600"><rect width="1200" height="600" fill="%23e8f4f8"/><g stroke="%23b3d9e6" stroke-width="0.5" fill="none"><path d="M100,150 Q150,100 200,150"/><path d="M300,200 L350,180 L380,220"/><path d="M500,100 Q550,120 600,100"/><path d="M800,200 L850,150 L900,180"/><path d="M150,400 Q200,380 250,400"/><path d="M400,450 L450,430 L480,470"/><path d="M700,350 Q750,370 800,350"/><path d="M1000,400 L1050,350 L1100,380"/></g><text x="150" y="80" font-size="8" fill="%23666" opacity="0.3">WORLD MAP</text></pattern></defs><rect width="1200" height="600" fill="%23d4e8f0"/><use href="%23map"/></svg>') center/cover;
+            background-attachment: fixed;
+        }
+        .navbar { background: #1f2937; color: white; padding: 15px 0; position: sticky; top: 0; z-index: 100; }
+        .nav-container { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; padding: 0 20px; }
+        .logo { font-size: 24px; font-weight: bold; text-decoration: none; color: white; }
+        .nav-menu { list-style: none; display: flex; gap: 20px; }
+        .nav-menu a { color: white; text-decoration: none; font-size: 14px; }
+        .nav-menu a:hover { color: #fbbf24; }
+        .course-header { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: white; padding: 40px 20px; text-align: center; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); }
+        .course-header h1 { font-size: 44px; }
+        .course-header .flag { font-size: 50px; margin-right: 15px; }
+        .main-container { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 250px 1fr; gap: 0; }
+        .sidebar { background: white; border-right: 1px solid #e5e7eb; position: sticky; top: 72px; height: calc(100vh - 72px); overflow-y: auto; padding: 20px 0; }
+        .sidebar h3 { padding: 0 15px 15px; font-size: 12px; color: #666; text-transform: uppercase; font-weight: 600; }
+        .state-nav { list-style: none; }
+        .state-nav > li > a { display: block; padding: 12px 15px; color: #374151; text-decoration: none; font-size: 13px; border-left: 4px solid transparent; cursor: pointer; user-select: none; }
+        .state-nav > li > a:hover { background: #f9f9f9; color: #f59e0b; }
+        .state-nav > li > a.active { background: #fffbeb; color: #f59e0b; border-left: 4px solid #f59e0b; font-weight: 600; }
+        .uni-submenu { list-style: none; display: none; background: #fafafa; border-top: 1px solid #e5e7eb; }
+        .uni-submenu.show { display: block; }
+        .uni-submenu li a { display: block; padding: 10px 30px; color: #666; text-decoration: none; font-size: 12px; border-left: 4px solid transparent; }
+        .uni-submenu li a:hover { background: #f0f0f0; color: #f59e0b; }
+        .uni-submenu li a.active { background: #fffbeb; color: #f59e0b; border-left: 4px solid #f59e0b; font-weight: 600; }
+        .content-area { background: white; padding: 40px; overflow-y: auto; }
+        .state-view { display: none; }
+        .state-view.active { display: block; animation: fadeIn 0.3s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .universities-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 20px; margin: 30px 0; }
+        .uni-card { background: #f9fafb; border: 2px solid #e5e7eb; border-radius: 8px; padding: 20px; text-align: center; cursor: pointer; transition: all 0.3s; }
+        .uni-card:hover { border-color: #f59e0b; box-shadow: 0 4px 12px rgba(245, 158, 11, 0.15); transform: translateY(-4px); }
+        .uni-logo { font-size: 48px; margin: 10px 0; }
+        .uni-name { font-size: 14px; font-weight: 600; color: #1f2937; margin: 10px 0; }
+        .program-view { margin-top: 40px; border-top: 3px solid #f59e0b; padding-top: 30px; }
+        .program-view h2 { color: #1f2937; margin-bottom: 20px; font-size: 28px; }
+        .programs-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .program-card { background: #fffbeb; border: 2px solid #f59e0b; border-radius: 8px; padding: 25px; }
+        .program-type { font-size: 18px; font-weight: 700; color: #b45309; margin-bottom: 15px; }
+        .program-detail { margin: 12px 0; }
+        .program-label { font-weight: 600; color: #1f2937; }
+        .program-value { color: #666; font-size: 14px; margin-top: 4px; }
+        .back-btn { display: inline-block; margin-bottom: 20px; padding: 10px 20px; background: #f59e0b; color: white; border-radius: 6px; text-decoration: none; font-weight: 600; cursor: pointer; border: none; }
+        .back-btn:hover { background: #d97706; }
+        footer { background: #1f2937; color: white; padding: 30px 20px; text-align: center; }
+        @media (max-width: 768px) { .main-container { grid-template-columns: 1fr; } .sidebar { position: relative; height: auto; } .universities-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); } }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">ðŸŒ Education</a>
+        <ul class="nav-menu"><li><a href="countries.html">Countries</a></li></ul>
+    </div>
+</nav>
+
+<div class="course-header">
+    <span class="flag">ðŸ‡¦ðŸ‡º</span>
+    <h1>Study in Australia</h1>
+    <p>Explore Universities Across Australian States</p>
+</div>
+
+<div class="main-container">
+    <aside class="sidebar">
+        <h3>ðŸ“ States</h3>
+        <ul class="state-nav" id="stateNav">
+            <li><a href="#" class="state-link active" data-state="newsouthwales">NSW</a>
+                <ul class="uni-submenu show" id="sub-newsouthwales"></ul>
+            </li>
+            <li><a href="#" class="state-link" data-state="victoria">Victoria</a>
+                <ul class="uni-submenu" id="sub-victoria"></ul>
+            </li>
+            <li><a href="#" class="state-link" data-state="queensland">Queensland</a>
+                <ul class="uni-submenu" id="sub-queensland"></ul>
+            </li>
+            <li><a href="#" class="state-link" data-state="southaustralia">South Australia</a>
+                <ul class="uni-submenu" id="sub-southaustralia"></ul>
+            </li>
+        </ul>
+    </aside>
+
+    <main class="content-area">
+        <button class="back-btn" onclick="window.location.href='countries.html'">â† Back</button>
+
+        <div id="newsouthwales" class="state-view active">
+            <h2>New South Wales Universities</h2>
+            <p>Top universities in NSW</p>
+            <div class="universities-grid" id="nsw-unis"></div>
+        </div>
+
+        <div id="victoria" class="state-view">
+            <h2>Victoria Universities</h2>
+            <p>Leading institutions in Victoria</p>
+            <div class="universities-grid" id="vic-unis"></div>
+        </div>
+
+        <div id="queensland" class="state-view">
+            <h2>Queensland Universities</h2>
+            <p>Quality education in Queensland</p>
+            <div class="universities-grid" id="qld-unis"></div>
+        </div>
+
+        <div id="southaustralia" class="state-view">
+            <h2>South Australia Universities</h2>
+            <p>Excellent institutions in South Australia</p>
+            <div class="universities-grid" id="sa-unis"></div>
+        </div>
+
+        <div id="programView" class="program-view" style="display: none;">
+            <button class="back-btn" id="backBtn">â† Back to Universities</button>
+            <h2 id="uniNameHeader"></h2>
+            <div id="programsContainer" class="programs-container"></div>
+        </div>
+    </main>
+</div>
+
+<footer><p>&copy; 2025 Abroad Education Hub</p></footer>
+
+<script>
+const universities = {
+    newsouthwales: [
+        { name: 'University of Sydney', logo: 'ðŸ›ï¸', shortName: 'usydney' },
+        { name: 'UNSW Sydney', logo: 'ðŸŽ“', shortName: 'unsw' },
+        { name: 'Macquarie University', logo: 'ðŸ“š', shortName: 'mqu' }
+    ],
+    victoria: [
+        { name: 'University of Melbourne', logo: 'ðŸ‘‘', shortName: 'umelb' },
+        { name: 'Monash University', logo: 'ðŸ”¬', shortName: 'monash' },
+        { name: 'RMIT University', logo: 'âš™ï¸', shortName: 'rmit' }
+    ],
+    queensland: [
+        { name: 'University of Queensland', logo: 'ðŸ†', shortName: 'uq' },
+        { name: 'Queensland University of Technology', logo: 'ðŸš€', shortName: 'qut' }
+    ],
+    southaustralia: [
+        { name: 'University of Adelaide', logo: 'ðŸŒ³', shortName: 'adelaide' },
+        { name: 'Flinders University', logo: 'ðŸŒŠ', shortName: 'flinders' }
+    ]
+};
+
+const programs = {
+    usydney: { name: 'University of Sydney', logo: 'ðŸ›ï¸', bachelor: { duration: '3 years', tuition: 'AUD 20,000-45,000/year', gpa: '3.7+', sat: '1350+', toefl: '100+', deadline: 'September 30' }, master: { duration: '1-2 years', tuition: 'AUD 20,000-45,000/year', gpa: '3.3+', gre: '310+', toefl: '100+', deadline: 'September 30' }, phd: { duration: '3-4 years', tuition: 'Partially Funded', gpa: '3.5+', gre: '320+', toefl: '100+', deadline: 'August 31' } },
+    unsw: { name: 'UNSW Sydney', logo: 'ðŸŽ“', bachelor: { duration: '3-4 years', tuition: 'AUD 22,000-48,000/year', gpa: '3.8+', sat: '1400+', toefl: '100+', deadline: 'September 30' }, master: { duration: '1-2 years', tuition: 'AUD 22,000-48,000/year', gpa: '3.4+', gre: '315+', toefl: '100+', deadline: 'September 30' }, phd: { duration: '3-4 years', tuition: 'Fully Funded', gpa: '3.6+', gre: '330+', toefl: '100+', deadline: 'August 31' } },
+    mqu: { name: 'Macquarie University', logo: 'ðŸ“š', bachelor: { duration: '3 years', tuition: 'AUD 18,000-42,000/year', gpa: '3.5+', sat: '1250+', toefl: '90+', deadline: 'October 31' }, master: { duration: '1-2 years', tuition: 'AUD 18,000-42,000/year', gpa: '3.0+', gre: '300+', toefl: '90+', deadline: 'October 31' }, phd: { duration: '3-4 years', tuition: 'Partially Funded', gpa: '3.4+', gre: '310+', toefl: '90+', deadline: 'September 30' } },
+    umelb: { name: 'University of Melbourne', logo: 'ðŸ‘‘', bachelor: { duration: '3 years', tuition: 'AUD 21,000-46,000/year', gpa: '3.85+', sat: '1450+', toefl: '100+', deadline: 'September 30' }, master: { duration: '1-2 years', tuition: 'AUD 21,000-46,000/year', gpa: '3.5+', gre: '320+', toefl: '100+', deadline: 'September 30' }, phd: { duration: '3-4 years', tuition: 'Fully Funded', gpa: '3.6+', gre: '330+', toefl: '100+', deadline: 'August 31' } },
+    monash: { name: 'Monash University', logo: 'ðŸ”¬', bachelor: { duration: '3 years', tuition: 'AUD 19,000-44,000/year', gpa: '3.6+', sat: '1300+', toefl: '90+', deadline: 'October 31' }, master: { duration: '1-2 years', tuition: 'AUD 19,000-44,000/year', gpa: '3.2+', gre: '305+', toefl: '90+', deadline: 'October 31' }, phd: { duration: '3-4 years', tuition: 'Partially Funded', gpa: '3.4+', gre: '315+', toefl: '90+', deadline: 'September 30' } },
+    rmit: { name: 'RMIT University', logo: 'âš™ï¸', bachelor: { duration: '3-4 years', tuition: 'AUD 18,000-40,000/year', gpa: '3.4+', sat: '1200+', toefl: '80+', deadline: 'November 30' }, master: { duration: '1-2 years', tuition: 'AUD 18,000-40,000/year', gpa: '2.9+', gre: '290+', toefl: '80+', deadline: 'November 30' }, phd: { duration: '3-4 years', tuition: 'Partially Funded', gpa: '3.2+', gre: '300+', toefl: '80+', deadline: 'October 31' } },
+    uq: { name: 'University of Queensland', logo: 'ðŸ†', bachelor: { duration: '3 years', tuition: 'AUD 20,000-43,000/year', gpa: '3.7+', sat: '1350+', toefl: '100+', deadline: 'September 30' }, master: { duration: '1-2 years', tuition: 'AUD 20,000-43,000/year', gpa: '3.3+', gre: '310+', toefl: '100+', deadline: 'September 30' }, phd: { duration: '3-4 years', tuition: 'Partially Funded', gpa: '3.5+', gre: '320+', toefl: '100+', deadline: 'August 31' } },
+    qut: { name: 'QUT', logo: 'ðŸš€', bachelor: { duration: '3-4 years', tuition: 'AUD 17,000-38,000/year', gpa: '3.4+', sat: '1200+', toefl: '80+', deadline: 'October 31' }, master: { duration: '1-2 years', tuition: 'AUD 17,000-38,000/year', gpa: '2.8+', gre: '280+', toefl: '80+', deadline: 'October 31' }, phd: { duration: '3-4 years', tuition: 'Partially Funded', gpa: '3.2+', gre: '295+', toefl: '80+', deadline: 'September 30' } },
+    adelaide: { name: 'University of Adelaide', logo: 'ðŸŒ³', bachelor: { duration: '3 years', tuition: 'AUD 19,000-41,000/year', gpa: '3.5+', sat: '1250+', toefl: '90+', deadline: 'October 31' }, master: { duration: '1-2 years', tuition: 'AUD 19,000-41,000/year', gpa: '3.0+', gre: '300+', toefl: '90+', deadline: 'October 31' }, phd: { duration: '3-4 years', tuition: 'Partially Funded', gpa: '3.3+', gre: '310+', toefl: '90+', deadline: 'September 30' } },
+    flinders: { name: 'Flinders University', logo: 'ðŸŒŠ', bachelor: { duration: '3 years', tuition: 'AUD 16,000-36,000/year', gpa: '3.2+', sat: '1100+', toefl: '80+', deadline: 'November 30' }, master: { duration: '1-2 years', tuition: 'AUD 16,000-36,000/year', gpa: '2.7+', gre: '270+', toefl: '80+', deadline: 'November 30' }, phd: { duration: '3-4 years', tuition: 'Partially Funded', gpa: '3.0+', gre: '285+', toefl: '80+', deadline: 'October 31' } }
+};
+
+function renderUniversities(state) {
+    const unis = universities[state];
+    const shortMap = { newsouthwales: 'nsw', victoria: 'vic', queensland: 'qld', southaustralia: 'sa' };
+    const container = document.getElementById(`${shortMap[state]}-unis`);
+    container.innerHTML = '';
+    unis.forEach(uni => {
+        const card = document.createElement('div');
+        card.className = 'uni-card';
+        card.innerHTML = `<div class="uni-logo">${uni.logo}</div><div class="uni-name">${uni.name}</div>`;
+        card.onclick = () => showPrograms(uni.shortName);
+        container.appendChild(card);
+    });
+}
+
+function showPrograms(uniKey) {
+    const prog = programs[uniKey];
+    document.getElementById('uniNameHeader').textContent = prog.name + ' - Programs';
+    let html = `<div class="program-card"><div class="program-type">ðŸŽ“ Bachelor's Degree</div><div class="program-detail"><div class="program-label">Duration</div><div class="program-value">${prog.bachelor.duration}</div></div><div class="program-detail"><div class="program-label">Tuition</div><div class="program-value">${prog.bachelor.tuition}</div></div><div class="program-detail"><div class="program-label">Min GPA</div><div class="program-value">${prog.bachelor.gpa}</div></div><div class="program-detail"><div class="program-label">SAT Score</div><div class="program-value">${prog.bachelor.sat}</div></div><div class="program-detail"><div class="program-label">TOEFL</div><div class="program-value">${prog.bachelor.toefl}</div></div><div class="program-detail"><div class="program-label">Deadline</div><div class="program-value">${prog.bachelor.deadline}</div></div></div>`;
+    html += `<div class="program-card"><div class="program-type">ðŸ“– Master's Degree</div><div class="program-detail"><div class="program-label">Duration</div><div class="program-value">${prog.master.duration}</div></div><div class="program-detail"><div class="program-label">Tuition</div><div class="program-value">${prog.master.tuition}</div></div><div class="program-detail"><div class="program-label">Min GPA</div><div class="program-value">${prog.master.gpa}</div></div><div class="program-detail"><div class="program-label">GRE Score</div><div class="program-value">${prog.master.gre}</div></div><div class="program-detail"><div class="program-label">TOEFL</div><div class="program-value">${prog.master.toefl}</div></div><div class="program-detail"><div class="program-label">Deadline</div><div class="program-value">${prog.master.deadline}</div></div></div>`;
+    html += `<div class="program-card"><div class="program-type">ðŸ”¬ PhD</div><div class="program-detail"><div class="program-label">Duration</div><div class="program-value">${prog.phd.duration}</div></div><div class="program-detail"><div class="program-label">Tuition</div><div class="program-value">${prog.phd.tuition}</div></div><div class="program-detail"><div class="program-label">Min GPA</div><div class="program-value">${prog.phd.gpa}</div></div><div class="program-detail"><div class="program-label">GRE Score</div><div class="program-value">${prog.phd.gre}</div></div><div class="program-detail"><div class="program-label">TOEFL</div><div class="program-value">${prog.phd.toefl}</div></div><div class="program-detail"><div class="program-label">Deadline</div><div class="program-value">${prog.phd.deadline}</div></div></div>`;
+    document.getElementById('programsContainer').innerHTML = html;
+    document.getElementById('programView').style.display = 'block';
+    document.querySelectorAll('.state-view').forEach(v => v.style.display = 'none');
+}
+
+document.querySelectorAll('.state-link').forEach(link => {
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        const state = link.getAttribute('data-state');
+        document.querySelectorAll('.state-link').forEach(l => l.classList.remove('active'));
+        document.querySelectorAll('.uni-submenu').forEach(m => m.classList.remove('show'));
+        link.classList.add('active');
+        document.getElementById(`sub-${state}`).classList.add('show');
+        renderUniversities(state);
+        document.querySelectorAll('.state-view').forEach(v => v.style.display = 'none');
+        document.getElementById(state).style.display = 'block';
+        document.getElementById('programView').style.display = 'none';
+    });
+});
+
+document.getElementById('backBtn').addEventListener('click', () => {
+    document.getElementById('programView').style.display = 'none';
+    document.querySelector('.state-view.active').style.display = 'block';
+});
+
+renderUniversities('newsouthwales');
+</script>
+</body>
+</html>
+
+

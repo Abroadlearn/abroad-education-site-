@@ -1,0 +1,927 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn JavaScript programming - complete guide with interactive lessons and examples.">
+    <title>Learn JavaScript - Complete Programming Tutorial</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="map" patternUnits="userSpaceOnUse" width="1200" height="600"><rect width="1200" height="600" fill="%23e8f4f8"/><g stroke="%23b3d9e6" stroke-width="0.5" fill="none"><path d="M100,150 Q150,100 200,150"/><path d="M300,200 L350,180 L380,220"/><path d="M500,100 Q550,120 600,100"/><path d="M800,200 L850,150 L900,180"/><path d="M150,400 Q200,380 250,400"/><path d="M400,450 L450,430 L480,470"/><path d="M700,350 Q750,370 800,350"/><path d="M1000,400 L1050,350 L1100,380"/></g><text x="150" y="80" font-size="8" fill="%23666" opacity="0.3">WORLD MAP</text></pattern></defs><rect width="1200" height="600" fill="%23d4e8f0"/><use href="%23map"/></svg>') center/cover;
+            background-attachment: fixed;
+            line-height: 1.6;
+        }
+        
+        .navbar { 
+            background: #1f2937; 
+            color: white; 
+            padding: 15px 0; 
+            position: sticky; 
+            top: 0; 
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container { 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 0 20px; 
+        }
+        
+        .logo { 
+            font-size: 24px; 
+            font-weight: bold; 
+            color: #fff; 
+            text-decoration: none; 
+        }
+        
+        .nav-menu { 
+            list-style: none; 
+            display: flex; 
+            gap: 30px; 
+            margin: 0; 
+            padding: 0; 
+            flex-wrap: wrap; 
+        }
+        
+        .nav-menu a { 
+            color: white; 
+            text-decoration: none; 
+            transition: color 0.3s; 
+            font-size: 14px;
+        }
+        
+        .nav-menu a:hover { color: #fbbf24; }
+        
+        .course-header {
+            background: linear-gradient(135deg, #f7df1e 0%, #000000 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .course-header h1 { 
+            font-size: 44px; 
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .course-header .flag {
+            font-size: 50px;
+            display: inline-block;
+            margin-right: 15px;
+        }
+        
+        .course-header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+        
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 0;
+            min-height: calc(100vh - 200px);
+        }
+        
+        .sidebar {
+            background: white;
+            border-right: 1px solid #e5e7eb;
+            overflow-y: auto;
+            position: sticky;
+            top: 72px;
+            height: calc(100vh - 72px);
+            padding-top: 20px;
+        }
+        
+        .sidebar h3 {
+            padding: 0 15px 15px;
+            font-size: 14px;
+            color: #6b7280;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .topic-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .topic-nav li {
+            margin: 0;
+        }
+        
+        .topic-nav a {
+            display: block;
+            padding: 12px 15px;
+            color: #374151;
+            text-decoration: none;
+            font-size: 13px;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+        
+        .topic-nav a:hover {
+            background: #f9fafb;
+            color: #f59e0b;
+        }
+        
+        .topic-nav a.active {
+            background: #fffbeb;
+            color: #f59e0b;
+            border-left-color: #f59e0b;
+            font-weight: 600;
+        }
+        
+        .content-area {
+            background: white;
+            padding: 40px;
+            overflow-y: auto;
+        }
+        
+        .topic-content {
+            display: none;
+        }
+        
+        .topic-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .topic-header {
+            margin-bottom: 30px;
+            border-bottom: 3px solid #f7df1e;
+            padding-bottom: 20px;
+        }
+        
+        .topic-header h2 {
+            font-size: 32px;
+            color: #1f2937;
+            margin-bottom: 10px;
+        }
+        
+        .topic-header p {
+            color: #6b7280;
+            font-size: 15px;
+        }
+        
+        .explanation {
+            margin-bottom: 30px;
+        }
+        
+        .explanation h3 {
+            color: #1f2937;
+            font-size: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .explanation p {
+            color: #4b5563;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+        
+        .example-box {
+            background: #f9fafb;
+            padding: 20px;
+            border-left: 4px solid #f7df1e;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .example-box h4 {
+            color: #1f2937;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .code-block {
+            background: #1f2937;
+            color: #e5e7eb;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        
+        .code-block .keyword { color: #c586c0; }
+        .code-block .string { color: #ce9178; }
+        .code-block .function { color: #dcdcaa; }
+        .code-block .comment { color: #6a9955; }
+        
+        .output-box {
+            background: #f0fdf4;
+            padding: 15px;
+            border-left: 4px solid #10b981;
+            border-radius: 4px;
+            color: #065f46;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+        
+        .download-section {
+            margin-top: 40px;
+            padding: 20px;
+            background: #fef3c7;
+            border-radius: 8px;
+            border: 2px solid #f59e0b;
+        }
+        
+        .download-section h4 {
+            color: #1f2937;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background: #f59e0b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .download-btn:hover {
+            background: #d97706;
+        }
+        
+        .download-btn.alt {
+            background: #1f2937;
+            color: white;
+        }
+        
+        .download-btn.alt:hover {
+            background: #111827;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: #f7df1e;
+            color: #1f2937;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: #f4c430;
+        }
+        
+        footer {
+            background: #1f2937;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: relative;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid #e5e7eb;
+                padding-bottom: 10px;
+            }
+            
+            .topic-nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+                padding: 10px;
+            }
+            
+            .topic-nav li {
+                flex: 0 1 calc(50% - 5px);
+            }
+            
+            .topic-nav a {
+                padding: 8px 10px;
+                font-size: 12px;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+            }
+            
+            .topic-nav a.active {
+                border-left: none;
+                border-bottom-color: #f59e0b;
+            }
+            
+            .content-area {
+                padding: 20px;
+            }
+            
+            .course-header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">ðŸŒ Abroad Education</a>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="countries.html">Countries</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="jobs.html">Jobs</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="course-header">
+    <span class="flag">âš™ï¸</span>
+    <h1>JavaScript Programming</h1>
+    <p>Master JavaScript - The Language of Web Development</p>
+</div>
+
+<div class="main-container">
+    <aside class="sidebar">
+        <h3>ðŸ“š Topics</h3>
+        <ul class="topic-nav">
+            <li><a href="#" data-topic="intro" class="topic-link active">Introduction</a></li>
+            <li><a href="#" data-topic="variables" class="topic-link">Variables & Types</a></li>
+            <li><a href="#" data-topic="operators" class="topic-link">Operators</a></li>
+            <li><a href="#" data-topic="conditionals" class="topic-link">Conditionals</a></li>
+            <li><a href="#" data-topic="loops" class="topic-link">Loops</a></li>
+            <li><a href="#" data-topic="functions" class="topic-link">Functions</a></li>
+            <li><a href="#" data-topic="arrays" class="topic-link">Arrays</a></li>
+            <li><a href="#" data-topic="objects" class="topic-link">Objects</a></li>
+            <li><a href="#" data-topic="dom" class="topic-link">DOM</a></li>
+            <li><a href="#" data-topic="events" class="topic-link">Events</a></li>
+            <li><a href="#" data-topic="async" class="topic-link">Async/Await</a></li>
+            <li><a href="#" data-topic="practice" class="topic-link">Practice</a></li>
+        </ul>
+    </aside>
+
+    <main class="content-area">
+        <a href="courses.html" class="back-btn">â† Back to Courses</a>
+
+        <!-- Introduction -->
+        <div id="intro" class="topic-content active">
+            <div class="topic-header">
+                <h2>Introduction to JavaScript</h2>
+                <p>Learn the fundamentals of JavaScript programming</p>
+            </div>
+
+            <div class="explanation">
+                <h3>ðŸ“– What is JavaScript?</h3>
+                <p>JavaScript is a high-level, dynamic programming language designed to run in web browsers. It's the core technology that makes web pages interactive and dynamic.</p>
+                <p><strong>Key Features:</strong></p>
+                <ul style="margin-left: 20px; color: #4b5563;">
+                    <li>Client-side scripting language</li>
+                    <li>Event-driven programming</li>
+                    <li>DOM manipulation capabilities</li>
+                    <li>Supports both functional and OOP paradigms</li>
+                    <li>Used in Node.js for server-side development</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <h4>ðŸ’¡ Your First JavaScript Program</h4>
+                <div class="code-block">
+<span class="comment">// Your first JavaScript program</span>
+<span class="function">console</span>.<span class="function">log</span>(<span class="string">"Hello, JavaScript!"</span>);
+                </div>
+                <div class="output-box">
+                    <strong>Output:</strong><br>
+                    Hello, JavaScript!
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h4>ðŸš€ Get Started with JavaScript</h4>
+                <button class="download-btn" disabled>Node.js</button>
+                <button class="download-btn alt" disabled>VS Code</button>
+                <button class="download-btn" disabled>MDN Docs</button>
+            </div>
+        </div>
+
+        <!-- Variables & Types -->
+        <div id="variables" class="topic-content">
+            <div class="topic-header">
+                <h2>Variables & Data Types</h2>
+                <p>Understand variable declaration and JavaScript data types</p>
+            </div>
+
+            <div class="explanation">
+                <h3>ðŸ“ Variables and Types</h3>
+                <p>Variables are containers for storing data values. JavaScript has dynamically typed variables that can hold any data type.</p>
+                <p><strong>Declaration Methods:</strong></p>
+                <ul style="margin-left: 20px; color: #4b5563;">
+                    <li><strong>var</strong> - Old method (function-scoped)</li>
+                    <li><strong>let</strong> - Modern method (block-scoped)</li>
+                    <li><strong>const</strong> - Constant values (block-scoped)</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <h4>ðŸ’¡ Variable Declaration Example</h4>
+                <div class="code-block">
+<span class="comment">// Variable declarations</span>
+<span class="keyword">let</span> name = <span class="string">"Alice"</span>;
+<span class="keyword">const</span> age = 25;
+<span class="keyword">let</span> isStudent = <span class="keyword">true</span>;
+<span class="keyword">let</span> score = 95.5;
+
+<span class="comment">// Printing variables</span>
+<span class="function">console</span>.<span class="function">log</span>(name);
+<span class="function">console</span>.<span class="function">log</span>(age);
+<span class="function">console</span>.<span class="function">log</span>(<span class="keyword">typeof</span> score);
+                </div>
+                <div class="output-box">
+                    <strong>Output:</strong><br>
+                    Alice<br>
+                    25<br>
+                    number
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h4>ðŸ“š Resources</h4>
+                <button class="download-btn" disabled>MDN Guide</button>
+                <button class="download-btn alt" disabled>W3Schools</button>
+            </div>
+        </div>
+
+        <!-- Operators -->
+        <div id="operators" class="topic-content">
+            <div class="topic-header">
+                <h2>Operators in JavaScript</h2>
+                <p>Learn about arithmetic, logical, and comparison operators</p>
+            </div>
+
+            <div class="explanation">
+                <h3>âž• JavaScript Operators</h3>
+                <p>Operators are used to perform operations on variables and values.</p>
+                <ul style="margin-left: 20px; color: #4b5563;">
+                    <li><strong>Arithmetic:</strong> +, -, *, /, %, **</li>
+                    <li><strong>Comparison:</strong> ==, ===, !=, !==, &lt;, &gt;, &lt;=, &gt;=</li>
+                    <li><strong>Logical:</strong> &&, ||, !</li>
+                    <li><strong>Assignment:</strong> =, +=, -=, *=, /=</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <h4>ðŸ’¡ Operators Example</h4>
+                <div class="code-block">
+<span class="keyword">let</span> a = 10;
+<span class="keyword">let</span> b = 3;
+
+<span class="comment">// Arithmetic operators</span>
+<span class="function">console</span>.<span class="function">log</span>(a + b);  <span class="comment">// 13</span>
+<span class="function">console</span>.<span class="function">log</span>(a - b);  <span class="comment">// 7</span>
+<span class="function">console</span>.<span class="function">log</span>(a * b);  <span class="comment">// 30</span>
+<span class="function">console</span>.<span class="function">log</span>(a / b);  <span class="comment">// 3.33</span>
+<span class="function">console</span>.<span class="function">log</span>(a % b);  <span class="comment">// 1</span>
+
+<span class="comment">// Comparison operators</span>
+<span class="function">console</span>.<span class="function">log</span>(a > b);   <span class="comment">// true</span>
+<span class="function">console</span>.<span class="function">log</span>(a === b);  <span class="comment">// false</span>
+                </div>
+                <div class="output-box">
+                    <strong>Output:</strong><br>
+                    13, 7, 30, 3.33, 1, true, false
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h4>ðŸ”§ Practice</h4>
+                <button class="download-btn" disabled>W3Schools</button>
+                <button class="download-btn alt" disabled>Replit</button>
+            </div>
+        </div>
+
+        <!-- Conditionals -->
+        <div id="conditionals" class="topic-content">
+            <div class="topic-header">
+                <h2>Conditional Statements</h2>
+                <p>Control program flow with if, else, and switch</p>
+            </div>
+
+            <div class="explanation">
+                <h3>ðŸ”€ Conditionals in JavaScript</h3>
+                <p>Conditional statements execute different blocks of code based on different conditions.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>ðŸ’¡ If-Else Example</h4>
+                <div class="code-block">
+<span class="keyword">let</span> age = 18;
+
+<span class="keyword">if</span> (age < 13) {
+    <span class="function">console</span>.<span class="function">log</span>(<span class="string">"Child"</span>);
+} <span class="keyword">else</span> <span class="keyword">if</span> (age < 18) {
+    <span class="function">console</span>.<span class="function">log</span>(<span class="string">"Teenager"</span>);
+} <span class="keyword">else</span> {
+    <span class="function">console</span>.<span class="function">log</span>(<span class="string">"Adult"</span>);
+}
+                </div>
+                <div class="output-box">
+                    <strong>Output:</strong><br>
+                    Adult
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h4>ðŸ“– Learn More</h4>
+                <button class="download-btn" disabled>W3Schools</button>
+                <button class="download-btn alt" disabled>MDN</button>
+            </div>
+        </div>
+
+        <!-- Loops -->
+        <div id="loops" class="topic-content">
+            <div class="topic-header">
+                <h2>Loops in JavaScript</h2>
+                <p>Repeat code using for, while, and forEach</p>
+            </div>
+
+            <div class="explanation">
+                <h3>ðŸ” Loop Types</h3>
+                <p>Loops allow you to execute a block of code multiple times efficiently.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>ðŸ’¡ For Loop Example</h4>
+                <div class="code-block">
+<span class="comment">// For loop</span>
+<span class="keyword">for</span> (<span class="keyword">let</span> i = 0; i &lt; 5; i++) {
+    <span class="function">console</span>.<span class="function">log</span>(<span class="string">`Number: ${i}`</span>);
+}
+
+<span class="comment">// forEach loop</span>
+<span class="keyword">let</span> fruits = [<span class="string">"apple"</span>, <span class="string">"banana"</span>, <span class="string">"cherry"</span>];
+fruits.<span class="function">forEach</span>(fruit => {
+    <span class="function">console</span>.<span class="function">log</span>(fruit);
+});
+                </div>
+                <div class="output-box">
+                    <strong>Output:</strong><br>
+                    Number: 0, 1, 2, 3, 4<br>
+                    apple, banana, cherry
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h4>ðŸŽ¯ Reference</h4>
+                <button class="download-btn" disabled>For Loops</button>
+                <button class="download-btn alt" disabled>While Loops</button>
+            </div>
+        </div>
+
+        <!-- Functions -->
+        <div id="functions" class="topic-content">
+            <div class="topic-header">
+                <h2>Functions in JavaScript</h2>
+                <p>Create reusable blocks of code</p>
+            </div>
+
+            <div class="explanation">
+                <h3>âš™ï¸ Function Basics</h3>
+                <p>Functions are reusable blocks of code designed to perform a specific task. JavaScript supports function declarations, expressions, and arrow functions.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>ðŸ’¡ Function Definition Example</h4>
+                <div class="code-block">
+<span class="comment">// Function declaration</span>
+<span class="keyword">function</span> <span class="function">greet</span>(name) {
+    <span class="keyword">return</span> <span class="string">`Hello, ${name}!`</span>;
+}
+
+<span class="comment">// Arrow function</span>
+<span class="keyword">const</span> add = (a, b) => a + b;
+
+<span class="comment">// Calling functions</span>
+<span class="function">console</span>.<span class="function">log</span>(<span class="function">greet</span>(<span class="string">"Alice"</span>));
+<span class="function">console</span>.<span class="function">log</span>(<span class="function">add</span>(5, 3));
+                </div>
+                <div class="output-box">
+                    <strong>Output:</strong><br>
+                    Hello, Alice!<br>
+                    8
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h4>ðŸ“š Resources</h4>
+                <button class="download-btn" disabled>Functions Guide</button>
+                <button class="download-btn alt" disabled>Arrow Functions</button>
+            </div>
+        </div>
+
+        <!-- Arrays -->
+        <div id="arrays" class="topic-content">
+            <div class="topic-header">
+                <h2>Arrays in JavaScript</h2>
+                <p>Work with collections of data</p>
+            </div>
+
+            <div class="explanation">
+                <h3>ðŸ“‹ Array Methods</h3>
+                <p>Arrays are used to store multiple values. JavaScript provides many built-in methods for array manipulation.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>ðŸ’¡ Array Operations Example</h4>
+                <div class="code-block">
+<span class="keyword">let</span> numbers = [1, 2, 3, 4, 5];
+
+<span class="comment">// Array methods</span>
+<span class="function">console</span>.<span class="function">log</span>(numbers[0]);          <span class="comment">// 1</span>
+<span class="function">console</span>.<span class="function">log</span>(numbers.<span class="function">length</span>);     <span class="comment">// 5</span>
+
+numbers.<span class="function">push</span>(6);              <span class="comment">// Add item</span>
+<span class="keyword">let</span> doubled = numbers.<span class="function">map</span>(n => n * 2);
+<span class="function">console</span>.<span class="function">log</span>(doubled);         <span class="comment">// [2,4,6,8,10,12]</span>
+                </div>
+                <div class="output-box">
+                    <strong>Output:</strong><br>
+                    1, 5, [2, 4, 6, 8, 10, 12]
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h4>ðŸ”§ Array Reference</h4>
+                <button class="download-btn" disabled>Arrays Guide</button>
+                <button class="download-btn alt" disabled>Methods</button>
+            </div>
+        </div>
+
+        <!-- Objects -->
+        <div id="objects" class="topic-content">
+            <div class="topic-header">
+                <h2>Objects in JavaScript</h2>
+                <p>Store key-value pairs with objects</p>
+            </div>
+
+            <div class="explanation">
+                <h3>ðŸ—ï¸ Object Basics</h3>
+                <p>Objects are collections of key-value pairs. They are fundamental to JavaScript programming and used extensively.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>ðŸ’¡ Object Example</h4>
+                <div class="code-block">
+<span class="keyword">const</span> person = {
+    name: <span class="string">"John"</span>,
+    age: 30,
+    city: <span class="string">"New York"</span>,
+    greet: <span class="keyword">function</span>() {
+        <span class="keyword">return</span> <span class="string">`Hi, I'm ${this.name}`</span>;
+    }
+};
+
+<span class="function">console</span>.<span class="function">log</span>(person.name);
+<span class="function">console</span>.<span class="function">log</span>(person.<span class="function">greet</span>());
+                </div>
+                <div class="output-box">
+                    <strong>Output:</strong><br>
+                    John<br>
+                    Hi, I'm John
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h4>ðŸ“– Learn More</h4>
+                <button class="download-btn" disabled>Objects Guide</button>
+                <button class="download-btn alt" disabled>MDN</button>
+            </div>
+        </div>
+
+        <!-- DOM -->
+        <div id="dom" class="topic-content">
+            <div class="topic-header">
+                <h2>DOM Manipulation</h2>
+                <p>Interact with HTML elements using JavaScript</p>
+            </div>
+
+            <div class="explanation">
+                <h3>ðŸ“„ Document Object Model</h3>
+                <p>The DOM represents the HTML document as a tree of objects. JavaScript can access and modify DOM elements dynamically.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>ðŸ’¡ DOM Manipulation Example</h4>
+                <div class="code-block">
+<span class="comment">// Select elements</span>
+<span class="keyword">let</span> element = <span class="function">document</span>.<span class="function">getElementById</span>(<span class="string">"myId"</span>);
+<span class="keyword">let</span> elements = <span class="function">document</span>.<span class="function">querySelectorAll</span>(<span class="string">".myClass"</span>);
+
+<span class="comment">// Modify content</span>
+element.<span class="function">textContent</span> = <span class="string">"New Text"</span>;
+element.<span class="function">innerHTML</span> = <span class="string">"&lt;b&gt;Bold Text&lt;/b&gt;"</span>;
+
+<span class="comment">// Add class</span>
+element.<span class="function">classList</span>.<span class="function">add</span>(<span class="string">"active"</span>);
+                </div>
+                <div class="output-box">
+                    <strong>Output:</strong><br>
+                    DOM elements modified successfully
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h4>ðŸŽ¯ DOM Reference</h4>
+                <button class="download-btn" disabled>MDN DOM</button>
+                <button class="download-btn alt" disabled>W3Schools</button>
+            </div>
+        </div>
+
+        <!-- Events -->
+        <div id="events" class="topic-content">
+            <div class="topic-header">
+                <h2>Event Handling</h2>
+                <p>Respond to user interactions</p>
+            </div>
+
+            <div class="explanation">
+                <h3>ðŸŽ¯ JavaScript Events</h3>
+                <p>Events are user interactions with the web page, such as clicks, hovers, and key presses. JavaScript can respond to these events.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>ðŸ’¡ Event Listener Example</h4>
+                <div class="code-block">
+<span class="comment">// Select element</span>
+<span class="keyword">const</span> button = <span class="function">document</span>.<span class="function">getElementById</span>(<span class="string">"myButton"</span>);
+
+<span class="comment">// Add event listener</span>
+button.<span class="function">addEventListener</span>(<span class="string">"click"</span>, () => {
+    <span class="function">console</span>.<span class="function">log</span>(<span class="string">"Button clicked!"</span>);
+    button.<span class="function">textContent</span> = <span class="string">"Clicked"</span>;
+});
+
+<span class="comment">// Other events: mouseover, keypress, submit, etc.</span>
+                </div>
+                <div class="output-box">
+                    <strong>Output:</strong><br>
+                    Button clicked!
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h4>ðŸ“š Event Reference</h4>
+                <button class="download-btn" disabled>Events Guide</button>
+                <button class="download-btn alt" disabled>MDN Events</button>
+            </div>
+        </div>
+
+        <!-- Async/Await -->
+        <div id="async" class="topic-content">
+            <div class="topic-header">
+                <h2>Asynchronous JavaScript</h2>
+                <p>Handle async operations with Promises and async/await</p>
+            </div>
+
+            <div class="explanation">
+                <h3>â³ Async Operations</h3>
+                <p>Asynchronous code allows JavaScript to perform operations without blocking the main thread, essential for API calls and file operations.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>ðŸ’¡ Async/Await Example</h4>
+                <div class="code-block">
+<span class="comment">// Async function</span>
+<span class="keyword">async</span> <span class="keyword">function</span> <span class="function">fetchData</span>() {
+    <span class="keyword">try</span> {
+        <span class="keyword">const</span> response = <span class="keyword">await</span> <span class="function">fetch</span>(<span class="string">"https://api.example.com/data"</span>);
+        <span class="keyword">const</span> data = <span class="keyword">await</span> response.<span class="function">json</span>();
+        <span class="function">console</span>.<span class="function">log</span>(data);
+    } <span class="keyword">catch</span> (error) {
+        <span class="function">console</span>.<span class="function">log</span>(<span class="string">"Error:"</span>, error);
+    }
+}
+                </div>
+                <div class="output-box">
+                    <strong>Output:</strong><br>
+                    Data fetched successfully
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h4>ðŸ”§ Async Reference</h4>
+                <button class="download-btn" disabled>Async Guide</button>
+                <button class="download-btn alt" disabled>MDN</button>
+            </div>
+        </div>
+
+        <!-- Practice -->
+        <div id="practice" class="topic-content">
+            <div class="topic-header">
+                <h2>Practice & Projects</h2>
+                <p>Hands-on exercises and project ideas</p>
+            </div>
+
+            <div class="explanation">
+                <h3>ðŸŽ¯ Learning Path</h3>
+                <p>Practice is key to mastering JavaScript. Start with small projects and progress to more complex applications.</p>
+                <ul style="margin-left: 20px; color: #4b5563;">
+                    <li><strong>Beginner:</strong> Todo List, Calculator, Weather App</li>
+                    <li><strong>Intermediate:</strong> Chat App, Game Development, Image Gallery</li>
+                    <li><strong>Advanced:</strong> Real-time Applications, React Projects, Full-stack Apps</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <h4>ðŸ’¡ Simple Todo List</h4>
+                <div class="code-block">
+<span class="keyword">class</span> TodoList {
+    <span class="function">constructor</span>() {
+        <span class="keyword">this</span>.todos = [];
+    }
+    
+    <span class="function">addTodo</span>(task) {
+        <span class="keyword">this</span>.todos.<span class="function">push</span>(task);
+    }
+    
+    <span class="function">removeTodo</span>(index) {
+        <span class="keyword">this</span>.todos.<span class="function">splice</span>(index, 1);
+    }
+}
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h4>ðŸš€ Practice Platforms</h4>
+                <button class="download-btn" disabled>CodeWars</button>
+                <button class="download-btn alt" disabled>HackerRank</button>
+                <button class="download-btn" disabled>LeetCode</button>
+            </div>
+        </div>
+    </main>
+</div>
+
+<footer>
+    <p>&copy; 2025 Abroad Education Hub. All rights reserved.</p>
+    <p style="font-size: 14px; color: #9ca3af; margin-top: 15px;">
+        <a href="#" target="_blank" style="color: #60a5fa; text-decoration: none;">MDN JavaScript</a> | 
+        <a href="#" target="_blank" style="color: #60a5fa; text-decoration: none;">W3Schools</a> | 
+        <a href="#" target="_blank" style="color: #60a5fa; text-decoration: none;">Node.js</a>
+    </p>
+</footer>
+
+<script>
+    const topicLinks = document.querySelectorAll('.topic-link');
+    const topicContents = document.querySelectorAll('.topic-content');
+
+    topicLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            topicLinks.forEach(l => l.classList.remove('active'));
+            topicContents.forEach(content => content.classList.remove('active'));
+            link.classList.add('active');
+            const topicId = link.getAttribute('data-topic');
+            document.getElementById(topicId).classList.add('active');
+            document.querySelector('.content-area').scrollTop = 0;
+        });
+    });
+</script>
+
+</body>
+</html>
+
+

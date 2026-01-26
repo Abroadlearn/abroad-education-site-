@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobs & Careers – AbroadLearn</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>AbroadLearn</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="programs.html">Programs</a>
+        <a href="jobs.html">Jobs</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="content">
+    <h2>Global Job Opportunities</h2>
+    <p>Find internships, graduate jobs, and career opportunities with leading international companies.</p>
+
+    <div class="job-filters">
+        <input type="text" id="searchInput" placeholder="Search job titles..." onkeyup="filterJobs()">
+        <select id="countryFilter" onchange="filterJobs()">
+            <option value="">All Countries</option>
+            <option value="USA">USA</option>
+            <option value="Canada">Canada</option>
+            <option value="UK">UK</option>
+            <option value="Australia">Australia</option>
+            <option value="Germany">Germany</option>
+        </select>
+        <select id="typeFilter" onchange="filterJobs()">
+            <option value="">All Types</option>
+            <option value="Internship">Internship</option>
+            <option value="Full-Time">Full-Time</option>
+            <option value="Contract">Contract</option>
+        </select>
+    </div>
+
+    <div class="job-list">
+        <!-- Software Engineer - USA -->
+        <div class="job-card" data-country="USA" data-type="Full-Time">
+            <div class="job-header">
+                <h3>Senior Software Engineer</h3>
+                <span class="job-type">Full-Time</span>
+            </div>
+            <p><strong>Company:</strong> Google</p>
+            <p><strong>Location:</strong> Mountain View, USA</p>
+            <p><strong>Salary:</strong> $150,000 - $180,000</p>
+            <p><strong>Description:</strong> We're looking for talented software engineers to build products used by billions. Strong experience in Java/Python and cloud technologies required.</p>
+            <div class="job-tags">
+                <span class="tag">Python</span>
+                <span class="tag">Cloud</span>
+                <span class="tag">AI/ML</span>
+            </div>
+            <a href="#" class="job-btn">Apply Now</a>
+        </div>
+
+        <!-- Finance Analyst - Canada -->
+        <div class="job-card" data-country="Canada" data-type="Full-Time">
+            <div class="job-header">
+                <h3>Financial Analyst</h3>
+                <span class="job-type">Full-Time</span>
+            </div>
+            <p><strong>Company:</strong> TD Bank</p>
+            <p><strong>Location:</strong> Toronto, Canada</p>
+            <p><strong>Salary:</strong> $70,000 - $90,000</p>
+            <p><strong>Description:</strong> Join our finance team to analyze market trends and support strategic decisions. MBA preferred but not required. PR pathway available.</p>
+            <div class="job-tags">
+                <span class="tag">Finance</span>
+                <span class="tag">Excel</span>
+                <span class="tag">Analysis</span>
+            </div>
+            <a href="#" class="job-btn">Apply Now</a>
+        </div>
+
+        <!-- Data Science Internship - UK -->
+        <div class="job-card" data-country="UK" data-type="Internship">
+            <div class="job-header">
+                <h3>Data Science Intern</h3>
+                <span class="job-type">Internship</span>
+            </div>
+            <p><strong>Company:</strong> Oxford Metrics</p>
+            <p><strong>Location:</strong> London, UK</p>
+            <p><strong>Salary:</strong> £25,000/year</p>
+            <p><strong>Description:</strong> Work with our data science team on real-world ML projects. Gain hands-on experience with Python, TensorFlow, and big data tools.</p>
+            <div class="job-tags">
+                <span class="tag">Python</span>
+                <span class="tag">ML</span>
+                <span class="tag">Data</span>
+            </div>
+            <a href="#" class="job-btn">Apply Now</a>
+        </div>
+
+        <!-- Marketing Manager - Australia -->
+        <div class="job-card" data-country="Australia" data-type="Full-Time">
+            <div class="job-header">
+                <h3>Marketing Manager</h3>
+                <span class="job-type">Full-Time</span>
+            </div>
+            <p><strong>Company:</strong> Atlassian</p>
+            <p><strong>Location:</strong> Sydney, Australia</p>
+            <p><strong>Salary:</strong> AU$90,000 - AU$120,000</p>
+            <p><strong>Description:</strong> Lead marketing campaigns for our Asia-Pacific region. Experience in digital marketing and SaaS required.</p>
+            <div class="job-tags">
+                <span class="tag">Marketing</span>
+                <span class="tag">SaaS</span>
+                <span class="tag">Digital</span>
+            </div>
+            <a href="#" class="job-btn">Apply Now</a>
+        </div>
+
+        <!-- Software Developer - Germany -->
+        <div class="job-card" data-country="Germany" data-type="Full-Time">
+            <div class="job-header">
+                <h3>Full Stack Developer</h3>
+                <span class="job-type">Full-Time</span>
+            </div>
+            <p><strong>Company:</strong> SoundCloud</p>
+            <p><strong>Location:</strong> Berlin, Germany</p>
+            <p><strong>Salary:</strong> €60,000 - €80,000</p>
+            <p><strong>Description:</strong> Build web applications using React and Node.js. Join our vibrant tech community in Berlin.</p>
+            <div class="job-tags">
+                <span class="tag">JavaScript</span>
+                <span class="tag">React</span>
+                <span class="tag">Node.js</span>
+            </div>
+            <a href="#" class="job-btn">Apply Now</a>
+        </div>
+
+        <!-- Business Development - USA -->
+        <div class="job-card" data-country="USA" data-type="Contract">
+            <div class="job-header">
+                <h3>Business Development Executive</h3>
+                <span class="job-type">Contract</span>
+            </div>
+            <p><strong>Company:</strong> Microsoft</p>
+            <p><strong>Location:</strong> Seattle, USA</p>
+            <p><strong>Salary:</strong> $80,000 - $110,000</p>
+            <p><strong>Description:</strong> Develop partnerships and identify new market opportunities. Visa sponsorship available.</p>
+            <div class="job-tags">
+                <span class="tag">Sales</span>
+                <span class="tag">Negotiation</span>
+                <span class="tag">Strategy</span>
+            </div>
+            <a href="#" class="job-btn">Apply Now</a>
+        </div>
+
+        <!-- HR Intern - Canada -->
+        <div class="job-card" data-country="Canada" data-type="Internship">
+            <div class="job-header">
+                <h3>HR Intern</h3>
+                <span class="job-type">Internship</span>
+            </div>
+            <p><strong>Company:</strong> Shopify</p>
+            <p><strong>Location:</strong> Ottawa, Canada</p>
+            <p><strong>Salary:</strong> $25/hour</p>
+            <p><strong>Description:</strong> Support our HR team in recruitment and employee engagement initiatives.</p>
+            <div class="job-tags">
+                <span class="tag">HR</span>
+                <span class="tag">Recruitment</span>
+                <span class="tag">Events</span>
+            </div>
+            <a href="#" class="job-btn">Apply Now</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 AbroadLearn – www.abroadlearn.com</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>

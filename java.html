@@ -1,0 +1,926 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn Java programming - complete guide with interactive lessons and examples.">
+    <title>Learn Java - Complete Programming Tutorial</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="map" patternUnits="userSpaceOnUse" width="1200" height="600"><rect width="1200" height="600" fill="%23e8f4f8"/><g stroke="%23b3d9e6" stroke-width="0.5" fill="none"><path d="M100,150 Q150,100 200,150"/><path d="M300,200 L350,180 L380,220"/><path d="M500,100 Q550,120 600,100"/><path d="M800,200 L850,150 L900,180"/><path d="M150,400 Q200,380 250,400"/><path d="M400,450 L450,430 L480,470"/><path d="M700,350 Q750,370 800,350"/><path d="M1000,400 L1050,350 L1100,380"/></g><text x="150" y="80" font-size="8" fill="%23666" opacity="0.3">WORLD MAP</text></pattern></defs><rect width="1200" height="600" fill="%23d4e8f0"/><use href="%23map"/></svg>') center/cover;
+            background-attachment: fixed;
+            line-height: 1.6;
+        }
+        
+        .navbar { 
+            background: #1f2937; 
+            color: white; 
+            padding: 15px 0; 
+            position: sticky; 
+            top: 0; 
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container { 
+            max-width: 1400px; 
+            margin: 0 auto; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 0 20px; 
+        }
+        
+        .logo { 
+            font-size: 24px; 
+            font-weight: bold; 
+            color: #fff; 
+            text-decoration: none; 
+        }
+        
+        .nav-menu { 
+            list-style: none; 
+            display: flex; 
+            gap: 30px; 
+            margin: 0; 
+            padding: 0; 
+            flex-wrap: wrap; 
+        }
+        
+        .nav-menu a { 
+            color: white; 
+            text-decoration: none; 
+            transition: color 0.3s; 
+            font-size: 14px;
+        }
+        
+        .nav-menu a:hover { color: #ef4444; }
+        
+        .course-header {
+            background: linear-gradient(135deg, #007396 0%, #ea2d2d 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .course-header h1 { 
+            font-size: 44px; 
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .course-header .flag {
+            font-size: 50px;
+            display: inline-block;
+            margin-right: 15px;
+        }
+        
+        .course-header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+        
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 0;
+            min-height: calc(100vh - 200px);
+        }
+        
+        .sidebar {
+            background: white;
+            border-right: 1px solid #e5e7eb;
+            overflow-y: auto;
+            position: sticky;
+            top: 72px;
+            height: calc(100vh - 72px);
+            padding-top: 20px;
+        }
+        
+        .sidebar h3 {
+            padding: 0 15px 15px;
+            font-size: 14px;
+            color: #6b7280;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        .topic-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .topic-nav li {
+            margin: 0;
+        }
+        
+        .topic-nav a {
+            display: block;
+            padding: 12px 15px;
+            color: #374151;
+            text-decoration: none;
+            font-size: 13px;
+            transition: all 0.3s;
+            border-left: 4px solid transparent;
+        }
+        
+        .topic-nav a:hover {
+            background: #f9fafb;
+            color: #dc2626;
+        }
+        
+        .topic-nav a.active {
+            background: #fef2f2;
+            color: #dc2626;
+            border-left-color: #dc2626;
+            font-weight: 600;
+        }
+        
+        .content-area {
+            background: white;
+            padding: 40px;
+            overflow-y: auto;
+        }
+        
+        .topic-content {
+            display: none;
+        }
+        
+        .topic-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .topic-header {
+            margin-bottom: 30px;
+            border-bottom: 3px solid #007396;
+            padding-bottom: 20px;
+        }
+        
+        .topic-header h2 {
+            font-size: 32px;
+            color: #1f2937;
+            margin-bottom: 10px;
+        }
+        
+        .topic-header p {
+            color: #6b7280;
+            font-size: 15px;
+        }
+        
+        .explanation {
+            margin-bottom: 30px;
+        }
+        
+        .explanation h3 {
+            color: #1f2937;
+            font-size: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .explanation p {
+            color: #4b5563;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+        
+        .example-box {
+            background: #f9fafb;
+            padding: 20px;
+            border-left: 4px solid #007396;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        
+        .example-box h4 {
+            color: #1f2937;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .code-block {
+            background: #1f2937;
+            color: #e5e7eb;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        
+        .code-block .keyword { color: #c586c0; }
+        .code-block .string { color: #ce9178; }
+        .code-block .function { color: #dcdcaa; }
+        .code-block .comment { color: #6a9955; }
+        
+        .output-box {
+            background: #f0fdf4;
+            padding: 15px;
+            border-left: 4px solid #10b981;
+            border-radius: 4px;
+            color: #065f46;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+        
+        .download-section {
+            margin-top: 40px;
+            padding: 20px;
+            background: #fef2f2;
+            border-radius: 8px;
+            border: 2px solid #dc2626;
+        }
+        
+        .download-section h4 {
+            color: #1f2937;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            background: #dc2626;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .download-btn:hover {
+            background: #b91c1c;
+        }
+        
+        .download-btn.alt {
+            background: #007396;
+            color: white;
+        }
+        
+        .download-btn.alt:hover {
+            background: #005f7d;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            background: #007396;
+            color: white;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: #005f7d;
+        }
+        
+        footer {
+            background: #1f2937;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: relative;
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid #e5e7eb;
+                padding-bottom: 10px;
+            }
+            
+            .topic-nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+                padding: 10px;
+            }
+            
+            .topic-nav li {
+                flex: 0 1 calc(50% - 5px);
+            }
+            
+            .topic-nav a {
+                padding: 8px 10px;
+                font-size: 12px;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+            }
+            
+            .topic-nav a.active {
+                border-left: none;
+                border-bottom-color: #dc2626;
+            }
+            
+            .content-area {
+                padding: 20px;
+            }
+            
+            .course-header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">ðŸŒ Abroad Education</a>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="countries.html">Countries</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="jobs.html">Jobs</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="course-header">
+    <span class="flag">â˜•</span>
+    <h1>Java Programming</h1>
+    <p>Master Java - The Language of Enterprise Development</p>
+</div>
+
+<div class="main-container">
+    <aside class="sidebar">
+        <h3>ðŸ“š Topics</h3>
+        <ul class="topic-nav">
+            <li><a href="#" data-topic="intro" class="topic-link active">Introduction</a></li>
+            <li><a href="#" data-topic="variables" class="topic-link">Variables & Types</a></li>
+            <li><a href="#" data-topic="operators" class="topic-link">Operators</a></li>
+            <li><a href="#" data-topic="conditionals" class="topic-link">Conditionals</a></li>
+            <li><a href="#" data-topic="loops" class="topic-link">Loops</a></li>
+            <li><a href="#" data-topic="methods" class="topic-link">Methods</a></li>
+            <li><a href="#" data-topic="arrays" class="topic-link">Arrays</a></li>
+            <li><a href="#" data-topic="oop" class="topic-link">OOP Basics</a></li>
+            <li><a href="#" data-topic="classes" class="topic-link">Classes & Objects</a></li>
+            <li><a href="#" data-topic="inheritance" class="topic-link">Inheritance</a></li>
+            <li><a href="#" data-topic="packages" class="topic-link">Packages</a></li>
+            <li><a href="#" data-topic="practice" class="topic-link">Practice</a></li>
+        </ul>
+    </aside>
+
+    <main class="content-area">
+        <a href="courses.html" class="back-btn">â† Back to Courses</a>
+
+        <!-- Introduction -->
+        <div id="intro" class="topic-content active">
+            <div class="topic-header">
+                <h2>Introduction to Java</h2>
+                <p>Learn the fundamentals of Java programming</p>
+            </div>
+
+            <div class="explanation">
+                <h3>ðŸ“– What is Java?</h3>
+                <p>Java is a high-level, object-oriented programming language designed for building robust, scalable applications. It's widely used in enterprise development, Android app development, and web services.</p>
+                <p><strong>Key Features:</strong></p>
+                <ul style="margin-left: 20px; color: #4b5563;">
+                    <li>Platform independent (Write Once, Run Anywhere)</li>
+                    <li>Object-oriented programming language</li>
+                    <li>Strong memory management and garbage collection</li>
+                    <li>Extensive standard library</li>
+                    <li>Multi-threading support</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <h4>ðŸ’¡ Your First Java Program</h4>
+                <div class="code-block">
+<span class="keyword">public</span> <span class="keyword">class</span> HelloWorld {
+    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="function">main</span>(String[] args) {
+        System.out.<span class="function">println</span>(<span class="string">"Hello, Java!"</span>);
+    }
+}
+                </div>
+                <div class="output-box">
+                    <strong>Output:</strong><br>
+                    Hello, Java!
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h4>ðŸš€ Get Started with Java</h4>
+                <button class="download-btn" disabled>JDK Download</button>
+                <button class="download-btn alt" disabled>IntelliJ IDEA</button>
+                <button class="download-btn" disabled>Official Docs</button>
+            </div>
+        </div>
+
+        <!-- Variables & Types -->
+        <div id="variables" class="topic-content">
+            <div class="topic-header">
+                <h2>Variables & Data Types</h2>
+                <p>Understand Java variable declaration and data types</p>
+            </div>
+
+            <div class="explanation">
+                <h3>ðŸ“ Variables and Types</h3>
+                <p>Java is a strongly typed language. Variables must be declared with their data type before use.</p>
+                <p><strong>Data Types:</strong></p>
+                <ul style="margin-left: 20px; color: #4b5563;">
+                    <li><strong>Primitive:</strong> int, double, boolean, char, byte, short, long, float</li>
+                    <li><strong>Reference:</strong> String, Arrays, Classes, Objects</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <h4>ðŸ’¡ Variable Declaration Example</h4>
+                <div class="code-block">
+<span class="keyword">int</span> age = 25;
+String name = <span class="string">"Alice"</span>;
+<span class="keyword">double</span> height = 5.9;
+<span class="keyword">boolean</span> isStudent = <span class="keyword">true</span>;
+
+System.out.<span class="function">println</span>(name);
+System.out.<span class="function">println</span>(age);
+System.out.<span class="function">println</span>(height);
+                </div>
+                <div class="output-box">
+                    <strong>Output:</strong><br>
+                    Alice<br>
+                    25<br>
+                    5.9
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h4>ðŸ“š Resources</h4>
+                <button class="download-btn" disabled>W3Schools Java</button>
+                <button class="download-btn alt" disabled>Oracle Tutorials</button>
+            </div>
+        </div>
+
+        <!-- Operators -->
+        <div id="operators" class="topic-content">
+            <div class="topic-header">
+                <h2>Operators in Java</h2>
+                <p>Learn about arithmetic, logical, and comparison operators</p>
+            </div>
+
+            <div class="explanation">
+                <h3>âž• Java Operators</h3>
+                <p>Operators are used to perform operations on variables and values.</p>
+                <ul style="margin-left: 20px; color: #4b5563;">
+                    <li><strong>Arithmetic:</strong> +, -, *, /, %, ++, --</li>
+                    <li><strong>Comparison:</strong> ==, !=, &lt;, &gt;, &lt;=, &gt;=</li>
+                    <li><strong>Logical:</strong> &&, ||, !</li>
+                    <li><strong>Assignment:</strong> =, +=, -=, *=, /=</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <h4>ðŸ’¡ Operators Example</h4>
+                <div class="code-block">
+<span class="keyword">int</span> a = 10;
+<span class="keyword">int</span> b = 3;
+
+System.out.<span class="function">println</span>(a + b);  <span class="comment">// 13</span>
+System.out.<span class="function">println</span>(a - b);  <span class="comment">// 7</span>
+System.out.<span class="function">println</span>(a * b);  <span class="comment">// 30</span>
+System.out.<span class="function">println</span>(a / b);  <span class="comment">// 3</span>
+System.out.<span class="function">println</span>(a % b);  <span class="comment">// 1</span>
+System.out.<span class="function">println</span>(a > b);   <span class="comment">// true</span>
+                </div>
+                <div class="output-box">
+                    <strong>Output:</strong><br>
+                    13, 7, 30, 3, 1, true
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h4>ðŸ”§ Practice</h4>
+                <button class="download-btn" disabled>W3Schools</button>
+                <button class="download-btn alt" disabled>Replit</button>
+            </div>
+        </div>
+
+        <!-- Conditionals -->
+        <div id="conditionals" class="topic-content">
+            <div class="topic-header">
+                <h2>Conditional Statements</h2>
+                <p>Control program flow with if, else, and switch</p>
+            </div>
+
+            <div class="explanation">
+                <h3>ðŸ”€ Conditionals in Java</h3>
+                <p>Conditional statements execute different blocks of code based on different conditions.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>ðŸ’¡ If-Else Example</h4>
+                <div class="code-block">
+<span class="keyword">int</span> age = 18;
+
+<span class="keyword">if</span> (age < 13) {
+    System.out.<span class="function">println</span>(<span class="string">"Child"</span>);
+} <span class="keyword">else</span> <span class="keyword">if</span> (age < 18) {
+    System.out.<span class="function">println</span>(<span class="string">"Teenager"</span>);
+} <span class="keyword">else</span> {
+    System.out.<span class="function">println</span>(<span class="string">"Adult"</span>);
+}
+                </div>
+                <div class="output-box">
+                    <strong>Output:</strong><br>
+                    Adult
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h4>ðŸ“– Learn More</h4>
+                <button class="download-btn" disabled>W3Schools</button>
+                <button class="download-btn alt" disabled>Oracle Docs</button>
+            </div>
+        </div>
+
+        <!-- Loops -->
+        <div id="loops" class="topic-content">
+            <div class="topic-header">
+                <h2>Loops in Java</h2>
+                <p>Repeat code using for, while, and do-while loops</p>
+            </div>
+
+            <div class="explanation">
+                <h3>ðŸ” Loop Types</h3>
+                <p>Loops allow you to execute a block of code multiple times efficiently.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>ðŸ’¡ For Loop Example</h4>
+                <div class="code-block">
+<span class="comment">// For loop</span>
+<span class="keyword">for</span> (<span class="keyword">int</span> i = 0; i &lt; 5; i++) {
+    System.out.<span class="function">println</span>(<span class="string">"Number: "</span> + i);
+}
+
+<span class="comment">// Enhanced for loop</span>
+<span class="keyword">int</span>[] numbers = {1, 2, 3, 4, 5};
+<span class="keyword">for</span> (<span class="keyword">int</span> num : numbers) {
+    System.out.<span class="function">println</span>(num);
+}
+                </div>
+                <div class="output-box">
+                    <strong>Output:</strong><br>
+                    Number: 0, 1, 2, 3, 4<br>
+                    1, 2, 3, 4, 5
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h4>ðŸŽ¯ Reference</h4>
+                <button class="download-btn" disabled>For Loops</button>
+                <button class="download-btn alt" disabled>While Loops</button>
+            </div>
+        </div>
+
+        <!-- Methods -->
+        <div id="methods" class="topic-content">
+            <div class="topic-header">
+                <h2>Methods in Java</h2>
+                <p>Create reusable blocks of code with methods</p>
+            </div>
+
+            <div class="explanation">
+                <h3>âš™ï¸ Method Basics</h3>
+                <p>Methods are reusable blocks of code designed to perform a specific task. Every Java program must have at least one method: main.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>ðŸ’¡ Method Definition Example</h4>
+                <div class="code-block">
+<span class="keyword">public</span> <span class="keyword">static</span> String <span class="function">greet</span>(String name) {
+    <span class="keyword">return</span> <span class="string">"Hello, "</span> + name;
+}
+
+<span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">int</span> <span class="function">add</span>(<span class="keyword">int</span> a, <span class="keyword">int</span> b) {
+    <span class="keyword">return</span> a + b;
+}
+
+System.out.<span class="function">println</span>(<span class="function">greet</span>(<span class="string">"Alice"</span>));
+System.out.<span class="function">println</span>(<span class="function">add</span>(5, 3));
+                </div>
+                <div class="output-box">
+                    <strong>Output:</strong><br>
+                    Hello, Alice<br>
+                    8
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h4>ðŸ“š Resources</h4>
+                <button class="download-btn" disabled>Methods Guide</button>
+                <button class="download-btn alt" disabled>Oracle Docs</button>
+            </div>
+        </div>
+
+        <!-- Arrays -->
+        <div id="arrays" class="topic-content">
+            <div class="topic-header">
+                <h2>Arrays in Java</h2>
+                <p>Work with collections of data</p>
+            </div>
+
+            <div class="explanation">
+                <h3>ðŸ“‹ Array Basics</h3>
+                <p>Arrays store multiple values in a single variable. In Java, arrays are fixed in size and must be declared with their type.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>ðŸ’¡ Array Operations Example</h4>
+                <div class="code-block">
+<span class="comment">// Create array</span>
+<span class="keyword">int</span>[] numbers = {1, 2, 3, 4, 5};
+
+<span class="comment">// Access elements</span>
+System.out.<span class="function">println</span>(numbers[0]);        <span class="comment">// 1</span>
+System.out.<span class="function">println</span>(numbers.length);  <span class="comment">// 5</span>
+
+<span class="comment">// Modify element</span>
+numbers[0] = 10;
+
+<span class="comment">// Loop through array</span>
+<span class="keyword">for</span> (<span class="keyword">int</span> num : numbers) {
+    System.out.<span class="function">println</span>(num);
+}
+                </div>
+                <div class="output-box">
+                    <strong>Output:</strong><br>
+                    1, 5, 10, 2, 3, 4, 5
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h4>ðŸ”§ Array Reference</h4>
+                <button class="download-btn" disabled>Arrays Guide</button>
+                <button class="download-btn alt" disabled>Oracle Docs</button>
+            </div>
+        </div>
+
+        <!-- OOP Basics -->
+        <div id="oop" class="topic-content">
+            <div class="topic-header">
+                <h2>Object-Oriented Programming</h2>
+                <p>Introduction to OOP principles</p>
+            </div>
+
+            <div class="explanation">
+                <h3>ðŸ—ï¸ OOP Principles</h3>
+                <p>Java is fundamentally an object-oriented language. The four pillars of OOP are:</p>
+                <ul style="margin-left: 20px; color: #4b5563;">
+                    <li><strong>Encapsulation:</strong> Bundling data and methods</li>
+                    <li><strong>Inheritance:</strong> Deriving new classes from existing ones</li>
+                    <li><strong>Polymorphism:</strong> Objects can take multiple forms</li>
+                    <li><strong>Abstraction:</strong> Hiding complex implementation details</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <h4>ðŸ’¡ OOP Basics</h4>
+                <div class="code-block">
+<span class="comment">// Class definition</span>
+<span class="keyword">public</span> <span class="keyword">class</span> Person {
+    <span class="keyword">private</span> String name;
+    <span class="keyword">private</span> <span class="keyword">int</span> age;
+    
+    <span class="keyword">public</span> <span class="function">Person</span>(String name, <span class="keyword">int</span> age) {
+        <span class="keyword">this</span>.name = name;
+        <span class="keyword">this</span>.age = age;
+    }
+}
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h4>ðŸ“– Learn More</h4>
+                <button class="download-btn" disabled>OOP Guide</button>
+                <button class="download-btn alt" disabled>Oracle Docs</button>
+            </div>
+        </div>
+
+        <!-- Classes & Objects -->
+        <div id="classes" class="topic-content">
+            <div class="topic-header">
+                <h2>Classes & Objects</h2>
+                <p>Work with classes and create objects</p>
+            </div>
+
+            <div class="explanation">
+                <h3>ðŸ“¦ Classes and Objects</h3>
+                <p>A class is a blueprint for creating objects. Objects are instances of classes with specific properties and behaviors.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>ðŸ’¡ Class Example</h4>
+                <div class="code-block">
+<span class="keyword">public</span> <span class="keyword">class</span> Car {
+    <span class="keyword">private</span> String brand;
+    <span class="keyword">private</span> String color;
+    
+    <span class="keyword">public</span> <span class="function">Car</span>(String brand, String color) {
+        <span class="keyword">this</span>.brand = brand;
+        <span class="keyword">this</span>.color = color;
+    }
+    
+    <span class="keyword">public</span> String <span class="function">getInfo</span>() {
+        <span class="keyword">return</span> brand + <span class="string">" "</span> + color;
+    }
+}
+
+Car myCar = <span class="keyword">new</span> Car(<span class="string">"Toyota"</span>, <span class="string">"Blue"</span>);
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h4>ðŸŽ¯ Class Reference</h4>
+                <button class="download-btn" disabled>Classes Guide</button>
+                <button class="download-btn alt" disabled>Objects Guide</button>
+            </div>
+        </div>
+
+        <!-- Inheritance -->
+        <div id="inheritance" class="topic-content">
+            <div class="topic-header">
+                <h2>Inheritance</h2>
+                <p>Derive classes from existing classes</p>
+            </div>
+
+            <div class="explanation">
+                <h3>ðŸ”— Inheritance Concept</h3>
+                <p>Inheritance allows a class to inherit properties and methods from another class, promoting code reusability and establishing relationships between classes.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>ðŸ’¡ Inheritance Example</h4>
+                <div class="code-block">
+<span class="comment">// Parent class</span>
+<span class="keyword">public</span> <span class="keyword">class</span> Animal {
+    <span class="keyword">public</span> <span class="keyword">void</span> <span class="function">eat</span>() {
+        System.out.<span class="function">println</span>(<span class="string">"Eating..."</span>);
+    }
+}
+
+<span class="comment">// Child class</span>
+<span class="keyword">public</span> <span class="keyword">class</span> Dog <span class="keyword">extends</span> Animal {
+    <span class="keyword">public</span> <span class="keyword">void</span> <span class="function">bark</span>() {
+        System.out.<span class="function">println</span>(<span class="string">"Woof!"</span>);
+    }
+}
+
+Dog dog = <span class="keyword">new</span> Dog();
+dog.<span class="function">eat</span>();
+dog.<span class="function">bark</span>();
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h4>ðŸ“š Resources</h4>
+                <button class="download-btn" disabled>Inheritance Guide</button>
+                <button class="download-btn alt" disabled>Oracle Docs</button>
+            </div>
+        </div>
+
+        <!-- Packages -->
+        <div id="packages" class="topic-content">
+            <div class="topic-header">
+                <h2>Packages & Imports</h2>
+                <p>Organize code using packages</p>
+            </div>
+
+            <div class="explanation">
+                <h3>ðŸ“ Packages in Java</h3>
+                <p>Packages help organize related classes into namespaces and prevent naming conflicts. Java provides many built-in packages for common functionality.</p>
+            </div>
+
+            <div class="example-box">
+                <h4>ðŸ’¡ Package Example</h4>
+                <div class="code-block">
+<span class="comment">// Package declaration</span>
+<span class="keyword">package</span> com.example;
+
+<span class="comment">// Import statements</span>
+<span class="keyword">import</span> java.util.ArrayList;
+<span class="keyword">import</span> java.io.*;
+
+<span class="keyword">public</span> <span class="keyword">class</span> MyClass {
+    ArrayList&lt;String&gt; list = <span class="keyword">new</span> ArrayList&lt;&gt;();
+    list.<span class="function">add</span>(<span class="string">"Item 1"</span>);
+}
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h4>ðŸ”§ Packages Reference</h4>
+                <button class="download-btn" disabled>Packages Guide</button>
+                <button class="download-btn alt" disabled>Oracle Docs</button>
+            </div>
+        </div>
+
+        <!-- Practice -->
+        <div id="practice" class="topic-content">
+            <div class="topic-header">
+                <h2>Practice & Projects</h2>
+                <p>Hands-on exercises and project ideas</p>
+            </div>
+
+            <div class="explanation">
+                <h3>ðŸŽ¯ Learning Path</h3>
+                <p>Build your Java skills with progressive projects. Start simple and advance to enterprise applications.</p>
+                <ul style="margin-left: 20px; color: #4b5563;">
+                    <li><strong>Beginner:</strong> Bank Account, Todo List, Simple Games</li>
+                    <li><strong>Intermediate:</strong> Desktop GUI Apps, File Management, Chat Application</li>
+                    <li><strong>Advanced:</strong> Web Servers, Database Applications, Spring Boot</li>
+                </ul>
+            </div>
+
+            <div class="example-box">
+                <h4>ðŸ’¡ Simple Bank Account</h4>
+                <div class="code-block">
+<span class="keyword">public</span> <span class="keyword">class</span> BankAccount {
+    <span class="keyword">private</span> <span class="keyword">double</span> balance;
+    
+    <span class="keyword">public</span> <span class="keyword">void</span> <span class="function">deposit</span>(<span class="keyword">double</span> amount) {
+        balance += amount;
+    }
+    
+    <span class="keyword">public</span> <span class="keyword">double</span> <span class="function">getBalance</span>() {
+        <span class="keyword">return</span> balance;
+    }
+}
+                </div>
+            </div>
+
+            <div class="download-section">
+                <h4>ðŸš€ Practice Platforms</h4>
+                <button class="download-btn" disabled>CodeWars</button>
+                <button class="download-btn alt" disabled>HackerRank</button>
+                <button class="download-btn" disabled>LeetCode</button>
+            </div>
+        </div>
+    </main>
+</div>
+
+<footer>
+    <p>&copy; 2025 Abroad Education Hub. All rights reserved.</p>
+    <p style="font-size: 14px; color: #9ca3af; margin-top: 15px;">
+        <a href="#" target="_blank" style="color: #60a5fa; text-decoration: none;">Oracle Java</a> | 
+        <a href="#" target="_blank" style="color: #60a5fa; text-decoration: none;">W3Schools</a> | 
+        <a href="#" target="_blank" style="color: #60a5fa; text-decoration: none;">Java Docs</a>
+    </p>
+</footer>
+
+<script>
+    const topicLinks = document.querySelectorAll('.topic-link');
+    const topicContents = document.querySelectorAll('.topic-content');
+
+    topicLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            topicLinks.forEach(l => l.classList.remove('active'));
+            topicContents.forEach(content => content.classList.remove('active'));
+            link.classList.add('active');
+            const topicId = link.getAttribute('data-topic');
+            document.getElementById(topicId).classList.add('active');
+            document.querySelector('.content-area').scrollTop = 0;
+        });
+    });
+</script>
+
+</body>
+</html>
+
+

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Abroad By Country - Abroad Education Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .countries-header-scroll {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px 0;
+            margin-bottom: 20px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+        }
+        .countries-header-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+        .countries-header-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .countries-header-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+        }
+        .countries-header-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+        .country-header-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 25px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 0 10px;
+            border-radius: 8px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        .country-header-item:hover {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: white;
+            transform: scale(1.05);
+        }
+        .flag-large {
+            font-size: 32px;
+            display: inline-block;
+        }
+        .country-name {
+            font-weight: 600;
+            font-size: 16px;
+            white-space: nowrap;
+        }
+        
+        .countries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+            padding: 20px;
+        }
+        .country-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            display: block;
+        }
+        .country-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        .country-card.usa { color: #fff; background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); }
+        .country-card.uk { background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%); }
+        .country-card.canada { background: linear-gradient(135deg, #7c2d12 0%, #ea580c 100%); }
+        .country-card.australia { background: linear-gradient(135deg, #065f46 0%, #10b981 100%); }
+        .country-card.germany { background: linear-gradient(135deg, #1f2937 0%, #4b5563 100%); }
+        .country-card h3 {
+            margin-top: 0;
+            font-size: 28px;
+            border-bottom: 2px solid rgba(255,255,255,0.3);
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .country-flag {
+            font-size: 36px;
+            display: inline-block;
+        }
+        .country-card p {
+            margin: 10px 0;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .country-card .features {
+            margin-top: 15px;
+            font-size: 12px;
+        }
+        .feature-tag {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin: 5px 5px 5px 0;
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .hero-section h1 {
+            font-size: 42px;
+            margin: 0;
+            margin-bottom: 10px;
+        }
+        .hero-section p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            .country-header-item {
+                padding: 12px 15px;
+                margin: 0 5px;
+                font-size: 14px;
+            }
+            .flag-large {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">🌍 Abroad Education</a>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="programs.html">Programs</a></li>
+                <li class="dropdown">
+                    <a href="countries.html" class="active">Countries</a>
+                    <div class="dropdown-content">
+                        <a href="usa.html">🇺🇸 United States</a>
+                        <a href="uk.html">🇬🇧 United Kingdom</a>
+                        <a href="canada.html">🇨🇦 Canada</a>
+                        <a href="australia.html">🇦🇺 Australia</a>
+                        <a href="germany.html">🇩🇪 Germany</a>
+                        <a href="countries.html">📋 All Countries</a>
+                    </div>
+                </li>
+                <li><a href="jobs.html">Jobs</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Scrollable Countries Header -->
+    <div class="countries-header-scroll">
+        <div style="display: flex; padding: 0 20px;">
+            <a href="usa.html" class="country-header-item" title="Study in United States">
+                <span class="flag-large">🇺🇸</span>
+                <span class="country-name">USA</span>
+            </a>
+            <a href="uk.html" class="country-header-item" title="Study in United Kingdom">
+                <span class="flag-large">🇬🇧</span>
+                <span class="country-name">UK</span>
+            </a>
+            <a href="canada.html" class="country-header-item" title="Study in Canada">
+                <span class="flag-large">🇨🇦</span>
+                <span class="country-name">Canada</span>
+            </a>
+            <a href="australia.html" class="country-header-item" title="Study in Australia">
+                <span class="flag-large">🇦🇺</span>
+                <span class="country-name">Australia</span>
+            </a>
+            <a href="germany.html" class="country-header-item" title="Study in Germany">
+                <span class="flag-large">🇩🇪</span>
+                <span class="country-name">Germany</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-section">
+        <h1>📚 Study Abroad Destinations</h1>
+        <p>Explore detailed guides, requirements, and processes for each country</p>
+    </div>
+
+    <div class="container">
+        <h2 style="text-align: center; margin-bottom: 30px;">Choose Your Study Destination</h2>
+        
+        <div class="countries-grid">
+            <a href="usa.html" class="country-card usa">
+                <h3><span class="country-flag">🇺🇸</span> USA</h3>
+                <p>Study at world-class universities with diverse programs</p>
+                <div class="features">
+                    <span class="feature-tag">F-1 Visa</span>
+                    <span class="feature-tag">Universities</span>
+                    <span class="feature-tag">Scholarships</span>
+                </div>
+            </a>
+
+            <a href="uk.html" class="country-card uk">
+                <h3><span class="country-flag">🇬🇧</span> UK</h3>
+                <p>Experience historic universities and prestigious institutions</p>
+                <div class="features">
+                    <span class="feature-tag">Student Visa</span>
+                    <span class="feature-tag">Russell Group</span>
+                    <span class="feature-tag">Grants</span>
+                </div>
+            </a>
+
+            <a href="canada.html" class="country-card canada">
+                <h3><span class="country-flag">🇨🇦</span> Canada</h3>
+                <p>Pursue education with post-study work opportunities</p>
+                <div class="features">
+                    <span class="feature-tag">Study Permit</span>
+                    <span class="feature-tag">Work Rights</span>
+                    <span class="feature-tag">PR Path</span>
+                </div>
+            </a>
+
+            <a href="australia.html" class="country-card australia">
+                <h3><span class="country-flag">🇦🇺</span> Australia</h3>
+                <p>Study in a vibrant environment with quality education</p>
+                <div class="features">
+                    <span class="feature-tag">Student Visa</span>
+                    <span class="feature-tag">Work Options</span>
+                    <span class="feature-tag">Sponsorship</span>
+                </div>
+            </a>
+
+            <a href="germany.html" class="country-card germany">
+                <h3><span class="country-flag">🇩🇪</span> Germany</h3>
+                <p>Access affordable education with strong academics</p>
+                <div class="features">
+                    <span class="feature-tag">Visa</span>
+                    <span class="feature-tag">Tuition-Free</span>
+                    <span class="feature-tag">Scholarships</span>
+                </div>
+            </a>
+        </div>
+
+        <div style="background: #f0f4f8; padding: 30px; border-radius: 10px; margin-top: 40px;">
+            <h3>How to Use This Guide</h3>
+            <ol>
+                <li><strong>Select a Country:</strong> Click on any country card above to view detailed information</li>
+                <li><strong>Read FAQs:</strong> Find answers to common questions about each country</li>
+                <li><strong>View Application Process:</strong> Step-by-step roadmap for the application process</li>
+                <li><strong>Check Documentation:</strong> Complete list of required documents</li>
+                <li><strong>Download Resources:</strong> Access guides and checklists</li>
+            </ol>
+        </div>
+    </div>
+
+    <footer>
+        <div class="newsletter-section">
+            <h5>📬 Subscribe to Our Newsletter</h5>
+            <p style="margin: 10px 0 15px 0; color: #d1d5db; font-size: 14px;">Get latest updates on study abroad opportunities, visa changes, and scholarship deadlines!</p>
+            <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+            <div class="social-links">
+                <a href="#" title="Facebook">f</a>
+                <a href="#" title="Twitter">𝕏</a>
+                <a href="#" title="LinkedIn">in</a>
+                <a href="#" title="Instagram">📷</a>
+            </div>
+        </div>
+
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>🌍 About Us</h4>
+                <p style="color: #d1d5db; font-size: 14px; line-height: 1.6;">Abroad Education Hub is your comprehensive guide to studying globally. We provide detailed information on universities, visa processes, scholarships, and job opportunities across 5 major destinations.</p>
+                <p style="color: #9ca3af; font-size: 12px; margin-top: 10px;"><strong>Est:</strong> 2025 | <strong>Students Served:</strong> 5000+ | <strong>Universities:</strong> 50+</p>
+            </div>
+            
+            <div class="footer-section">
+                <h4>📚 Explore</h4>
+                <ul>
+                    <li><a href="index.html">🏠 Home</a></li>
+                    <li><a href="programs.html">📖 Study Programs</a></li>
+                    <li><a href="countries.html">🗺️ All Countries</a></li>
+                    <li><a href="jobs.html">💼 Job Opportunities</a></li>
+                    <li><a href="blog.html">📰 Blog & Resources</a></li>
+                    <li><a href="Contact.html">✉️ Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4>🌐 Study Destinations</h4>
+                <div class="country-links">
+                    <a href="usa.html">🇺🇸 USA</a>
+                    <a href="uk.html">🇬🇧 UK</a>
+                    <a href="canada.html">🇨🇦 Canada</a>
+                    <a href="australia.html">🇦🇺 Australia</a>
+                    <a href="germany.html">🇩🇪 Germany</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h4>🛠️ Resources</h4>
+                <ul>
+                    <li><a href="blog.html">💡 Visa Guides</a></li>
+                    <li><a href="blog.html">📋 Application Checklists</a></li>
+                    <li><a href="blog.html">💰 Scholarship Info</a></li>
+                    <li><a href="blog.html">🎓 Test Prep Tips</a></li>
+                    <li><a href="blog.html">✈️ Travel Planning</a></li>
+                    <li><a href="About.html">❓ FAQs</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>📞 Contact & Support</h4>
+                <ul>
+                    <li><strong style="color: #fff;">Email:</strong><br><a href="mailto:info@abroadeduhub.com">info@abroadeduhub.com</a></li>
+                    <li><strong style="color: #fff;">Support:</strong><br><a href="mailto:support@abroadeduhub.com">support@abroadeduhub.com</a></li>
+                    <li><strong style="color: #fff;">Phone:</strong><br><a href="tel:+18001234567">+1 (800) 123-4567</a></li>
+                    <li><strong style="color: #fff;">Hours:</strong><br>Mon-Fri: 9AM-6PM EST</li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>⚖️ Legal</h4>
+                <ul>
+                    <li><a href="Contact.html">📋 Privacy Policy</a></li>
+                    <li><a href="Contact.html">📜 Terms of Service</a></li>
+                    <li><a href="Contact.html">🍪 Cookie Policy</a></li>
+                    <li><a href="Contact.html">📝 Disclaimer</a></li>
+                    <li><a href="Contact.html">♿ Accessibility</a></li>
+                    <li><a href="Contact.html">📧 Sitemap</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Abroad Education Hub. All rights reserved. | Helping students achieve their global education dreams 🌟</p>
+            <p style="font-size: 12px; margin-top: 10px; color: #6b7280;">Disclaimer: Information provided is for educational purposes. Please verify with official sources.</p>
+        </div>
+    </footer>
+
+    <script>
+    function handleSubscribe(event) {
+        event.preventDefault();
+        alert('Thank you for subscribing! Check your email for confirmation.');
+        event.target.reset();
+    }
+    </script>
+</body>
+</html>

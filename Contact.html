@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contact Abroad Education Hub for admissions, technical support, and general inquiries about studying abroad.">
+    <meta name="keywords" content="contact, admissions, support, study abroad">
+    <meta name="google-site-verification" content="your-google-verification-code">
+    <title>Contact Us – Abroad Education Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="canonical" href="https://abroadlearn.com/Contact.html">
+    
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f7fa; }
+        .navbar { background: #1f2937; color: white; padding: 15px 0; position: sticky; top: 0; z-index: 100; }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+        .logo { font-size: 24px; font-weight: bold; color: #fff; text-decoration: none; }
+        .nav-menu { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; }
+        .nav-menu a { color: white; text-decoration: none; transition: color 0.3s; }
+        .nav-menu a:hover { color: #3b82f6; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        .page-header { text-align: center; margin-bottom: 50px; }
+        .page-header h1 { font-size: 42px; color: #1f2937; margin: 0 10px 10px 0; }
+        .page-header p { color: #6b7280; font-size: 18px; }
+        
+        .contact-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; margin-bottom: 50px; }
+        
+        .info-sections { display: grid; grid-template-columns: 1fr; gap: 25px; }
+        .info-card { background: white; border-radius: 10px; padding: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-left: 4px solid #3b82f6; transition: transform 0.3s, box-shadow 0.3s; }
+        .info-card:hover { transform: translateY(-5px); box-shadow: 0 8px 16px rgba(0,0,0,0.15); }
+        .info-card.admissions { border-left-color: #10b981; }
+        .info-card.technical { border-left-color: #f59e0b; }
+        .info-card.general { border-left-color: #3b82f6; }
+        
+        .info-card h3 { margin-top: 0; margin-bottom: 15px; font-size: 20px; color: #1f2937; }
+        .info-card p { margin: 10px 0; color: #6b7280; line-height: 1.6; }
+        .info-card strong { color: #1f2937; }
+        
+        .form-section { background: white; border-radius: 10px; padding: 30px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        
+        .form-tabs { display: flex; gap: 0; margin-bottom: 30px; border-bottom: 2px solid #e5e7eb; }
+        .form-tab-btn { padding: 15px 25px; background: none; border: none; cursor: pointer; font-size: 16px; font-weight: 500; color: #6b7280; border-bottom: 3px solid transparent; transition: all 0.3s; }
+        .form-tab-btn.active { color: #3b82f6; border-bottom-color: #3b82f6; }
+        .form-tab-btn:hover { color: #3b82f6; }
+        
+        .form-content { display: none; }
+        .form-content.active { display: block; animation: slideIn 0.3s ease-in; }
+        
+        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: #1f2937; font-weight: 500; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; font-family: inherit; transition: border-color 0.3s; box-sizing: border-box; }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        
+        .form-button { padding: 12px 30px; background: #3b82f6; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: 500; transition: background 0.3s; width: 100%; }
+        .form-button:hover { background: #2563eb; }
+        .form-button:active { transform: scale(0.98); }
+        
+        .checkbox-group { display: flex; gap: 20px; margin-top: 10px; flex-wrap: wrap; }
+        .checkbox-item { display: flex; align-items: center; gap: 8px; }
+        .checkbox-item input[type="checkbox"] { cursor: pointer; }
+        .checkbox-item input[type="radio"] { cursor: pointer; }
+        .checkbox-item label { margin: 0; cursor: pointer; }
+        
+        .success-message { display: none; background: #ecfdf5; color: #065f46; padding: 15px; border-radius: 6px; margin-bottom: 20px; border-left: 4px solid #10b981; }
+        .error-message { display: none; background: #fee2e2; color: #991b1b; padding: 15px; border-radius: 6px; margin-bottom: 20px; border-left: 4px solid #dc2626; }
+        
+        .email-verification { background: #eff6ff; padding: 20px; border-radius: 8px; border-left: 4px solid #0284c7; margin-bottom: 20px; }
+        .email-verification h4 { margin-top: 0; color: #0c4a6e; }
+        .email-verification p { color: #0369a1; margin: 8px 0; }
+        .verification-badge { display: inline-block; background: #06b6d4; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-top: 10px; }
+        
+        footer { background: #1f2937; color: white; padding: 40px 20px; margin-top: 60px; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid #4b5563; }
+        
+        @media (max-width: 768px) {
+            .contact-grid { grid-template-columns: 1fr; }
+            .form-row { grid-template-columns: 1fr; }
+            .nav-menu { flex-direction: column; gap: 15px; }
+            .page-header h1 { font-size: 32px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">🌍 Abroad Education</a>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="countries.html">Countries</a></li>
+            <li><a href="jobs.html">Jobs</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="Contact.html" style="color: #3b82f6; font-weight: bold;">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="page-header">
+        <h1>📞 Contact Us</h1>
+        <p>We're here to help you on your study abroad journey. Choose your inquiry type and connect with us!</p>
+    </div>
+
+    <div class="contact-grid">
+        <!-- Left Column: Contact Information -->
+        <div class="info-sections">
+            <!-- General Inquiries -->
+            <div class="info-card general">
+                <h3>📧 General Inquiries</h3>
+                <p><strong>Email:</strong> <a href="mailto:info@abroadeduhub.com" style="color: #3b82f6; text-decoration: none;">info@abroadeduhub.com</a></p>
+                <p><strong>Phone:</strong> <a href="tel:+18001234567" style="color: #3b82f6; text-decoration: none;">+1 (800) 123-4567</a></p>
+                <p><strong>Response Time:</strong> 24-48 hours</p>
+                <p><strong>Hours:</strong> Mon-Fri: 9AM-6PM EST</p>
+            </div>
+
+            <!-- Admissions & Applications -->
+            <div class="info-card admissions">
+                <h3>🎓 Admissions & Applications</h3>
+                <p><strong>Email:</strong> <a href="mailto:admissions@abroadeduhub.com" style="color: #10b981; text-decoration: none;">admissions@abroadeduhub.com</a></p>
+                <p><strong>Phone:</strong> <a href="tel:+18001234568" style="color: #10b981; text-decoration: none;">+1 (800) 123-4568</a></p>
+                <p><strong>Response Time:</strong> 12-24 hours</p>
+                <p><strong>Hours:</strong> Mon-Sat: 10AM-8PM EST</p>
+            </div>
+
+            <!-- Technical Support -->
+            <div class="info-card technical">
+                <h3>💻 Technical Support</h3>
+                <p><strong>Email:</strong> <a href="mailto:support@abroadeduhub.com" style="color: #f59e0b; text-decoration: none;">support@abroadeduhub.com</a></p>
+                <p><strong>Phone:</strong> <a href="tel:+18001234569" style="color: #f59e0b; text-decoration: none;">+1 (800) 123-4569</a></p>
+                <p><strong>Response Time:</strong> 4-8 hours</p>
+                <p><strong>Hours:</strong> Mon-Sun: 8AM-11PM EST</p>
+            </div>
+        </div>
+
+        <!-- Right Column: Contact Form -->
+        <div class="form-section">
+            <h2 style="margin-top: 0; color: #1f2937;">Send us a Message</h2>
+            
+            <!-- Email Verification Info -->
+            <div class="email-verification">
+                <h4>✓ Email Authentication</h4>
+                <p>Your email will be verified for security. You'll receive a confirmation email after submission.</p>
+                <span class="verification-badge">🔒 Secure & Encrypted</span>
+            </div>
+
+            <!-- Messages Display -->
+            <div class="success-message" id="successMsg">
+                ✓ <strong>Message sent successfully!</strong> We've sent a verification email to your address. You'll hear from us soon.
+            </div>
+            <div class="error-message" id="errorMsg"></div>
+
+            <!-- Form Tabs -->
+            <div class="form-tabs">
+                <button class="form-tab-btn active" onclick="switchForm(event, 'general')">General Inquiry</button>
+                <button class="form-tab-btn" onclick="switchForm(event, 'admissions')">Admissions</button>
+                <button class="form-tab-btn" onclick="switchForm(event, 'support')">Technical Support</button>
+            </div>
+
+            <!-- General Inquiry Form -->
+            <form class="form-content active" id="general" onsubmit="handleFormSubmit(event, 'general')">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="general_name">Full Name *</label>
+                        <input type="text" id="general_name" name="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="general_email">Email Address *</label>
+                        <input type="email" id="general_email" name="email" placeholder="john@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="general_phone">Phone Number</label>
+                        <input type="tel" id="general_phone" name="phone" placeholder="+1 (800) 000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="general_country">Country *</label>
+                        <select id="general_country" name="country" required>
+                            <option value="">Select your country</option>
+                            <option value="India">India</option>
+                            <option value="USA">USA</option>
+                            <option value="UK">UK</option>
+                            <option value="Canada">Canada</option>
+                            <option value="Australia">Australia</option>
+                            <option value="Germany">Germany</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="general_subject">Subject *</label>
+                    <input type="text" id="general_subject" name="subject" placeholder="What is your inquiry about?" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="general_message">Message *</label>
+                    <textarea id="general_message" name="message" placeholder="Please describe your inquiry in detail..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <input type="checkbox" id="general_updates" name="updates" value="yes">
+                    <label for="general_updates" style="display: inline; margin: 0;">Send me updates on study abroad opportunities</label>
+                </div>
+
+                <button type="submit" class="form-button">Send Message</button>
+            </form>
+
+            <!-- Admissions Form -->
+            <form class="form-content" id="admissions" onsubmit="handleFormSubmit(event, 'admissions')">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="admin_name">Full Name *</label>
+                        <input type="text" id="admin_name" name="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="admin_email">Email Address *</label>
+                        <input type="email" id="admin_email" name="email" placeholder="john@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="admin_phone">Phone Number *</label>
+                        <input type="tel" id="admin_phone" name="phone" placeholder="+1 (800) 000-0000" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="admin_country">Preferred Country *</label>
+                        <select id="admin_country" name="country" required>
+                            <option value="">Select destination</option>
+                            <option value="USA">🇺🇸 United States</option>
+                            <option value="UK">🇬🇧 United Kingdom</option>
+                            <option value="Canada">🇨🇦 Canada</option>
+                            <option value="Australia">🇦🇺 Australia</option>
+                            <option value="Germany">🇩🇪 Germany</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="admin_degree">Degree Level *</label>
+                        <select id="admin_degree" name="degree" required>
+                            <option value="">Select degree</option>
+                            <option value="Bachelor">Bachelor's Degree</option>
+                            <option value="Master">Master's Degree</option>
+                            <option value="PhD">PhD/Doctoral</option>
+                            <option value="Diploma">Diploma</option>
+                            <option value="Certificate">Certificate Program</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="admin_field">Field of Study *</label>
+                        <input type="text" id="admin_field" name="field" placeholder="e.g., Computer Science, Medicine" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>When are you planning to study? *</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="radio" id="admin_timing_current" name="timing" value="Current Year" required>
+                            <label for="admin_timing_current">Current Year</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="admin_timing_next" name="timing" value="Next Year">
+                            <label for="admin_timing_next">Next Year</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="admin_timing_later" name="timing" value="Later">
+                            <label for="admin_timing_later">Later</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="admin_message">Tell us about your profile *</label>
+                    <textarea id="admin_message" name="message" placeholder="Your academic background, test scores, achievements, etc..." required></textarea>
+                </div>
+
+                <button type="submit" class="form-button">Apply Now</button>
+            </form>
+
+            <!-- Technical Support Form -->
+            <form class="form-content" id="support" onsubmit="handleFormSubmit(event, 'support')">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tech_name">Full Name *</label>
+                        <input type="text" id="tech_name" name="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="tech_email">Email Address *</label>
+                        <input type="email" id="tech_email" name="email" placeholder="john@example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="tech_phone">Phone Number</label>
+                        <input type="tel" id="tech_phone" name="phone" placeholder="+1 (800) 000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="tech_category">Issue Category *</label>
+                        <select id="tech_category" name="category" required>
+                            <option value="">Select category</option>
+                            <option value="Login Issue">Login/Account Issue</option>
+                            <option value="Application Submission">Application Submission Problem</option>
+                            <option value="Payment Issue">Payment/Billing Issue</option>
+                            <option value="Document Upload">Document Upload Problem</option>
+                            <option value="Website Error">Website Error/Bug</option>
+                            <option value="Other">Other Technical Issue</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="tech_subject">Subject *</label>
+                    <input type="text" id="tech_subject" name="subject" placeholder="Brief description of your issue" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="tech_priority">Priority Level *</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="radio" id="tech_priority_low" name="priority" value="Low" required>
+                            <label for="tech_priority_low">Low</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="tech_priority_medium" name="priority" value="Medium" checked>
+                            <label for="tech_priority_medium">Medium</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="radio" id="tech_priority_high" name="priority" value="High">
+                            <label for="tech_priority_high">High/Urgent</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="tech_message">Detailed Description *</label>
+                    <textarea id="tech_message" name="message" placeholder="Please provide detailed information about the issue, steps to reproduce, and any error messages..." required></textarea>
+                </div>
+
+                <button type="submit" class="form-button">Report Issue</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-content">
+        <div>
+            <h4>📍 Office Locations</h4>
+            <p><strong>USA:</strong> 123 Education Blvd, New York, NY 10001</p>
+            <p><strong>UK:</strong> 456 Study Lane, London, UK</p>
+            <p><strong>India:</strong> 789 Education Road, Delhi, India</p>
+        </div>
+        <div>
+            <h4>🕐 Business Hours</h4>
+            <p><strong>Monday-Friday:</strong> 9 AM - 6 PM EST</p>
+            <p><strong>Saturday:</strong> 10 AM - 4 PM EST</p>
+            <p><strong>Sunday:</strong> Closed</p>
+            <p style="margin-top: 10px; color: #9ca3af;"><em>Holiday hours may vary</em></p>
+        </div>
+        <div>
+            <h4>🔗 Quick Links</h4>
+            <p><a href="index.html" style="color: #60a5fa; text-decoration: none;">Home</a></p>
+            <p><a href="countries.html" style="color: #60a5fa; text-decoration: none;">Study Destinations</a></p>
+            <p><a href="programs.html" style="color: #60a5fa; text-decoration: none;">Programs</a></p>
+            <p><a href="blog.html" style="color: #60a5fa; text-decoration: none;">Blog & Resources</a></p>
+        </div>
+        <div>
+            <h4>📱 Follow Us</h4>
+            <p>
+                <a href="#" style="color: #60a5fa; text-decoration: none; margin-right: 15px;">Facebook 📘</a>
+                <a href="#" style="color: #60a5fa; text-decoration: none; margin-right: 15px;">Twitter 𝕏</a>
+            </p>
+            <p>
+                <a href="#" style="color: #60a5fa; text-decoration: none; margin-right: 15px;">LinkedIn 💼</a>
+                <a href="#" style="color: #60a5fa; text-decoration: none;">Instagram 📷</a>
+            </p>
+        </div>
+    </div>
+    
+    <!-- Legal & Compliance Section -->
+    <section style="max-width: 1200px; margin: 80px auto 0; padding: 60px 20px; background: white; border-top: 1px solid #e5e7eb;">
+        <div style="margin-bottom: 50px;">
+            <h2 style="font-size: 32px; color: #1f2937; margin-bottom: 30px; text-align: center;">Legal Information & Policies</h2>
+            <p style="color: #6b7280; line-height: 1.8; text-align: justify; margin-bottom: 20px;">Abroad Education Hub is committed to operating in full compliance with applicable international laws and regulations. We maintain the highest standards of transparency, data protection, and user privacy. Our policies are designed to protect your rights while ensuring a seamless educational experience. Please review our comprehensive legal documentation below to understand how we handle your information and what rights you have as our user.</p>
+        </div>
+        
+        <!-- Legal Links Grid -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 50px;">
+            <a href="#legal" style="display: flex; align-items: center; gap: 15px; padding: 20px; background: #f9fafb; border-radius: 8px; text-decoration: none; color: #1f2937; border-left: 4px solid #3b82f6; transition: all 0.3s;">
+                <span style="font-size: 28px;">⚖️</span>
+                <span style="font-weight: 600;">Legal</span>
+            </a>
+            <a href="#privacy" style="display: flex; align-items: center; gap: 15px; padding: 20px; background: #f9fafb; border-radius: 8px; text-decoration: none; color: #1f2937; border-left: 4px solid #10b981; transition: all 0.3s;">
+                <span style="font-size: 28px;">📋</span>
+                <span style="font-weight: 600;">Privacy Policy</span>
+            </a>
+            <a href="#terms" style="display: flex; align-items: center; gap: 15px; padding: 20px; background: #f9fafb; border-radius: 8px; text-decoration: none; color: #1f2937; border-left: 4px solid #f59e0b; transition: all 0.3s;">
+                <span style="font-size: 28px;">📜</span>
+                <span style="font-weight: 600;">Terms of Service</span>
+            </a>
+            <a href="#cookies" style="display: flex; align-items: center; gap: 15px; padding: 20px; background: #f9fafb; border-radius: 8px; text-decoration: none; color: #1f2937; border-left: 4px solid #ec4899; transition: all 0.3s;">
+                <span style="font-size: 28px;">🍪</span>
+                <span style="font-weight: 600;">Cookie Policy</span>
+            </a>
+            <a href="#disclaimer" style="display: flex; align-items: center; gap: 15px; padding: 20px; background: #f9fafb; border-radius: 8px; text-decoration: none; color: #1f2937; border-left: 4px solid #06b6d4; transition: all 0.3s;">
+                <span style="font-size: 28px;">📝</span>
+                <span style="font-weight: 600;">Disclaimer</span>
+            </a>
+            <a href="#accessibility" style="display: flex; align-items: center; gap: 15px; padding: 20px; background: #f9fafb; border-radius: 8px; text-decoration: none; color: #1f2937; border-left: 4px solid #8b5cf6; transition: all 0.3s;">
+                <span style="font-size: 28px;">♿</span>
+                <span style="font-weight: 600;">Accessibility</span>
+            </a>
+        </div>
+        
+        <!-- Detailed Policies -->
+        <div id="legal" style="margin-bottom: 40px; padding: 30px; background: #f0f9ff; border-radius: 8px; border-left: 4px solid #3b82f6;">
+            <h3 style="color: #1f2937; margin-top: 0;">⚖️ Legal Notice</h3>
+            <p style="color: #6b7280; line-height: 1.8;">Abroad Education Hub operates under international educational and technology laws. Our platform complies with GDPR, CCPA, and other regional data protection regulations. We maintain proper licensing and registrations in jurisdictions where required. All content provided on our platform is owned or licensed by Abroad Education Hub and protected by international copyright laws. Unauthorized reproduction or distribution is prohibited.</p>
+        </div>
+        
+        <div id="privacy" style="margin-bottom: 40px; padding: 30px; background: #ecfdf5; border-radius: 8px; border-left: 4px solid #10b981;">
+            <h3 style="color: #1f2937; margin-top: 0;">📋 Privacy Policy</h3>
+            <p style="color: #6b7280; line-height: 1.8;">We collect, process, and protect your personal data in compliance with international privacy standards. Your information is used solely for educational services, communications, and account management. We never sell or share your data with third parties without explicit consent. You have the right to access, correct, or delete your personal information at any time. Our systems employ encryption and secure authentication measures to protect your privacy.</p>
+        </div>
+        
+        <div id="terms" style="margin-bottom: 40px; padding: 30px; background: #fffbeb; border-radius: 8px; border-left: 4px solid #f59e0b;">
+            <h3 style="color: #1f2937; margin-top: 0;">📜 Terms of Service</h3>
+            <p style="color: #6b7280; line-height: 1.8;">By using Abroad Education Hub, you agree to our terms and conditions. Users must be at least 18 years old or have parental consent. Our service is provided "as is" without warranties. Users agree not to use our platform for illegal activities, harassment, or content infringement. We reserve the right to modify terms with reasonable notice. Termination of service may occur if users violate these terms. All disputes shall be resolved according to applicable jurisdiction laws.</p>
+        </div>
+        
+        <div id="cookies" style="margin-bottom: 40px; padding: 30px; background: #fce7f3; border-radius: 8px; border-left: 4px solid #ec4899;">
+            <h3 style="color: #1f2937; margin-top: 0;">🍪 Cookie Policy</h3>
+            <p style="color: #6b7280; line-height: 1.8;">Our website uses cookies and similar tracking technologies to enhance your experience. Essential cookies are required for site functionality. Analytical cookies help us understand user behavior. Marketing cookies deliver personalized content. You can control cookie preferences through your browser settings. We comply with ePrivacy Directive and obtain explicit consent for non-essential cookies. Third-party services may place cookies subject to their privacy policies. Cookie data is stored securely and never used for identity tracking without consent.</p>
+        </div>
+        
+        <div id="disclaimer" style="margin-bottom: 40px; padding: 30px; background: #cffafe; border-radius: 8px; border-left: 4px solid #06b6d4;">
+            <h3 style="color: #1f2937; margin-top: 0;">📝 Disclaimer</h3>
+            <p style="color: #6b7280; line-height: 1.8;">Abroad Education Hub provides educational information as a reference resource. We do not guarantee the accuracy, completeness, or timeliness of all information. University policies, fees, and admission requirements may change without notice. Users are responsible for verifying information directly with educational institutions. We are not liable for indirect damages, lost opportunities, or decisions made based on our content. Educational choices remain the user's responsibility. Always verify information through official institution channels before making commitments.</p>
+        </div>
+        
+        <div id="accessibility" style="margin-bottom: 40px; padding: 30px; background: #f3e8ff; border-radius: 8px; border-left: 4px solid #8b5cf6;">
+            <h3 style="color: #1f2937; margin-top: 0;">♿ Accessibility Statement</h3>
+            <p style="color: #6b7280; line-height: 1.8;">Abroad Education Hub is committed to digital accessibility for all users. Our website meets WCAG 2.1 Level AA standards where practicable. We provide alt text for images, keyboard navigation, screen reader compatibility, and adjustable font sizes. If you experience accessibility barriers, please contact us immediately at contact@abroadhub.com. We continuously work to improve accessibility and welcome feedback. Assistive technology users are supported through semantic HTML, ARIA labels, and high contrast options. Our mobile platform includes accessibility features required by iOS and Android standards.</p>
+        </div>
+        
+        <div id="sitemap" style="padding: 30px; background: #f5f3ff; border-radius: 8px; border-left: 4px solid #7c3aed; margin-bottom: 40px;">
+            <h3 style="color: #1f2937; margin-top: 0;">📧 Sitemap & Navigation</h3>
+            <p style="color: #6b7280; line-height: 1.8;">Our comprehensive sitemap includes links to all main sections: Home, Courses (Python, JavaScript, Java, C++, HTML, CSS, React, Node.js), Study Destinations (USA, UK, Canada, Australia, Germany), Blog, Jobs, Programs, and Contact. Regular sitemap updates ensure all pages are discoverable by search engines and users. Submit our sitemap to major search engines for optimal indexing. For specific page locations or features, use our site search or contact support. The sitemap is automatically generated and updated weekly.</p>
+        </div>
+        
+        <div style="text-align: center; padding: 20px; background: #f9fafb; border-radius: 8px;">
+            <p style="color: #6b7280; margin: 0;">Questions about our policies? <a href="#" style="color: #3b82f6; text-decoration: none; font-weight: 600;">Contact our Legal Team</a> or email us at <strong>legal@abroadhub.com</strong></p>
+        </div>
+    </section>
+
+    <div class="footer-bottom">
+        <p>&copy; 2025 Abroad Education Hub. All rights reserved. | <a href="#privacy" style="color: #60a5fa; text-decoration: none;">Privacy Policy</a> | <a href="#terms" style="color: #60a5fa; text-decoration: none;">Terms of Service</a> | <a href="#accessibility" style="color: #60a5fa; text-decoration: none;">Accessibility</a></p>
+    </div>
+</footer>
+
+<script>
+    function switchForm(event, formId) {
+        event.preventDefault();
+        
+        document.querySelectorAll('.form-content').forEach(form => {
+            form.classList.remove('active');
+        });
+        
+        document.querySelectorAll('.form-tab-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        
+        document.getElementById(formId).classList.add('active');
+        event.target.classList.add('active');
+        
+        document.getElementById('successMsg').style.display = 'none';
+        document.getElementById('errorMsg').style.display = 'none';
+    }
+
+    function handleFormSubmit(event, formType) {
+        event.preventDefault();
+        
+        const form = event.target;
+        const formData = new FormData(form);
+        const email = formData.get('email');
+        
+        if (!isValidEmail(email)) {
+            showError('Please enter a valid email address');
+            return;
+        }
+        
+        const data = {
+            type: formType,
+            timestamp: new Date().toISOString(),
+            data: Object.fromEntries(formData)
+        };
+        
+        console.log('Form submitted:', data);
+        
+        document.getElementById('successMsg').style.display = 'block';
+        document.getElementById('errorMsg').style.display = 'none';
+        
+        sendVerificationEmail(email, formType);
+        
+        form.reset();
+        
+        setTimeout(() => {
+            document.getElementById('successMsg').style.display = 'none';
+        }, 5000);
+    }
+
+    function isValidEmail(email) {
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailPattern.test(email);
+    }
+
+    function showError(message) {
+        const errorMsg = document.getElementById('errorMsg');
+        errorMsg.textContent = '✗ ' + message;
+        errorMsg.style.display = 'block';
+        
+        setTimeout(() => {
+            errorMsg.style.display = 'none';
+        }, 5000);
+    }
+
+    function sendVerificationEmail(email, formType) {
+        const emailType = {
+            'general': 'General Inquiry',
+            'admissions': 'Admissions Application',
+            'support': 'Technical Support Request'
+        };
+        
+        console.log(`Verification email sent to: ${email}`);
+        console.log(`Type: ${emailType[formType]}`);
+        console.log(`Verification link: https://example.com/verify?token=XYZ123`);
+    }
+</script>
+
+</body>
+</html>

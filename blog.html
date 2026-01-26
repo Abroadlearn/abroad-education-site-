@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog – AbroadLearn</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>AbroadLearn</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="programs.html">Programs</a>
+        <a href="jobs.html">Jobs</a>
+        <a href="blog.html">Blog</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">🌍 Abroad Education</a>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li class="dropdown">
+                <a href="countries.html">Countries</a>
+                <div class="dropdown-content">
+                    <a href="usa.html">🇺🇸 United States</a>
+                    <a href="uk.html">🇬🇧 United Kingdom</a>
+                    <a href="canada.html">🇨🇦 Canada</a>
+                    <a href="australia.html">🇦🇺 Australia</a>
+                    <a href="germany.html">🇩🇪 Germany</a>
+                    <a href="countries.html">📋 All Countries</a>
+                </div>
+            </li>
+            <li><a href="jobs.html">Jobs</a></li>
+            <li class="dropdown">
+                <a href="blog.html" class="active">Blog</a>
+                <div class="dropdown-content">
+                    <a href="blog.html">📰 Read Blog Posts</a>
+                    <a href="blog.html#add-post">✍️ Add New Post</a>
+                    <a href="blog.html#categories">📂 Categories</a>
+                </div>
+            </li>
+            <li><a href="Contact.html">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section class="content">
+    <h2>AbroadLearn Blog</h2>
+    <p>Tips, guides, and stories from students studying abroad</p>
+
+    <div class="blog-filters">
+        <input type="text" id="blogSearch" placeholder="Search articles..." onkeyup="filterBlogs()">
+        <select id="categoryFilter" onchange="filterBlogs()">
+            <option value="">All Categories</option>
+            <option value="Study Tips">Study Tips</option>
+            <option value="Visa Guide">Visa Guide</option>
+            <option value="Student Stories">Student Stories</option>
+            <option value="Career">Career</option>
+        </select>
+    </div>
+
+    <div class="blog-list">
+        <!-- Blog Post 1 -->
+        <div class="blog-card" data-category="Visa Guide">
+            <div class="blog-meta">
+                <span class="date">Dec 15, 2024</span>
+                <span class="category">Visa Guide</span>
+            </div>
+            <h3><a href="blog-post-1.html">Complete Guide to US Student Visa (F-1)</a></h3>
+            <p><strong>By Sarah Johnson</strong></p>
+            <p>Learn everything about the F-1 visa process, from documentation to interview tips. We break down the common questions and provide expert advice to increase your chances of approval...</p>
+            <div class="blog-tags">
+                <span class="tag">USA</span>
+                <span class="tag">Visa</span>
+                <span class="tag">F-1</span>
+            </div>
+            <a href="blog-post-1.html" class="read-more">Read More →</a>
+        </div>
+
+        <!-- Blog Post 2 -->
+        <div class="blog-card" data-category="Student Stories">
+            <div class="blog-meta">
+                <span class="date">Dec 10, 2024</span>
+                <span class="category">Student Stories</span>
+            </div>
+            <h3><a href="blog-post-2.html">From India to MIT: Priya's Journey</a></h3>
+            <p><strong>By Priya Sharma</strong></p>
+            <p>Read how Priya overcame challenges, secured scholarships, and made her dream of studying at MIT a reality. This inspiring story includes tips for other aspiring students...</p>
+            <div class="blog-tags">
+                <span class="tag">Scholarship</span>
+                <span class="tag">MIT</span>
+                <span class="tag">Success</span>
+            </div>
+            <a href="blog-post-2.html" class="read-more">Read More →</a>
+        </div>
+
+        <!-- Blog Post 3 -->
+        <div class="blog-card" data-category="Study Tips">
+            <div class="blog-meta">
+                <span class="date">Dec 5, 2024</span>
+                <span class="category">Study Tips</span>
+            </div>
+            <h3><a href="blog-post-3.html">Top 10 Study Hacks for International Students</a></h3>
+            <p><strong>By David Chen</strong></p>
+            <p>Master your coursework with these proven study techniques. From time management to language barriers, we cover everything you need to succeed academically abroad...</p>
+            <div class="blog-tags">
+                <span class="tag">Study</span>
+                <span class="tag">Academic</span>
+                <span class="tag">Tips</span>
+            </div>
+            <a href="blog-post-3.html" class="read-more">Read More →</a>
+        </div>
+
+        <!-- Blog Post 4 -->
+        <div class="blog-card" data-category="Career">
+            <div class="blog-meta">
+                <span class="date">Nov 28, 2024</span>
+                <span class="category">Career</span>
+            </div>
+            <h3><a href="blog-post-4.html">Maximizing OPT: Your Guide to Work After Graduation</a></h3>
+            <p><strong>By Michael Rodriguez</strong></p>
+            <p>Understand Optional Practical Training (OPT) and how to make the most of your work authorization. Learn about visa extension options and career advancement...</p>
+            <div class="blog-tags">
+                <span class="tag">Career</span>
+                <span class="tag">OPT</span>
+                <span class="tag">Work</span>
+            </div>
+            <a href="blog-post-4.html" class="read-more">Read More →</a>
+        </div>
+
+        <!-- Blog Post 5 -->
+        <div class="blog-card" data-category="Study Tips">
+            <div class="blog-meta">
+                <span class="date">Nov 20, 2024</span>
+                <span class="category">Study Tips</span>
+            </div>
+            <h3><a href="blog-post-5.html">Budget-Friendly Living for Students Abroad</a></h3>
+            <p><strong>By Emma Watson</strong></p>
+            <p>Live comfortably without breaking the bank! Discover money-saving tips, part-time job opportunities, and cost-effective living strategies for international students...</p>
+            <div class="blog-tags">
+                <span class="tag">Budget</span>
+                <span class="tag">Money</span>
+                <span class="tag">Lifestyle</span>
+            </div>
+            <a href="blog-post-5.html" class="read-more">Read More →</a>
+        </div>
+
+        <!-- Blog Post 6 -->
+        <div class="blog-card" data-category="Visa Guide">
+            <div class="blog-meta">
+                <span class="date">Nov 15, 2024</span>
+                <span class="category">Visa Guide</span>
+            </div>
+            <h3><a href="blog-post-6.html">Canada Study Permit: Everything You Need to Know</a></h3>
+            <p><strong>By James Wilson</strong></p>
+            <p>Get a detailed breakdown of the Canadian study permit process, processing times, and requirements. Plus, learn about the pathway to permanent residency...</p>
+            <div class="blog-tags">
+                <span class="tag">Canada</span>
+                <span class="tag">Study Permit</span>
+                <span class="tag">PR</span>
+            </div>
+            <a href="blog-post-6.html" class="read-more">Read More →</a>
+        </div>
+
+        <!-- Blog Post 7 -->
+        <div class="blog-card" data-category="Student Stories">
+            <div class="blog-meta">
+                <span class="date">Nov 10, 2024</span>
+                <span class="category">Student Stories</span>
+            </div>
+            <h3><a href="blog-post-7.html">Adjusting to Life in London: Emma's Experience</a></h3>
+            <p><strong>By Emma Liu</strong></p>
+            <p>Cultural adjustment, making new friends, and navigating life in a new country. Emma shares her personal experiences and practical advice for new students...</p>
+            <div class="blog-tags">
+                <span class="tag">UK</span>
+                <span class="tag">London</span>
+                <span class="tag">Culture</span>
+            </div>
+            <a href="blog-post-7.html" class="read-more">Read More →</a>
+        </div>
+
+        <!-- Blog Post 8 -->
+        <div class="blog-card" data-category="Career">
+            <div class="blog-meta">
+                <span class="date">Nov 5, 2024</span>
+                <span class="category">Career</span>
+            </div>
+            <h3><a href="blog-post-8.html">Building Your Professional Network Abroad</a></h3>
+            <p><strong>By Alex Thompson</strong></p>
+            <p>Networking tips for international students. Learn how to build meaningful professional relationships, attend industry events, and secure internships...</p>
+            <div class="blog-tags">
+                <span class="tag">Networking</span>
+                <span class="tag">Career</span>
+                <span class="tag">Professional</span>
+            </div>
+            <a href="blog-post-8.html" class="read-more">Read More →</a>
+        </div>
+    </div>
+</section>
+
+<section class="world-map-section">
+    <h2 id="categories">🗺️ Study Destinations & Blog Coverage</h2>
+    <p style="color: #666; margin-bottom: 20px;">Our blog covers study opportunities in these premium destinations worldwide. Hover over markers to learn more.</p>
+    <div class="map-container">
+        <svg class="world-map" viewBox="0 0 960 600" xmlns="http://www.w3.org/2000/svg">
+            <!-- Simplified world map outline -->
+            <path d="M100,150 L150,120 L200,140 L180,180 L100,150 M250,100 L300,80 L350,120 L300,160 L250,100 M450,200 L520,180 L550,240 L480,260 L450,200 M700,150 L800,120 L850,200 L780,240 L700,150 M200,350 L280,330 L300,400 L220,420 L200,350" 
+                  fill="none" stroke="#ccc" stroke-width="2"/>
+        </svg>
+        <div class="map-markers">
+            <div class="marker" style="left: 25%; top: 35%;">
+                <div class="marker-tooltip">🇺🇸 USA</div>
+            </div>
+            <div class="marker" style="left: 50%; top: 28%;">
+                <div class="marker-tooltip">🇬🇧 UK</div>
+            </div>
+            <div class="marker" style="left: 30%; top: 25%;">
+                <div class="marker-tooltip">🇨🇦 Canada</div>
+            </div>
+            <div class="marker" style="left: 75%; top: 60%;">
+                <div class="marker-tooltip">🇦🇺 Australia</div>
+            </div>
+            <div class="marker" style="left: 55%; top: 32%;">
+                <div class="marker-tooltip">🇩🇪 Germany</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container">
+    <div style="max-width: 600px; margin: 0 auto;">
+        <div id="add-post" class="blog-post-form">
+            <h3>✍️ Share Your Study Abroad Experience</h3>
+            <div class="admin-only-notice">
+                <strong>📝 Admin Only Feature:</strong> This section is for authorized bloggers and administrators to add new posts. Regular readers can submit guest posts through our contact form.
+            </div>
+            <form onsubmit="submitBlogPost(event)">
+                <div class="form-group">
+                    <label for="postTitle">Post Title *</label>
+                    <input type="text" id="postTitle" name="title" placeholder="Enter post title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="postAuthor">Author Name *</label>
+                    <input type="text" id="postAuthor" name="author" placeholder="Your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="postCategory">Category *</label>
+                    <select id="postCategory" name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="Visa Guide">Visa Guide</option>
+                        <option value="Study Tips">Study Tips</option>
+                        <option value="Student Stories">Student Stories</option>
+                        <option value="Career">Career</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="postTags">Tags (comma-separated) *</label>
+                    <input type="text" id="postTags" name="tags" placeholder="e.g. USA, Visa, F-1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="postContent">Post Content *</label>
+                    <textarea id="postContent" name="content" placeholder="Write your blog post content here..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="postDate">Publish Date *</label>
+                    <input type="date" id="postDate" name="date" required>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit">📤 Publish Post</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="newsletter-section">
+        <h5>📬 Subscribe to Our Newsletter</h5>
+        <p style="margin: 10px 0 15px 0; color: #d1d5db; font-size: 14px;">Get latest updates on study abroad opportunities, visa changes, and scholarship deadlines!</p>
+        <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+            <input type="email" placeholder="Enter your email" required>
+            <button type="submit">Subscribe</button>
+        </form>
+        <div class="social-links">
+            <a href="#" title="Facebook">f</a>
+            <a href="#" title="Twitter">𝕏</a>
+            <a href="#" title="LinkedIn">in</a>
+            <a href="#" title="Instagram">📷</a>
+        </div>
+    </div>
+
+    <div class="footer-container">
+        <div class="footer-section">
+            <h4>🌍 About Us</h4>
+            <p style="color: #d1d5db; font-size: 14px; line-height: 1.6;">Abroad Education Hub is your comprehensive guide to studying globally. We provide detailed information on universities, visa processes, scholarships, and job opportunities across 5 major destinations.</p>
+            <p style="color: #9ca3af; font-size: 12px; margin-top: 10px;"><strong>Est:</strong> 2025 | <strong>Students Served:</strong> 5000+ | <strong>Universities:</strong> 50+</p>
+        </div>
+        
+        <div class="footer-section">
+            <h4>📚 Explore</h4>
+            <ul>
+                <li><a href="index.html">🏠 Home</a></li>
+                <li><a href="programs.html">📖 Study Programs</a></li>
+                <li><a href="countries.html">🗺️ All Countries</a></li>
+                <li><a href="jobs.html">💼 Job Opportunities</a></li>
+                <li><a href="blog.html">📰 Blog & Resources</a></li>
+                <li><a href="Contact.html">✉️ Contact Us</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h4>🌐 Study Destinations</h4>
+            <div class="country-links">
+                <a href="usa.html">🇺🇸 USA</a>
+                <a href="uk.html">🇬🇧 UK</a>
+                <a href="canada.html">🇨🇦 Canada</a>
+                <a href="australia.html">🇦🇺 Australia</a>
+                <a href="germany.html">🇩🇪 Germany</a>
+            </div>
+        </div>
+        
+        <div class="footer-section">
+            <h4>🛠️ Resources</h4>
+            <ul>
+                <li><a href="blog.html">💡 Visa Guides</a></li>
+                <li><a href="blog.html">📋 Application Checklists</a></li>
+                <li><a href="blog.html">💰 Scholarship Info</a></li>
+                <li><a href="blog.html">🎓 Test Prep Tips</a></li>
+                <li><a href="blog.html">✈️ Travel Planning</a></li>
+                <li><a href="About.html">❓ FAQs</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h4>📞 Contact & Support</h4>
+            <ul>
+                <li><strong style="color: #fff;">Email:</strong><br><a href="mailto:info@abroadeduhub.com">info@abroadeduhub.com</a></li>
+                <li><strong style="color: #fff;">Support:</strong><br><a href="mailto:support@abroadeduhub.com">support@abroadeduhub.com</a></li>
+                <li><strong style="color: #fff;">Phone:</strong><br><a href="tel:+18001234567">+1 (800) 123-4567</a></li>
+                <li><strong style="color: #fff;">Hours:</strong><br>Mon-Fri: 9AM-6PM EST</li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h4>⚖️ Legal</h4>
+            <ul>
+                <li><a href="Contact.html">📋 Privacy Policy</a></li>
+                <li><a href="Contact.html">📜 Terms of Service</a></li>
+                <li><a href="Contact.html">🍪 Cookie Policy</a></li>
+                <li><a href="Contact.html">📝 Disclaimer</a></li>
+                <li><a href="Contact.html">♿ Accessibility</a></li>
+                <li><a href="Contact.html">📧 Sitemap</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <p>&copy; 2025 Abroad Education Hub. All rights reserved. | Helping students achieve their global education dreams 🌟</p>
+        <p style="font-size: 12px; margin-top: 10px; color: #6b7280;">Disclaimer: Information provided is for educational purposes. Please verify with official sources.</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
