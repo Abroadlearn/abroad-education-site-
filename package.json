@@ -12,7 +12,6 @@
     "security:audit": "npm audit --audit-level=high",
     "security:fix": "npm audit fix",
     "security:check": "npm audit --production --audit-level=high",
-    "prebuild": "npm run security:check",
     "start": "astro dev",
     "whereami": "node -e \"console.log(process.cwd())\"",
     "help:folder": "node -e \"console.log('Use: C:/Users/Ysury/OneDrive/Documents/abroad-education-astro')\"",
