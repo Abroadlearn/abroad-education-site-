@@ -1,0 +1,40 @@
+{
+  "name": "abroad-education-hub",
+  "version": "1.0.0",
+  "description": "Study Abroad Education Hub - Built with Astro",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "dev:open": "astro dev --open",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "security:audit": "npm audit --audit-level=high",
+    "security:fix": "npm audit fix",
+    "security:check": "npm audit --production --audit-level=high",
+    "prebuild": "npm run security:check",
+    "start": "astro dev",
+    "whereami": "node -e \"console.log(process.cwd())\"",
+    "help:folder": "node -e \"console.log('Use: C:/Users/Ysury/OneDrive/Documents/abroad-education-astro')\"",
+    "help:cd": "node -e \"console.log('cd C:/Users/Ysury/OneDrive/Documents/abroad-education-astro')\"",
+    "help:run": "node -e \"console.log('cd C:/Users/Ysury/OneDrive/Documents/abroad-education-astro && npm run dev')\"",
+    "help:run:site": "node -e \"console.log('cd C:/Users/Ysury/OneDrive/Documents/abroad-education-astro && npm install && npm run dev')\"",
+    "help:run:site:pwsh": "node -e \"console.log('Set-Location C:/Users/Ysury/OneDrive/Documents/abroad-education-astro; npm run dev')\"",
+    "run:open": "astro dev --open"
+  },
+  "keywords": [
+    "study-abroad",
+    "education",
+    "universities",
+    "visa-guide"
+  ],
+  "author": "Abroad Education Hub",
+  "license": "MIT",
+  "dependencies": {
+    "@astrojs/react": "^4.4.2",
+    "astro": "^4.0.0",
+    "jspdf": "^4.0.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  }
+}

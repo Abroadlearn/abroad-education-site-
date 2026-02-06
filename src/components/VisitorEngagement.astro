@@ -1,0 +1,395 @@
+---
+// Visitor Engagement Popup Component
+---
+
+<div id="visitor-popup" class="visitor-popup">
+    <div class="popup-content">
+        <button class="close-btn" id="close-popup" aria-label="Close popup">✕</button>
+        
+        <div class="popup-header">
+            <div class="popup-icon">💬</div>
+            <h2>Let's Connect!</h2>
+            <p>Get personalized guidance for your study abroad journey</p>
+        </div>
+
+        <form id="visitor-form" class="visitor-form">
+            <div class="form-group">
+                <label for="visitor-name">Full Name *</label>
+                <input type="text" id="visitor-name" name="name" placeholder="John Doe" required>
+            </div>
+
+            <div class="form-group">
+                <label for="visitor-email">Email Address *</label>
+                <input type="email" id="visitor-email" name="email" placeholder="john@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="visitor-phone">Phone Number</label>
+                <input type="tel" id="visitor-phone" name="phone" placeholder="+1 (555) 123-4567">
+            </div>
+
+            <div class="form-group">
+                <label for="visitor-interest">I'm interested in</label>
+                <select id="visitor-interest" name="interest">
+                    <option value="">Select an option</option>
+                    <option value="study-abroad">Study Abroad Programs</option>
+                    <option value="career-guidance">Career Guidance</option>
+                    <option value="course-selection">Course Selection</option>
+                    <option value="visa-support">Visa Support</option>
+                    <option value="scholarships">Scholarships</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+                <button type="button" class="btn-cancel" id="not-interested">Not Now</button>
+                <button type="submit" class="btn-submit">Get Started →</button>
+            </div>
+        </form>
+
+        <div id="thank-you-message" class="thank-you-message" style="display: none;">
+            <div class="success-icon">🎉</div>
+            <h3>Thank You!</h3>
+            <p>We've received your information. Our team will reach out to you soon!</p>
+            <button class="btn-close" id="close-success">Continue Exploring</button>
+        </div>
+
+        <div id="not-interested-message" class="not-interested-message" style="display: none;">
+            <div class="info-icon">👋</div>
+            <h3>No Problem!</h3>
+            <p>Feel free to explore our resources at your own pace. We're here when you need us!</p>
+            <div class="quick-links">
+                <a href="/programs">View Programs</a>
+                <a href="/career-finder">Try AI Career Finder</a>
+                <a href="/blog">Read Blog</a>
+            </div>
+            <button class="btn-close" id="close-not-interested">Continue</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const popup = document.getElementById('visitor-popup');
+    const closeBtn = document.getElementById('close-popup');
+    const form = document.getElementById('visitor-form');
+    const thankYouMsg = document.getElementById('thank-you-message');
+    const notInterestedBtn = document.getElementById('not-interested');
+    const notInterestedMsg = document.getElementById('not-interested-message');
+    const closeSuccess = document.getElementById('close-success');
+    const closeNotInterested = document.getElementById('close-not-interested');
+
+    // Show popup after 5 seconds if not shown before
+    setTimeout(() => {
+        const hasShown = sessionStorage.getItem('visitorPopupShown');
+        if (!hasShown) {
+            popup.style.display = 'flex';
+            sessionStorage.setItem('visitorPopupShown', 'true');
+        }
+    }, 5000);
+
+    // Close popup
+    closeBtn?.addEventListener('click', () => {
+        popup.style.display = 'none';
+    });
+
+    // Handle form submission
+    form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData);
+        
+        // Store in localStorage
+        localStorage.setItem('visitorInfo', JSON.stringify({
+            ...data,
+            timestamp: new Date().toISOString()
+        }));
+
+        // Show thank you message
+        form.style.display = 'none';
+        thankYouMsg.style.display = 'block';
+    });
+
+    // Handle "Not Now" button
+    notInterestedBtn?.addEventListener('click', () => {
+        form.style.display = 'none';
+        notInterestedMsg.style.display = 'block';
+    });
+
+    // Close success message
+    closeSuccess?.addEventListener('click', () => {
+        popup.style.display = 'none';
+    });
+
+    // Close not interested message
+    closeNotInterested?.addEventListener('click', () => {
+        popup.style.display = 'none';
+    });
+
+    // Close on outside click
+    popup?.addEventListener('click', (e) => {
+        if (e.target === popup) {
+            popup.style.display = 'none';
+        }
+    });
+</script>
+
+<style>
+    .visitor-popup {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(8px);
+        z-index: 10000;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+
+    .popup-content {
+        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        border-radius: 20px;
+        padding: 40px;
+        max-width: 500px;
+        width: 100%;
+        position: relative;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.2);
+        animation: slideUp 0.4s ease;
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: transparent;
+        border: none;
+        font-size: 24px;
+        color: #64748b;
+        cursor: pointer;
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+    }
+
+    .close-btn:hover {
+        background: #f1f5f9;
+        color: #0f172a;
+        transform: rotate(90deg);
+    }
+
+    .popup-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .popup-icon {
+        font-size: 48px;
+        margin-bottom: 15px;
+    }
+
+    .popup-header h2 {
+        font-size: 28px;
+        color: #0f172a;
+        margin: 0 0 10px 0;
+        font-weight: 800;
+        background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .popup-header p {
+        color: #64748b;
+        margin: 0;
+        font-size: 15px;
+    }
+
+    .visitor-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .form-group label {
+        color: #334155;
+        font-weight: 600;
+        font-size: 13px;
+    }
+
+    .form-group input,
+    .form-group select {
+        padding: 12px 16px;
+        border: 2px solid #e2e8f0;
+        border-radius: 10px;
+        font-size: 14px;
+        color: #0f172a;
+        background: white;
+        transition: all 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+        outline: none;
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    .form-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 10px;
+    }
+
+    .btn-cancel {
+        padding: 12px 20px;
+        background: transparent;
+        border: 2px solid #e2e8f0;
+        color: #64748b;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-size: 14px;
+    }
+
+    .btn-cancel:hover {
+        background: #f1f5f9;
+        border-color: #cbd5e1;
+        color: #475569;
+    }
+
+    .btn-submit {
+        padding: 12px 20px;
+        background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+        border: none;
+        color: white;
+        border-radius: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-size: 14px;
+    }
+
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+    }
+
+    .thank-you-message,
+    .not-interested-message {
+        text-align: center;
+        padding: 20px 0;
+    }
+
+    .success-icon,
+    .info-icon {
+        font-size: 60px;
+        margin-bottom: 20px;
+    }
+
+    .thank-you-message h3,
+    .not-interested-message h3 {
+        font-size: 24px;
+        color: #0f172a;
+        margin: 0 0 12px 0;
+        font-weight: 700;
+    }
+
+    .thank-you-message p,
+    .not-interested-message p {
+        color: #64748b;
+        margin: 0 0 25px 0;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .quick-links {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    .quick-links a {
+        padding: 12px 20px;
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        color: #6366f1;
+        text-decoration: none;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 14px;
+        transition: all 0.3s;
+    }
+
+    .quick-links a:hover {
+        background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+        color: white;
+        transform: translateX(5px);
+    }
+
+    .btn-close {
+        padding: 12px 30px;
+        background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+        border: none;
+        color: white;
+        border-radius: 10px;
+        font-weight: 700;
+        cursor: pointer;
+        font-size: 14px;
+        transition: all 0.3s;
+    }
+
+    .btn-close:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+    }
+
+    @media (max-width: 640px) {
+        .popup-content {
+            padding: 30px 20px;
+        }
+
+        .popup-header h2 {
+            font-size: 24px;
+        }
+
+        .form-actions {
+            grid-template-columns: 1fr;
+        }
+
+        .quick-links {
+            gap: 8px;
+        }
+    }
+</style>

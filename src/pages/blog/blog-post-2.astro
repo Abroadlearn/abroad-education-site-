@@ -1,0 +1,153 @@
+---
+// src/pages/blog/blog-post-2.astro
+import MainLayout from '@/layouts/MainLayout.astro';
+---
+
+<MainLayout title="Top Scholarships for International Students 2024" description="Discover the best scholarship opportunities worldwide for international students including Fulbright and university-specific awards.">
+    <article class="blog-post">
+        <header>
+            <h1>Top Scholarships for International Students in 2024</h1>
+            <div class="meta">📅 January 10, 2024 | ✍️ Finance Advisor</div>
+        </header>
+
+        <section class="content">
+            <p>Scholarships can significantly reduce the financial burden of studying abroad. Here's our comprehensive guide to the best scholarship opportunities available for international students in 2024.</p>
+
+            <h2>Global Scholarships</h2>
+
+            <h3>1. Fulbright Scholarship</h3>
+            <p>One of the most prestigious scholarships, Fulbright covers tuition, living expenses, and travel. Available for graduate students and young professionals from 160+ countries.</p>
+
+            <h3>2. Chevening Scholarships</h3>
+            <p>UK government-sponsored scholarships for Master's programs. Covers tuition and living costs for students from Commonwealth countries.</p>
+
+            <h3>3. DAAD Scholarships (Germany)</h3>
+            <p>Excellent for studying in Germany. DAAD offers scholarships for undergraduate, graduate, and PhD studies with monthly stipends.</p>
+
+            <h2>By Country</h2>
+
+            <div class="scholarship-grid">
+                <div class="scholarship-card">
+                    <h4>USA</h4>
+                    <ul>
+                        <li>Fulbright</li>
+                        <li>EducationUSA</li>
+                        <li>Princeton Scholarships</li>
+                        <li>Harvard Financial Aid</li>
+                    </ul>
+                </div>
+                <div class="scholarship-card">
+                    <h4>UK</h4>
+                    <ul>
+                        <li>Chevening</li>
+                        <li>British Council</li>
+                        <li>Oxford Scholarships</li>
+                        <li>Cambridge Bursaries</li>
+                    </ul>
+                </div>
+                <div class="scholarship-card">
+                    <h4>Canada</h4>
+                    <ul>
+                        <li>Vanier Canada</li>
+                        <li>Canadian Awards</li>
+                        <li>Provincial Scholarships</li>
+                        <li>University Awards</li>
+                    </ul>
+                </div>
+                <div class="scholarship-card">
+                    <h4>Australia</h4>
+                    <ul>
+                        <li>Australia Awards</li>
+                        <li>Endeavour</li>
+                        <li>University Scholarships</li>
+                        <li>Bilateral Scholarships</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h2>Application Tips</h2>
+            <p>Start your scholarship search early - most scholarships have deadlines 6-12 months before your intended start date. Tailor your essays to match each scholarship's criteria and be specific about why you're a good fit.</p>
+        </section>
+    </article>
+</MainLayout>
+
+<style>
+    .blog-post {
+        max-width: 750px;
+        margin: 60px auto 0;
+        padding: 40px 0;
+    }
+
+    .blog-post header {
+        text-align: center;
+        margin-bottom: 40px;
+        padding-bottom: 40px;
+        border-bottom: 2px solid #e2e8f0;
+    }
+
+    .blog-post h1 {
+        font-size: 36px;
+        font-weight: 800;
+        margin-bottom: 12px;
+    }
+
+    .meta {
+        color: #666;
+        font-size: 14px;
+    }
+
+    .content {
+        font-size: 15px;
+        line-height: 1.8;
+        color: #333;
+    }
+
+    .content p {
+        margin: 16px 0;
+    }
+
+    .content h2 {
+        font-size: 24px;
+        font-weight: 700;
+        margin: 32px 0 16px;
+    }
+
+    .content h3 {
+        font-size: 16px;
+        font-weight: 600;
+        margin: 20px 0 8px;
+    }
+
+    .scholarship-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin: 24px 0;
+    }
+
+    .scholarship-card {
+        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        padding: 16px;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .scholarship-card h4 {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #6366f1;
+    }
+
+    .scholarship-card ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .scholarship-card li {
+        font-size: 13px;
+        color: #666;
+        padding: 4px 0;
+    }
+</style>

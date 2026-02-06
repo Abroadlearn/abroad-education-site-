@@ -1,0 +1,226 @@
+---
+// src/components/Navbar.astro
+---
+
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+        <a href="/" class="logo-section">
+            <div class="logo-wrapper">
+                <svg class="logo-svg" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#8b5cf6;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#ec4899;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <circle cx="25" cy="25" r="23" fill="url(#logoGradient)" opacity="0.1"/>
+                    <path d="M25 10 L35 20 L30 20 L30 35 L20 35 L20 20 L15 20 Z" fill="url(#logoGradient)"/>
+                    <circle cx="25" cy="12" r="3" fill="url(#logoGradient)"/>
+                </svg>
+            </div>
+            <div class="logo-text">
+                <div class="company-name">GlobalEdu<span class="pro-badge">PRO</span></div>
+                <div class="tagline">Transform Your Future</div>
+            </div>
+        </a>
+        
+        <button class="get-started-btn" id="open-visitor-popup">
+            <span class="btn-icon">✨</span>
+            <span>Get Started</span>
+        </button>
+
+        <ul class="nav-menu">
+            <li><a href="/" class="nav-link"><span class="link-icon">🏠</span>Home</a></li>
+            <li><a href="/programs" class="nav-link"><span class="link-icon">📚</span>Programs</a></li>
+            <li><a href="/career-finder" class="nav-link"><span class="link-icon">🤖</span>AI Career Finder</a></li>
+            <li><a href="/career-learning-paths" class="nav-link"><span class="link-icon">🎯</span>Learning Paths</a></li>
+            <li class="dropdown">
+                <a href="/countries" class="nav-link"><span class="link-icon">🌍</span>Countries</a>
+                <div class="dropdown-content">
+                    <a href="/countries/usa"><span class="country-flag">🇺🇸</span>United States</a>
+                    <a href="/countries/uk"><span class="country-flag">🇬🇧</span>United Kingdom</a>
+                    <a href="/countries/canada"><span class="country-flag">🇨🇦</span>Canada</a>
+                    <a href="/countries/australia"><span class="country-flag">🇦🇺</span>Australia</a>
+                    <a href="/countries/germany"><span class="country-flag">🇩🇪</span>Germany</a>
+                    <a href="/countries"><span class="country-flag">📋</span>View All</a>
+                </div>
+            </li>
+
+            <li class="dropdown">
+                <a href="/blog" class="nav-link"><span class="link-icon">📖</span>Resources</a>
+                <div class="dropdown-content">
+                    <a href="/blog"><span class="country-flag">📰</span>Blog Posts</a>
+                    <a href="/blog#categories"><span class="country-flag">📂</span>Categories</a>
+                </div>
+            </li>
+            <li><a href="/about" class="nav-link"><span class="link-icon">ℹ️</span>About</a></li>
+        </ul>
+    </div>
+</nav>
+
+<script>
+    document.getElementById('open-visitor-popup')?.addEventListener('click', () => {
+        const popup = document.getElementById('visitor-popup');
+        if (popup) {
+            popup.style.display = 'flex';
+        }
+    });
+</script>
+
+<style>
+    .navbar {
+        background: linear-gradient(135deg, rgba(26, 31, 54, 0.95) 0%, rgba(45, 55, 72, 0.95) 100%);
+        backdrop-filter: blur(10px);
+        padding: 16px 0;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 12px 0 rgba(31, 41, 55, 0.1);
+        border-bottom: 1px solid rgba(226, 232, 240, 0.1);
+    }
+
+    .nav-container {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 16px;
+    }
+
+    .logo-section {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: #e2e8f0;
+    }
+
+    .logo-icon {
+        font-size: 28px;
+    }
+
+    .logo-text {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .company-name {
+        font-size: 18px;
+        font-weight: 700;
+        color: white;
+    }
+
+    .tagline {
+        font-size: 11px;
+        color: #94a3b8;
+    }
+
+    .nav-menu {
+        list-style: none;
+        display: flex;
+        gap: 30px;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .nav-menu a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        font-weight: 500;
+        padding: 8px 12px;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+        position: relative;
+        font-size: 14px;
+    }
+
+    .nav-menu a::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #6366f1, #ec4899);
+        transition: width 0.3s ease;
+    }
+
+    .nav-menu a:hover {
+        color: white;
+    }
+
+    .nav-menu a:hover::after {
+        width: 100%;
+    }
+
+    .dropdown {
+        position: relative;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        min-width: 200px;
+        box-shadow: 0 10px 25px 0 rgba(31, 41, 55, 0.12);
+        z-index: 1;
+        border-radius: 10px;
+        top: 100%;
+        left: 0;
+        margin-top: 8px;
+        border: 1px solid #e2e8f0;
+        overflow: hidden;
+    }
+
+    .dropdown:hover .dropdown-content {
+        display: block;
+        animation: slideDown 0.3s ease-in-out;
+    }
+
+    .dropdown-content a {
+        display: block;
+        color: #0f172a;
+        padding: 12px 16px;
+        font-size: 13px;
+        transition: all 0.3s ease;
+    }
+
+    .dropdown-content a:hover {
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        color: #6366f1;
+        padding-left: 20px;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .nav-menu {
+            gap: 12px;
+        }
+
+        .nav-menu a {
+            padding: 6px 10px;
+            font-size: 13px;
+        }
+
+        .dropdown-content {
+            min-width: 160px;
+        }
+
+        .dropdown-content a {
+            padding: 10px 12px;
+            font-size: 12px;
+        }
+    }
+</style>
