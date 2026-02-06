@@ -1,0 +1,313 @@
+---
+// src/pages/blog.astro
+import MainLayout from '@/layouts/MainLayout.astro';
+---
+
+<MainLayout title="Blog - Study Abroad Tips & Guides | AbroadLearn" description="Read latest articles about studying abroad, visa processes, university guides, and tips for international students.">
+    <section class="blog-hero">
+        <h1>Blog & Resources</h1>
+        <p>Expert advice, tips, and guides for your study abroad journey</p>
+    </section>
+
+    <section class="blog-grid">
+        <article class="blog-card">
+            <div class="blog-tag">Visa Guide</div>
+            <h3>Complete Guide to USA Student Visa (F-1)</h3>
+            <p class="blog-meta">📅 2024-01-15 | ✍️ By Study Expert</p>
+            <p>Step-by-step guide to obtaining your F-1 student visa for the USA, including document checklist and interview tips.</p>
+            <a href="/blog/blog-post-1" class="read-more">Read More →</a>
+        </article>
+
+        <article class="blog-card">
+            <div class="blog-tag">Scholarships</div>
+            <h3>Top Scholarships for International Students in 2024</h3>
+            <p class="blog-meta">📅 2024-01-10 | ✍️ By Finance Advisor</p>
+            <p>Discover the best scholarship opportunities worldwide for international students, from Fulbright to university-specific awards.</p>
+            <a href="/blog/blog-post-2" class="read-more">Read More →</a>
+        </article>
+
+        <article class="blog-card">
+            <div class="blog-tag">Preparation</div>
+            <h3>IELTS vs TOEFL: Which Test Should You Take?</h3>
+            <p class="blog-meta">📅 2024-01-05 | ✍️ By Test Prep Expert</p>
+            <p>Compare IELTS and TOEFL exams: differences, difficulty level, and which universities accept each test.</p>
+            <a href="/blog/blog-post-3" class="read-more">Read More →</a>
+        </article>
+
+        <article class="blog-card">
+            <div class="blog-tag">Career</div>
+            <h3>Post-Graduation Work Visa Options Worldwide</h3>
+            <p class="blog-meta">📅 2023-12-28 | ✍️ By Career Counselor</p>
+            <p>Learn about post-study work visa opportunities in USA (OPT), UK (PSW), Canada (PGWP), and other countries.</p>
+            <a href="/blog/blog-post-4" class="read-more">Read More →</a>
+        </article>
+
+        <article class="blog-card">
+            <div class="blog-tag">University Guide</div>
+            <h3>Ivy League Schools: Everything You Need to Know</h3>
+            <p class="blog-meta">📅 2023-12-20 | ✍️ By Admissions Specialist</p>
+            <p>Complete guide to Ivy League universities in the USA - admission criteria, programs, and what makes them special.</p>
+            <a href="/blog/blog-post-5" class="read-more">Read More →</a>
+        </article>
+
+        <article class="blog-card">
+            <div class="blog-tag">Living Abroad</div>
+            <h3>Cost of Living Guide: Student Budget in Top Cities</h3>
+            <p class="blog-meta">📅 2023-12-15 | ✍️ By Student Advisor</p>
+            <p>Breakdown of living expenses in major student cities: New York, London, Toronto, Sydney, and Berlin.</p>
+            <a href="/blog/blog-post-6" class="read-more">Read More →</a>
+        </article>
+
+        <article class="blog-card">
+            <div class="blog-tag">Application</div>
+            <h3>How to Write a Winning Statement of Purpose</h3>
+            <p class="blog-meta">📅 2023-12-10 | ✍️ By Writing Coach</p>
+            <p>Tips and examples for writing an impressive Statement of Purpose (SOP) that stands out to admissions committees.</p>
+            <a href="/blog/blog-post-7" class="read-more">Read More →</a>
+        </article>
+
+        <article class="blog-card">
+            <div class="blog-tag">GRE/GMAT</div>
+            <h3>GRE vs GMAT: Which Should You Take?</h3>
+            <p class="blog-meta">📅 2023-12-05 | ✍️ By Test Expert</p>
+            <p>Comprehensive comparison of GRE and GMAT: differences, similarities, and how to choose the right test for you.</p>
+            <a href="/blog/blog-post-8" class="read-more">Read More →</a>
+        </article>
+    </section>
+
+    <section class="categories-section">
+        <h2>Browse by Category</h2>
+        <div class="category-tags">
+            <a href="#" class="category-tag">Visa & Immigration</a>
+            <a href="#" class="category-tag">Scholarships & Financial Aid</a>
+            <a href="#" class="category-tag">Test Preparation</a>
+            <a href="#" class="category-tag">University Guides</a>
+            <a href="#" class="category-tag">Career & Jobs</a>
+            <a href="#" class="category-tag">Living Abroad</a>
+            <a href="#" class="category-tag">Application Tips</a>
+            <a href="#" class="category-tag">Student Life</a>
+        </div>
+    </section>
+
+    <section class="newsletter-section">
+        <h2>Subscribe to Our Newsletter</h2>
+        <p>Get latest articles and tips delivered to your inbox</p>
+        <form class="newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="your@email.com" required>
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+    </section>
+</MainLayout>
+
+<script>
+    document.getElementById('newsletterForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Thank you for subscribing!');
+        this.reset();
+    });
+</script>
+
+<style>
+    .blog-hero {
+        text-align: center;
+        padding: 80px 0;
+    }
+
+    .blog-hero h1 {
+        font-size: 48px;
+        font-weight: 800;
+        margin-bottom: 16px;
+        background: linear-gradient(135deg, #6366f1, #ec4899);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .blog-hero p {
+        font-size: 18px;
+        color: #666;
+    }
+
+    .blog-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+        margin: 60px 0;
+    }
+
+    .blog-card {
+        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        padding: 28px;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .blog-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 32px rgba(99, 102, 241, 0.15);
+        border-color: #6366f1;
+    }
+
+    .blog-tag {
+        display: inline-block;
+        background: linear-gradient(135deg, #6366f1, #ec4899);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        width: fit-content;
+    }
+
+    .blog-card h3 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: #1a202c;
+        line-height: 1.5;
+    }
+
+    .blog-meta {
+        color: #999;
+        font-size: 12px;
+        margin-bottom: 12px;
+    }
+
+    .blog-card p {
+        color: #666;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 16px;
+        flex-grow: 1;
+    }
+
+    .read-more {
+        color: #6366f1;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        display: inline-block;
+    }
+
+    .read-more:hover {
+        color: #ec4899;
+        transform: translateX(4px);
+    }
+
+    .categories-section {
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(236, 72, 153, 0.05) 100%);
+        padding: 60px 40px;
+        border-radius: 16px;
+        margin: 80px 0;
+    }
+
+    .categories-section h2 {
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 32px;
+        text-align: center;
+        color: #1a202c;
+    }
+
+    .category-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+    }
+
+    .category-tag {
+        background: white;
+        color: #6366f1;
+        padding: 10px 20px;
+        border-radius: 20px;
+        border: 2px solid #e2e8f0;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 13px;
+        transition: all 0.3s ease;
+    }
+
+    .category-tag:hover {
+        background: linear-gradient(135deg, #6366f1, #ec4899);
+        color: white;
+        border-color: transparent;
+    }
+
+    .newsletter-section {
+        text-align: center;
+        padding: 60px 40px;
+        background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+        color: white;
+        border-radius: 16px;
+        margin: 80px 0;
+    }
+
+    .newsletter-section h2 {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .newsletter-section p {
+        font-size: 16px;
+        margin-bottom: 24px;
+        opacity: 0.9;
+    }
+
+    .newsletter-form {
+        display: flex;
+        gap: 12px;
+        max-width: 500px;
+        margin: 0 auto;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .newsletter-form input {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        flex: 1;
+        min-width: 200px;
+    }
+
+    .newsletter-form button {
+        padding: 12px 28px;
+    }
+
+    @media (max-width: 768px) {
+        .blog-hero h1 {
+            font-size: 32px;
+        }
+
+        .blog-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .categories-section {
+            padding: 40px 24px;
+        }
+
+        .newsletter-section {
+            padding: 40px 24px;
+        }
+
+        .newsletter-section h2 {
+            font-size: 24px;
+        }
+
+        .newsletter-form {
+            flex-direction: column;
+        }
+
+        .newsletter-form input {
+            min-width: auto;
+        }
+    }
+</style>

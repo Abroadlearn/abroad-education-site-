@@ -1,0 +1,403 @@
+---
+// src/pages/countries.astro
+import MainLayout from '@/layouts/MainLayout.astro';
+---
+
+<MainLayout title="Study Destinations - AbroadLearn" description="Explore top countries for studying abroad including USA, UK, Canada, Australia, and Germany with detailed guides.">
+    <section class="countries-hero">
+        <h1>Explore Your Dream Study Destination</h1>
+        <p>Discover world-class universities, visa requirements, and opportunities in 20+ countries</p>
+    </section>
+
+    <section class="countries-grid">
+        <div class="country-card">
+            <div class="country-flag">🇺🇸</div>
+            <h3>United States</h3>
+            <div class="country-stats">
+                <span class="stat">🎓 5000+ Universities</span>
+                <span class="stat">💵 $15K - $60K/year</span>
+                <span class="stat">✈️ OPT: 3 years</span>
+            </div>
+            <p>Home to world's best universities. Strong work visa options (OPT) and diverse programs. Excellent for research and innovation.</p>
+            <div class="country-highlights">
+                <h4>Highlights:</h4>
+                <ul>
+                    <li>Top-tier universities (MIT, Harvard, Stanford)</li>
+                    <li>Optional Practical Training (OPT) up to 3 years</li>
+                    <li>Diverse cultural experience</li>
+                    <li>Strong internship opportunities</li>
+                </ul>
+            </div>
+            <a href="/countries/usa" class="btn btn-primary">Learn More</a>
+        </div>
+
+        <div class="country-card">
+            <div class="country-flag">🇬🇧</div>
+            <h3>United Kingdom</h3>
+            <div class="country-stats">
+                <span class="stat">🎓 100+ Universities</span>
+                <span class="stat">💵 £10K - £40K/year</span>
+                <span class="stat">✈️ 2 years PSW</span>
+            </div>
+            <p>Historic institutions with shorter study duration. Post-study work visa available. Highly respected degrees worldwide.</p>
+            <div class="country-highlights">
+                <h4>Highlights:</h4>
+                <ul>
+                    <li>Shorter duration (1-2 years for most programs)</li>
+                    <li>Post-Study Work Visa (2 years)</li>
+                    <li>Russell Group universities</li>
+                    <li>Gateway to Europe</li>
+                </ul>
+            </div>
+            <a href="/countries/uk" class="btn btn-primary">Learn More</a>
+        </div>
+
+        <div class="country-card">
+            <div class="country-flag">🇨🇦</div>
+            <h3>Canada</h3>
+            <div class="country-stats">
+                <span class="stat">🎓 200+ Universities</span>
+                <span class="stat">💵 CAD 15K - 35K/year</span>
+                <span class="stat">✈️ PR Eligible</span>
+            </div>
+            <p>Affordable tuition, high quality of life, and clear pathway to permanent residency. Multicultural society welcomes international students.</p>
+            <div class="country-highlights">
+                <h4>Highlights:</h4>
+                <ul>
+                    <li>Affordable compared to USA/UK</li>
+                    <li>Work permit while studying (20 hrs/week)</li>
+                    <li>PR pathway after graduation</li>
+                    <li>High quality of life</li>
+                </ul>
+            </div>
+            <a href="/countries/canada" class="btn btn-primary">Learn More</a>
+        </div>
+
+        <div class="country-card">
+            <div class="country-flag">🇦🇺</div>
+            <h3>Australia</h3>
+            <div class="country-stats">
+                <span class="stat">🎓 40+ Universities</span>
+                <span class="stat">💵 AUD 15K - 45K/year</span>
+                <span class="stat">✈️ PR Eligible</span>
+            </div>
+            <p>World-class education with vibrant student life. Work-while-study opportunities and PR pathway make it attractive for many.</p>
+            <div class="country-highlights">
+                <h4>Highlights:</h4>
+                <ul>
+                    <li>Work permit (up to 20 hrs/week during studies)</li>
+                    <li>Post-study work visa (2-4 years)</li>
+                    <li>PR pathway available</li>
+                    <li>Beach lifestyle and adventure</li>
+                </ul>
+            </div>
+            <a href="/countries/australia" class="btn btn-primary">Learn More</a>
+        </div>
+
+        <div class="country-card">
+            <div class="country-flag">🇩🇪</div>
+            <h3>Germany</h3>
+            <div class="country-stats">
+                <span class="stat">🎓 400+ Universities</span>
+                <span class="stat">💵 €0 - €15K/year</span>
+                <span class="stat">✈️ 18 months PSW</span>
+            </div>
+            <p>Low or free tuition, especially in public universities. Strong engineering and research programs. Hub of Europe.</p>
+            <div class="country-highlights">
+                <h4>Highlights:</h4>
+                <ul>
+                    <li>Low/free tuition fees in public universities</li>
+                    <li>20 hours/week work allowed during studies</li>
+                    <li>18-month post-study work visa</li>
+                    <li>Gateway to European job market</li>
+                </ul>
+            </div>
+            <a href="/countries/germany" class="btn btn-primary">Learn More</a>
+        </div>
+
+        <div class="country-card">
+            <div class="country-flag">🌐</div>
+            <h3>More Countries</h3>
+            <div class="country-stats">
+                <span class="stat">🎓 15+ Countries</span>
+                <span class="stat">💵 Variable</span>
+                <span class="stat">✈️ Various Options</span>
+            </div>
+            <p>Explore New Zealand, Ireland, Singapore, Netherlands, and other emerging destinations for international students.</p>
+            <div class="country-highlights">
+                <h4>Additional Options:</h4>
+                <ul>
+                    <li>New Zealand - Scenic beauty</li>
+                    <li>Ireland - EU proximity</li>
+                    <li>Netherlands - English-taught programs</li>
+                    <li>Singapore - Asian hub</li>
+                </ul>
+            </div>
+            <a href="/countries" class="btn btn-secondary">View All</a>
+        </div>
+    </section>
+
+    <section class="comparison-section">
+        <h2>Quick Comparison</h2>
+        <div class="comparison-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Country</th>
+                        <th>Annual Cost</th>
+                        <th>Duration</th>
+                        <th>Post-Study Work</th>
+                        <th>Difficulty</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>USA</strong></td>
+                        <td>$15K - $60K</td>
+                        <td>2-4 years</td>
+                        <td>OPT 3 years</td>
+                        <td>Moderate</td>
+                    </tr>
+                    <tr>
+                        <td><strong>UK</strong></td>
+                        <td>£10K - £40K</td>
+                        <td>1-2 years</td>
+                        <td>PSW 2 years</td>
+                        <td>Moderate</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Canada</strong></td>
+                        <td>CAD 15K - 35K</td>
+                        <td>2-4 years</td>
+                        <td>PGWP 3 years</td>
+                        <td>Easy</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Australia</strong></td>
+                        <td>AUD 15K - 45K</td>
+                        <td>2-4 years</td>
+                        <td>PSW 2-4 years</td>
+                        <td>Moderate</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Germany</strong></td>
+                        <td>€0 - €15K</td>
+                        <td>2-4 years</td>
+                        <td>Job seeker 18 months</td>
+                        <td>Moderate</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <h2>Ready to Choose Your Destination?</h2>
+        <p>Let our experts help you find the perfect country for your study abroad journey</p>
+        <a href="/contact" class="btn btn-primary">Get Expert Guidance</a>
+    </section>
+</MainLayout>
+
+<style>
+    .countries-hero {
+        text-align: center;
+        padding: 80px 0;
+    }
+
+    .countries-hero h1 {
+        font-size: 48px;
+        font-weight: 800;
+        margin-bottom: 16px;
+        background: linear-gradient(135deg, #6366f1, #ec4899);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .countries-hero p {
+        font-size: 18px;
+        color: #666;
+    }
+
+    .countries-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 24px;
+        margin: 60px 0;
+    }
+
+    .country-card {
+        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        padding: 32px;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .country-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 32px rgba(99, 102, 241, 0.15);
+        border-color: #6366f1;
+    }
+
+    .country-flag {
+        font-size: 48px;
+        margin-bottom: 12px;
+    }
+
+    .country-card h3 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: #1a202c;
+    }
+
+    .country-stats {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .stat {
+        font-size: 13px;
+        color: #666;
+    }
+
+    .country-card p {
+        color: #666;
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 16px;
+    }
+
+    .country-highlights {
+        background: rgba(99, 102, 241, 0.05);
+        padding: 16px;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        flex-grow: 1;
+    }
+
+    .country-highlights h4 {
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #6366f1;
+    }
+
+    .country-highlights ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .country-highlights li {
+        font-size: 13px;
+        color: #666;
+        padding: 4px 0;
+    }
+
+    .comparison-section {
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(236, 72, 153, 0.05) 100%);
+        padding: 60px 40px;
+        border-radius: 16px;
+        margin: 80px 0;
+    }
+
+    .comparison-section h2 {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 40px;
+        text-align: center;
+        color: #1a202c;
+    }
+
+    .comparison-table {
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    thead {
+        background: linear-gradient(135deg, #6366f1, #ec4899);
+        color: white;
+    }
+
+    th {
+        padding: 16px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    td {
+        padding: 16px;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 13px;
+        color: #666;
+    }
+
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    tbody tr:hover {
+        background: #f8fafc;
+    }
+
+    .cta-section {
+        text-align: center;
+        padding: 60px 40px;
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+        border-radius: 16px;
+        margin: 80px 0;
+    }
+
+    .cta-section h2 {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: #1a202c;
+    }
+
+    .cta-section p {
+        font-size: 16px;
+        color: #666;
+        margin-bottom: 24px;
+    }
+
+    @media (max-width: 768px) {
+        .countries-hero h1 {
+            font-size: 32px;
+        }
+
+        .countries-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .comparison-section {
+            padding: 40px 24px;
+        }
+
+        .comparison-section h2 {
+            font-size: 28px;
+        }
+
+        .cta-section {
+            padding: 40px 24px;
+        }
+
+        .cta-section h2 {
+            font-size: 28px;
+        }
+    }
+</style>
