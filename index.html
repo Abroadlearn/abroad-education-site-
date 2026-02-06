@@ -1,37 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <!-- Security Meta Tags -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://www.google-analytics.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="format-detection" content="telephone=no, email=no, address=no">
+    
+    <!-- Standard Meta Tags -->
     <meta name="description" content="AbroadLearn - Complete guide to studying abroad in USA, UK, Canada, Australia, and Germany with visa processes, university guides, and scholarship information.">
     <meta name="keywords" content="study abroad, international education, universities, visa, scholarship, USA, UK, Canada, Australia, Germany">
     <meta name="author" content="Abroad Education Hub">
     <meta name="google-site-verification" content="your-google-verification-code">
     <title>AbroadLearn – Study Abroad Made Simple</title>
+    <link rel="stylesheet" href="style-modern.css">
     <link rel="stylesheet" href="style.css">
     <link rel="canonical" href="https://abroadlearn.com/">
+    
+    <!-- Security: Disable automatic translation/search features -->
+    <meta name="googlebot" content="nosnippet, noarchive">
+    
+    <!-- Open Graph Tags -->
     <meta property="og:title" content="AbroadLearn – Study Abroad Made Simple">
     <meta property="og:description" content="Complete guide to studying abroad in top destinations">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://abroadlearn.com/">
     
-    <!-- Google Analytics -->
+    <!-- Security Script - MUST load before other scripts -->
+    <script defer src="security.js"></script>
+    
+    <!-- Google Analytics (Async) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', 'G-XXXXXXXXXX');
+        gtag('config', 'G-XXXXXXXXXX', { 'anonymize_ip': true });
     </script>
 </head>
 <body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
-<nav class="navbar">
+<nav class="navbar" role="navigation" aria-label="Main navigation">
     <div class="nav-container">
-        <a href="index.html" class="logo">🌍 Abroad Education</a>
+        <a href="index.html" class="logo-section">
+            <div class="logo-icon">🎓</div>
+            <div class="logo-text">
+                <div class="company-name">AbroadLearn</div>
+                <div class="tagline">Study Global</div>
+            </div>
+        </a>
         <ul class="nav-menu">
             <li><a href="index.html" class="active">Home</a></li>
             <li><a href="programs.html">Programs</a></li>
+            <li><a href="career-learning-paths.html">🎯 Career Learning Paths</a></li>
             <li class="dropdown">
                 <a href="countries.html">Countries</a>
                 <div class="dropdown-content">
@@ -43,12 +68,11 @@
                     <a href="countries.html">📋 All Countries</a>
                 </div>
             </li>
-            <li><a href="jobs.html">Jobs</a></li>
+
             <li class="dropdown">
                 <a href="blog.html">Blog</a>
                 <div class="dropdown-content">
                     <a href="blog.html">📰 Read Blog Posts</a>
-                    <a href="blog.html#add-post">✍️ Add New Post</a>
                     <a href="blog.html#categories">📂 Categories</a>
                 </div>
             </li>
@@ -57,42 +81,64 @@
     </div>
 </nav>
 
-<div class="container">
+<div class="container" id="main-content" role="main">
     <section class="hero">
-        <h2>Your Journey to Global Education Starts Here</h2>
-        <p>AbroadLearn helps students achieve their dream of studying in the USA, UK, Canada, Australia, and Europe.</p>
-        <a class="btn" href="programs.html">Explore Programs</a>
+        <div class="hero-content">
+            <h1 class="hero-title">Your Global Education Journey Starts Here</h1>
+            <p class="hero-subtitle">Join thousands of students studying at world-class universities. Get expert guidance on admissions, visas, and scholarships—all in one place.</p>
+            <div class="hero-cta">
+                <a class="btn btn-primary" href="countries.html">Explore Universities</a>
+                <a class="btn btn-secondary" href="Contact.html">Get Free Consultation</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="hero-badge">🌍 Study Worldwide</div>
+        </div>
     </section>
 
     <section class="features">
-        <div>
+        <div class="feature-card">
+            <div class="feature-icon">🏆</div>
             <h3>Top Universities</h3>
-            <p>We partner with globally recognized institutions to offer the best opportunities.</p>
+            <p>Access 4000+ universities across 20+ countries with verified information and real student experiences.</p>
+            <a href="countries.html" class="feature-link">Explore →</a>
         </div>
-        <div>
-            <h3>Global Jobs</h3>
-            <p>Find internships and job placements with leading companies worldwide.</p>
+        <div class="feature-card">
+            <div class="feature-icon">💼</div>
+            <h3>Career Opportunities</h3>
+            <p>Internships and job placements with leading companies. Build your career while studying.</p>
+            <a href="programs.html" class="feature-link">Learn More →</a>
         </div>
-        <div>
+        <div class="feature-card">
+            <div class="feature-icon">📋</div>
             <h3>Visa Guidance</h3>
-            <p>Step‑by‑step support for student visa applications and documentation.</p>
+            <p>Step-by-step support for student visas. Documentation checklists and expert tips included.</p>
+            <a href="blog.html" class="feature-link">Read Guides →</a>
         </div>
-        <div>
+        <div class="feature-card">
+            <div class="feature-icon">💰</div>
             <h3>Scholarship Support</h3>
-            <p>Find scholarships that match your academic profile and goals.</p>
+            <p>Find and apply for scholarships matching your profile. Save thousands on tuition fees.</p>
+            <a href="Contact.html" class="feature-link">Get Help →</a>
         </div>
     </section>
 
     <section class="quick-stats">
+        <div class="stat">
+            <h2 class="stat-number">5000+</h2>
             <p>Students Placed</p>
         </div>
         <div class="stat">
-            <h2>50+</h2>
+            <h2 class="stat-number">4000+</h2>
             <p>Partner Universities</p>
         </div>
         <div class="stat">
-            <h2>20+</h2>
+            <h2 class="stat-number">20+</h2>
             <p>Countries Covered</p>
+        </div>
+        <div class="stat">
+            <h2 class="stat-number">95%</h2>
+            <p>Success Rate</p>
         </div>
     </section>
 
@@ -441,21 +487,9 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="programs.html">Programs</a></li>
                 <li><a href="countries.html">Countries</a></li>
-                <li><a href="jobs.html">Jobs</a></li>
                 <li><a href="blog.html">Blog</a></li>
                 <li><a href="Contact.html">Contact</a></li>
             </ul>
-        </div>
-        
-        <div class="footer-section">
-            <h4>Destinations</h4>
-            <div class="country-links">
-                <a href="usa.html">USA</a>
-                <a href="uk.html">UK</a>
-                <a href="canada.html">Canada</a>
-                <a href="australia.html">Australia</a>
-                <a href="germany.html">Germany</a>
-            </div>
         </div>
         
         <div class="footer-section">

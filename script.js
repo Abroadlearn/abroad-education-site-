@@ -1,3 +1,25 @@
+// ===== SECURITY INITIALIZATION =====
+// Ensure security.js is loaded first
+if (typeof Security === 'undefined') {
+    console.error('Security module not loaded. Please include security.js before this script.');
+}
+
+// Disable developer tools detection (basic)
+setInterval(() => {
+    const start = performance.now();
+    debugger;
+    const end = performance.now();
+    if (end - start > 100) {
+        console.warn('Developer tools detected');
+        Security.logSecurityEvent('DEVTOOLS_DETECTED', 'Developer tools opened');
+    }
+}, 1000);
+
+// Prevent eval() and Function() usage
+window.eval = function() {
+    throw new Error('eval() is disabled for security reasons');
+};
+
 // ===== CHATBOT FUNCTIONS =====
 let chatHistory = [];
 let visitorInfo = {
@@ -35,7 +57,12 @@ function addBotMessage(message) {
     const messagesContainer = document.getElementById('chatbotMessages');
     const messageDiv = document.createElement('div');
     messageDiv.className = 'chatbot-message bot-message';
-    messageDiv.innerHTML = `<div class="message-text">${message}</div><span class="message-time">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>`;
+    // Sanitize message content to prevent XSS
+    messageDiv.textContent = message;
+    const timeSpan = document.createElement('span');
+    timeSpan.className = 'message-time';
+    timeSpan.textContent = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+    messageDiv.appendChild(timeSpan);
     messagesContainer.appendChild(messageDiv);
     messagesContainer.scrollTop = messagesContainer.scrollHeight;
 }
@@ -44,7 +71,12 @@ function addUserMessage(message) {
     const messagesContainer = document.getElementById('chatbotMessages');
     const messageDiv = document.createElement('div');
     messageDiv.className = 'chatbot-message user-message';
-    messageDiv.innerHTML = `<div class="message-text">${message}</div><span class="message-time">${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>`;
+    // Sanitize user input
+    messageDiv.textContent = Security.sanitizeHTML(message);
+    const timeSpan = document.createElement('span');
+    timeSpan.className = 'message-time';
+    timeSpan.textContent = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+    messageDiv.appendChild(timeSpan);
     messagesContainer.appendChild(messageDiv);
     messagesContainer.scrollTop = messagesContainer.scrollHeight;
 }
@@ -461,3 +493,275 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 });
+
+// ===== ADVANCED UNIVERSITY FILTERS =====
+let currentFilters = {
+    country: 'all',
+    type: 'all',
+    course: '',
+    year: 'all'
+};
+
+// Helper function to flatten the universities database
+function getFlatUniversitiesList() {
+    const flatList = [];
+    if (!universitiesDatabase) return flatList;
+    
+    for (const [countryCode, universities] of Object.entries(universitiesDatabase)) {
+        universities.forEach(uni => {
+            flatList.push({
+                ...uni,
+                country_code: countryCode,
+                state_province: uni.state || uni.county || uni.city || 'N/A',
+                country: getCountryName(countryCode) || countryCode
+            });
+        });
+    }
+    return flatList;
+}
+
+// Mapping of country codes to country names
+const countryCodeMap = {
+    'US': 'United States',
+    'GB': 'United Kingdom',
+    'CA': 'Canada',
+    'AU': 'Australia',
+    'DE': 'Germany',
+    'IN': 'India',
+    'CN': 'China',
+    'JP': 'Japan',
+    'KR': 'South Korea',
+    'FR': 'France',
+    'ES': 'Spain',
+    'NL': 'Netherlands',
+    'BR': 'Brazil',
+    'MX': 'Mexico',
+    'AR': 'Argentina',
+    'RU': 'Russia',
+    'IT': 'Italy',
+    'SE': 'Sweden',
+    'NO': 'Norway',
+    'AT': 'Austria',
+    'CH': 'Switzerland',
+    'PT': 'Portugal',
+    'GR': 'Greece',
+    'TR': 'Turkey',
+    'ZA': 'South Africa',
+    'TH': 'Thailand',
+    'PH': 'Philippines',
+    'ID': 'Indonesia',
+    'VN': 'Vietnam',
+    'MY': 'Malaysia',
+    'PK': 'Pakistan',
+    'BD': 'Bangladesh',
+    'NG': 'Nigeria',
+    'KE': 'Kenya',
+    'EG': 'Egypt',
+    'MA': 'Morocco',
+    'PL': 'Poland',
+    'CZ': 'Czech Republic',
+    'HU': 'Hungary',
+    'UA': 'Ukraine',
+    'RO': 'Romania',
+    'IL': 'Israel'
+};
+
+function getCountryName(code) {
+    return countryCodeMap[code] || code;
+}
+
+function filterSearchByCountry(countryCode) {
+    // Update filter state
+    currentFilters.country = countryCode;
+    
+    // Update button states - select all buttons in search-filters div
+    const filterButtons = document.querySelectorAll('.search-filters .filter-btn-modern, .search-filters [onclick*="filterSearchByCountry"]');
+    filterButtons.forEach(btn => {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-pressed', 'false');
+    });
+    
+    // Get the clicked button and update it
+    const clickedBtn = event.currentTarget || event.target;
+    let buttonElement = clickedBtn;
+    
+    // If a child element was clicked, get the button parent
+    while (buttonElement && buttonElement.tagName !== 'BUTTON') {
+        buttonElement = buttonElement.parentElement;
+    }
+    
+    if (buttonElement) {
+        buttonElement.classList.add('active');
+        buttonElement.setAttribute('aria-pressed', 'true');
+    }
+    
+    // Apply all active filters
+    applyAllFilters();
+}
+
+function filterByType(type) {
+    currentFilters.type = type;
+    
+    // Update button states
+    const clickedBtn = event.currentTarget || event.target;
+    let buttonElement = clickedBtn;
+    
+    // If a child element was clicked, get the button parent
+    while (buttonElement && buttonElement.tagName !== 'BUTTON') {
+        buttonElement = buttonElement.parentElement;
+    }
+    
+    // Find the parent filter group and update all buttons in it
+    const filterGroup = buttonElement.closest('.filter-group');
+    if (filterGroup) {
+        filterGroup.querySelectorAll('.filter-chip').forEach(btn => {
+            btn.classList.remove('active');
+            btn.setAttribute('aria-pressed', 'false');
+        });
+        buttonElement.classList.add('active');
+        buttonElement.setAttribute('aria-pressed', 'true');
+    }
+    
+    // Apply all active filters
+    applyAllFilters();
+}
+
+function filterByCourse(course) {
+    currentFilters.course = course;
+    applyAllFilters();
+}
+
+function filterByYear(year) {
+    currentFilters.year = year;
+    
+    // Update button states
+    const clickedBtn = event.currentTarget || event.target;
+    let buttonElement = clickedBtn;
+    
+    // If a child element was clicked, get the button parent
+    while (buttonElement && buttonElement.tagName !== 'BUTTON') {
+        buttonElement = buttonElement.parentElement;
+    }
+    
+    // Find the parent filter group and update all buttons in it
+    const filterGroup = buttonElement.closest('.filter-group');
+    if (filterGroup) {
+        filterGroup.querySelectorAll('.filter-chip').forEach(btn => {
+            btn.classList.remove('active');
+            btn.setAttribute('aria-pressed', 'false');
+        });
+        buttonElement.classList.add('active');
+        buttonElement.setAttribute('aria-pressed', 'true');
+    }
+    
+    // Apply all active filters
+    applyAllFilters();
+}
+
+function applyAllFilters() {
+    const resultsContainer = document.getElementById('resultsContainer');
+    const searchResults = document.getElementById('searchResults');
+    
+    if (!resultsContainer) return;
+    
+    // Get flat list of universities
+    const allUniversities = getFlatUniversitiesList();
+    
+    // Filter universities based on current filter settings
+    let filtered = allUniversities.filter(uni => {
+        // Country filter
+        if (currentFilters.country !== 'all' && uni.country_code !== currentFilters.country) {
+            return false;
+        }
+        
+        // Type filter
+        if (currentFilters.type !== 'all' && uni.type !== currentFilters.type) {
+            return false;
+        }
+        
+        // Course filter
+        if (currentFilters.course && (!uni.courses || !uni.courses.some(c => c.toLowerCase().includes(currentFilters.course.toLowerCase())))) {
+            return false;
+        }
+        
+        // Year filter
+        if (currentFilters.year !== 'all' && uni.founded) {
+            const year = parseInt(uni.founded);
+            if (currentFilters.year === 'modern' && year < 2000) return false;
+            if (currentFilters.year === 'recent' && year < 1950) return false;
+            if (currentFilters.year === 'historic' && year >= 1950) return false;
+        }
+        
+        return true;
+    });
+    
+    // Display filtered results
+    displayFilteredUniversities(filtered);
+    
+    // Show search results container
+    if (filtered.length > 0 && searchResults) {
+        searchResults.style.display = 'block';
+    }
+}
+
+function displayFilteredUniversities(universities) {
+    const resultsContainer = document.getElementById('resultsContainer');
+    if (!resultsContainer) return;
+    
+    resultsContainer.innerHTML = '';
+    
+    if (universities.length === 0) {
+        resultsContainer.innerHTML = '<div class="no-results-message">No universities found matching your filters. Try adjusting your search criteria.</div>';
+        return;
+    }
+    
+    const gridContainer = document.createElement('div');
+    gridContainer.className = 'filtered-universities-grid';
+    
+    universities.forEach(uni => {
+        const card = createUniversityCard(uni);
+        gridContainer.appendChild(card);
+    });
+    
+    resultsContainer.appendChild(gridContainer);
+    
+    // Update results counter
+    const counter = document.getElementById('resultsCount');
+    if (counter) {
+        counter.textContent = `Showing ${universities.length} ${universities.length === 1 ? 'university' : 'universities'}`;
+    }
+}
+
+function createUniversityCard(uni) {
+    const card = document.createElement('div');
+    card.className = 'university-card';
+    
+    const coursesHtml = uni.courses && uni.courses.length > 0 
+        ? `<p class="detail-item"><strong>📚 Programs:</strong> ${uni.courses.slice(0, 3).join(', ')}${uni.courses.length > 3 ? '...' : ''}</p>`
+        : '';
+    
+    const websiteHtml = uni.website 
+        ? `<p class="detail-item"><strong>🔗 Website:</strong> <a href="${uni.website}" target="_blank" rel="noopener">Visit University</a></p>`
+        : '';
+    
+    const foundedHtml = uni.founded
+        ? `<p class="detail-item"><strong>📅 Founded:</strong> ${uni.founded}</p>`
+        : '';
+    
+    card.innerHTML = `
+        <div class="university-header">
+            <h3 class="university-name">${uni.name}</h3>
+            <span class="university-type ${uni.type === 'Public' ? 'public' : 'private'}">
+                ${uni.type === 'Public' ? '🏫' : '💼'} ${uni.type}
+            </span>
+        </div>
+        <div class="university-details">
+            <p class="detail-item"><strong>📍 Location:</strong> ${uni.state_province}, ${uni.country}</p>
+            <p class="detail-item"><strong>🌐 Domain:</strong> <a href="https://${uni.domain}" target="_blank" rel="noopener">${uni.domain}</a></p>
+            ${websiteHtml}
+            ${foundedHtml}
+            ${coursesHtml}
+        </div>
+    `;
+    return card;
+}

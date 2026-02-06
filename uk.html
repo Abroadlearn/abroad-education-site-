@@ -1,9 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Study in UK - Universities & Programs</title>
+    <link rel="stylesheet" href="style-modern.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { 
@@ -56,23 +57,69 @@
     </style>
 </head>
 <body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
-<nav class="navbar">
+<nav class="navbar" role="navigation" aria-label="Main navigation">
     <div class="nav-container">
-        <a href="index.html" class="logo">ðŸŒ Education</a>
-        <ul class="nav-menu"><li><a href="countries.html">Countries</a></li></ul>
+        <a href="index.html" class="logo-section">
+            <div class="logo-icon">🎓</div>
+            <div class="logo-text">
+                <div class="company-name">AbroadLearn</div>
+                <div class="tagline">Study Global</div>
+            </div>
+        </a>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="career-learning-paths.html">🎯 Career Learning Paths</a></li>
+            <li class="dropdown">
+                <a href="countries.html">Countries</a>
+                <div class="dropdown-content">
+                    <a href="usa.html">🇺🇸 United States</a>
+                    <a href="uk.html">🇬🇧 United Kingdom</a>
+                    <a href="canada.html">🇨🇦 Canada</a>
+                    <a href="australia.html">🇦🇺 Australia</a>
+                    <a href="germany.html">🇩🇪 Germany</a>
+                    <a href="countries.html">📋 All Countries</a>
+                </div>
+            </li>
+
+            <li class="dropdown">
+                <a href="blog.html">Blog</a>
+                <div class="dropdown-content">
+                    <a href="blog.html">📰 Read Blog Posts</a>
+                    <a href="blog.html#categories">📂 Categories</a>
+                </div>
+            </li>
+            <li><a href="Contact.html">Contact</a></li>
+        </ul>
     </div>
+</nav>
+    <style>
+        .navbar { background: linear-gradient(135deg, #1f2937 0%, #374151 100%); color: white; padding: 15px 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+        .logo { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; text-decoration: none; color: white; }
+        .nav-menu { list-style: none; display: flex; gap: 30px; align-items: center; }
+        .nav-menu a { color: white; text-decoration: none; font-size: 15px; font-weight: 500; padding: 15px 15px; border-bottom: 3px solid transparent; transition: all 0.3s; }
+        .nav-menu a:hover { color: #667eea; border-bottom-color: #667eea; }
+        .dropdown { position: relative; }
+        .dropdown > a:after { content: ' ▾'; font-size: 12px; }
+        .dropdown-content { position: absolute; top: 100%; left: 0; background: white; border-radius: 8px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); min-width: 200px; padding: 10px 0; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s; }
+        .dropdown:hover .dropdown-content { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-content a { color: #1f2937; padding: 12px 20px; display: block; border: none; }
+        .dropdown-content a:hover { background: #f5f7fa; color: #667eea; }
+    </style>
 </nav>
 
 <div class="course-header">
-    <span class="flag">ðŸ‡¬ðŸ‡§</span>
+    <span class="flag">🇬🇧</span>
     <h1>Study in UK</h1>
     <p>Explore Universities Across the United Kingdom</p>
 </div>
 
 <div class="main-container">
     <aside class="sidebar">
-        <h3>ðŸ“ Regions</h3>
+        <h3>📍 Regions</h3>
         <ul class="state-nav" id="stateNav">
             <li><a href="#" class="state-link active" data-state="england">England</a>
                 <ul class="uni-submenu show" id="sub-england"></ul>
@@ -90,7 +137,7 @@
     </aside>
 
     <main class="content-area">
-        <button class="back-btn" onclick="window.location.href='countries.html'">â† Back</button>
+        <button class="back-btn" onclick="window.location.href='countries.html'">← Back</button>
 
         <div id="england" class="state-view active">
             <h2>England Universities</h2>
@@ -117,50 +164,77 @@
         </div>
 
         <div id="programView" class="program-view" style="display: none;">
-            <button class="back-btn" id="backBtn">â† Back to Universities</button>
+            <button class="back-btn" id="backBtn">← Back to Universities</button>
             <h2 id="uniNameHeader"></h2>
             <div id="programsContainer" class="programs-container"></div>
         </div>
     </main>
 </div>
 
-<footer><p>&copy; 2025 Abroad Education Hub</p></footer>
+<footer>
+    <div class="footer-container">
+        <div class="footer-section">
+            <h4>About</h4>
+            <p>Global education guide with university info, visa support, and scholarships.</p>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="programs.html">Programs</a></li>
+                <li><a href="countries.html">Countries</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Contact</h4>
+            <ul>
+                <li><a href="mailto:info@abroadeduhub.com">info@abroadeduhub.com</a></li>
+                <li><a href="tel:+1234567890">+1 (234) 567-890</a></li>
+                <li><a href="Contact.html">Contact Form</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
 
 <script>
 const universities = {
     england: [
-        { name: 'Oxford University', logo: 'ðŸ°', shortName: 'oxford' },
-        { name: 'Cambridge University', logo: 'ðŸ‘‘', shortName: 'cambridge' },
-        { name: 'Imperial College London', logo: 'ðŸ”­', shortName: 'imperial' },
-        { name: 'UCL', logo: 'ðŸŽ“', shortName: 'ucl' }
+        { name: 'Oxford University', logo: '🏰', shortName: 'oxford' },
+        { name: 'Cambridge University', logo: '👑', shortName: 'cambridge' },
+        { name: 'Imperial College London', logo: '🔭', shortName: 'imperial' },
+        { name: 'UCL', logo: '🎓', shortName: 'ucl' }
     ],
     scotland: [
-        { name: 'University of Edinburgh', logo: 'ðŸ›ï¸', shortName: 'edinburgh' },
-        { name: 'University of Glasgow', logo: 'ðŸ“š', shortName: 'glasgow' },
-        { name: 'St Andrews University', logo: 'âšœï¸', shortName: 'standrew' }
+        { name: 'University of Edinburgh', logo: '🏛️', shortName: 'edinburgh' },
+        { name: 'University of Glasgow', logo: '📚', shortName: 'glasgow' },
+        { name: 'St Andrews University', logo: '⚜️', shortName: 'standrew' }
     ],
     wales: [
-        { name: 'Cardiff University', logo: 'ðŸ´', shortName: 'cardiff' },
-        { name: 'Swansea University', logo: 'ðŸŒŠ', shortName: 'swansea' }
+        { name: 'Cardiff University', logo: '🏴', shortName: 'cardiff' },
+        { name: 'Swansea University', logo: '🌊', shortName: 'swansea' }
     ],
     nireland: [
-        { name: 'Queen\'s University Belfast', logo: 'ðŸ‘¸', shortName: 'qub' },
-        { name: 'Ulster University', logo: 'ðŸ‡¬ðŸ‡§', shortName: 'ulster' }
+        { name: 'Queen\'s University Belfast', logo: '👸', shortName: 'qub' },
+        { name: 'Ulster University', logo: '🇬🇧', shortName: 'ulster' }
     ]
 };
 
 const programs = {
-    oxford: { name: 'University of Oxford', logo: 'ðŸ°', bachelor: { duration: '3 years', tuition: 'Â£20,000-30,000/year', gpa: '3.8+', sat: '1450+', toefl: '110+', deadline: 'October 15' }, master: { duration: '1 year', tuition: 'Â£25,000-40,000/year', gpa: '3.6+', gre: '330+', toefl: '110+', deadline: 'January 20' }, phd: { duration: '3-4 years', tuition: 'Fully Funded', gpa: '3.7+', gre: '340+', toefl: '110+', deadline: 'December 1' } },
-    cambridge: { name: 'University of Cambridge', logo: 'ðŸ‘‘', bachelor: { duration: '3 years', tuition: 'Â£20,000-30,000/year', gpa: '3.9+', sat: '1500+', toefl: '110+', deadline: 'October 15' }, master: { duration: '1 year', tuition: 'Â£25,000-40,000/year', gpa: '3.7+', gre: '340+', toefl: '110+', deadline: 'January 20' }, phd: { duration: '3-4 years', tuition: 'Fully Funded', gpa: '3.8+', gre: '350+', toefl: '110+', deadline: 'December 1' } },
-    imperial: { name: 'Imperial College London', logo: 'ðŸ”­', bachelor: { duration: '3-4 years', tuition: 'Â£30,000-38,000/year', gpa: '3.8+', sat: '1480+', toefl: '110+', deadline: 'January 15' }, master: { duration: '1 year', tuition: 'Â£30,000-45,000/year', gpa: '3.5+', gre: '325+', toefl: '110+', deadline: 'January 31' }, phd: { duration: '3-4 years', tuition: 'Fully Funded', gpa: '3.6+', gre: '330+', toefl: '110+', deadline: 'December 15' } },
-    ucl: { name: 'University College London', logo: 'ðŸŽ“', bachelor: { duration: '3 years', tuition: 'Â£25,000-35,000/year', gpa: '3.7+', sat: '1400+', toefl: '100+', deadline: 'January 15' }, master: { duration: '1 year', tuition: 'Â£25,000-40,000/year', gpa: '3.4+', gre: '315+', toefl: '100+', deadline: 'January 31' }, phd: { duration: '3-4 years', tuition: 'Fully Funded', gpa: '3.5+', gre: '320+', toefl: '100+', deadline: 'December 1' } },
-    edinburgh: { name: 'University of Edinburgh', logo: 'ðŸ›ï¸', bachelor: { duration: '4 years', tuition: 'Â£20,000-28,000/year', gpa: '3.7+', sat: '1350+', toefl: '100+', deadline: 'January 15' }, master: { duration: '1 year', tuition: 'Â£20,000-35,000/year', gpa: '3.3+', gre: '310+', toefl: '100+', deadline: 'January 31' }, phd: { duration: '3-4 years', tuition: 'Fully Funded', gpa: '3.5+', gre: '320+', toefl: '100+', deadline: 'December 15' } },
-    glasgow: { name: 'University of Glasgow', logo: 'ðŸ“š', bachelor: { duration: '4 years', tuition: 'Â£18,000-26,000/year', gpa: '3.6+', sat: '1300+', toefl: '90+', deadline: 'January 20' }, master: { duration: '1 year', tuition: 'Â£18,000-32,000/year', gpa: '3.2+', gre: '300+', toefl: '90+', deadline: 'February 28' }, phd: { duration: '3-4 years', tuition: 'Partially Funded', gpa: '3.4+', gre: '310+', toefl: '90+', deadline: 'January 15' } },
-    standrew: { name: 'University of St Andrews', logo: 'âšœï¸', bachelor: { duration: '4 years', tuition: 'Â£19,000-27,000/year', gpa: '3.7+', sat: '1350+', toefl: '100+', deadline: 'January 10' }, master: { duration: '1 year', tuition: 'Â£19,000-33,000/year', gpa: '3.4+', gre: '315+', toefl: '100+', deadline: 'February 15' }, phd: { duration: '3-4 years', tuition: 'Fully Funded', gpa: '3.5+', gre: '320+', toefl: '100+', deadline: 'December 15' } },
-    cardiff: { name: 'Cardiff University', logo: 'ðŸ´', bachelor: { duration: '3 years', tuition: 'Â£16,000-24,000/year', gpa: '3.5+', sat: '1250+', toefl: '90+', deadline: 'January 31' }, master: { duration: '1 year', tuition: 'Â£16,000-28,000/year', gpa: '3.0+', gre: '290+', toefl: '90+', deadline: 'March 31' }, phd: { duration: '3-4 years', tuition: 'Partially Funded', gpa: '3.3+', gre: '300+', toefl: '90+', deadline: 'January 31' } },
-    swansea: { name: 'Swansea University', logo: 'ðŸŒŠ', bachelor: { duration: '3 years', tuition: 'Â£15,000-22,000/year', gpa: '3.4+', sat: '1200+', toefl: '80+', deadline: 'February 28' }, master: { duration: '1 year', tuition: 'Â£15,000-25,000/year', gpa: '2.9+', gre: '280+', toefl: '80+', deadline: 'April 30' }, phd: { duration: '3-4 years', tuition: 'Partially Funded', gpa: '3.2+', gre: '295+', toefl: '80+', deadline: 'February 28' } },
-    qub: { name: 'Queen\'s University Belfast', logo: 'ðŸ‘¸', bachelor: { duration: '3-4 years', tuition: 'Â£14,000-20,000/year', gpa: '3.4+', sat: '1200+', toefl: '85+', deadline: 'January 31' }, master: { duration: '1 year', tuition: 'Â£14,000-23,000/year', gpa: '2.9+', gre: '285+', toefl: '85+', deadline: 'March 31' }, phd: { duration: '3-4 years', tuition: 'Partially Funded', gpa: '3.2+', gre: '300+', toefl: '85+', deadline: 'February 28' } },
-    ulster: { name: 'Ulster University', logo: 'ðŸ‡¬ðŸ‡§', bachelor: { duration: '3-4 years', tuition: 'Â£12,000-18,000/year', gpa: '3.2+', sat: '1150+', toefl: '80+', deadline: 'March 15' }, master: { duration: '1 year', tuition: 'Â£12,000-20,000/year', gpa: '2.7+', gre: '270+', toefl: '80+', deadline: 'April 30' }, phd: { duration: '3-4 years', tuition: 'Partially Funded', gpa: '3.0+', gre: '285+', toefl: '80+', deadline: 'March 15' } }
+    oxford: { name: 'University of Oxford', logo: '🏰', bachelor: { duration: '3 years', tuition: '£20,000-30,000/year', gpa: '3.8+', sat: '1450+', toefl: '110+', deadline: 'October 15' }, master: { duration: '1 year', tuition: '£25,000-40,000/year', gpa: '3.6+', gre: '330+', toefl: '110+', deadline: 'January 20' }, phd: { duration: '3-4 years', tuition: 'Fully Funded', gpa: '3.7+', gre: '340+', toefl: '110+', deadline: 'December 1' } },
+    cambridge: { name: 'University of Cambridge', logo: '👑', bachelor: { duration: '3 years', tuition: '£20,000-30,000/year', gpa: '3.9+', sat: '1500+', toefl: '110+', deadline: 'October 15' }, master: { duration: '1 year', tuition: '£25,000-40,000/year', gpa: '3.7+', gre: '340+', toefl: '110+', deadline: 'January 20' }, phd: { duration: '3-4 years', tuition: 'Fully Funded', gpa: '3.8+', gre: '350+', toefl: '110+', deadline: 'December 1' } },
+    imperial: { name: 'Imperial College London', logo: '🔭', bachelor: { duration: '3-4 years', tuition: '£30,000-38,000/year', gpa: '3.8+', sat: '1480+', toefl: '110+', deadline: 'January 15' }, master: { duration: '1 year', tuition: '£30,000-45,000/year', gpa: '3.5+', gre: '325+', toefl: '110+', deadline: 'January 31' }, phd: { duration: '3-4 years', tuition: 'Fully Funded', gpa: '3.6+', gre: '330+', toefl: '110+', deadline: 'December 15' } },
+    ucl: { name: 'University College London', logo: '🎓', bachelor: { duration: '3 years', tuition: '£25,000-35,000/year', gpa: '3.7+', sat: '1400+', toefl: '100+', deadline: 'January 15' }, master: { duration: '1 year', tuition: '£25,000-40,000/year', gpa: '3.4+', gre: '315+', toefl: '100+', deadline: 'January 31' }, phd: { duration: '3-4 years', tuition: 'Fully Funded', gpa: '3.5+', gre: '320+', toefl: '100+', deadline: 'December 1' } },
+    edinburgh: { name: 'University of Edinburgh', logo: '🏛️', bachelor: { duration: '4 years', tuition: '£20,000-28,000/year', gpa: '3.7+', sat: '1350+', toefl: '100+', deadline: 'January 15' }, master: { duration: '1 year', tuition: '£20,000-35,000/year', gpa: '3.3+', gre: '310+', toefl: '100+', deadline: 'January 31' }, phd: { duration: '3-4 years', tuition: 'Fully Funded', gpa: '3.5+', gre: '320+', toefl: '100+', deadline: 'December 15' } },
+    glasgow: { name: 'University of Glasgow', logo: '📚', bachelor: { duration: '4 years', tuition: '£18,000-26,000/year', gpa: '3.6+', sat: '1300+', toefl: '90+', deadline: 'January 20' }, master: { duration: '1 year', tuition: '£18,000-32,000/year', gpa: '3.2+', gre: '300+', toefl: '90+', deadline: 'February 28' }, phd: { duration: '3-4 years', tuition: 'Partially Funded', gpa: '3.4+', gre: '310+', toefl: '90+', deadline: 'January 15' } },
+    standrew: { name: 'University of St Andrews', logo: '⚜️', bachelor: { duration: '4 years', tuition: '£19,000-27,000/year', gpa: '3.7+', sat: '1350+', toefl: '100+', deadline: 'January 10' }, master: { duration: '1 year', tuition: '£19,000-33,000/year', gpa: '3.4+', gre: '315+', toefl: '100+', deadline: 'February 15' }, phd: { duration: '3-4 years', tuition: 'Fully Funded', gpa: '3.5+', gre: '320+', toefl: '100+', deadline: 'December 15' } },
+    cardiff: { name: 'Cardiff University', logo: '🏴', bachelor: { duration: '3 years', tuition: '£16,000-24,000/year', gpa: '3.5+', sat: '1250+', toefl: '90+', deadline: 'January 31' }, master: { duration: '1 year', tuition: '£16,000-28,000/year', gpa: '3.0+', gre: '290+', toefl: '90+', deadline: 'March 31' }, phd: { duration: '3-4 years', tuition: 'Partially Funded', gpa: '3.3+', gre: '300+', toefl: '90+', deadline: 'January 31' } },
+    swansea: { name: 'Swansea University', logo: '🌊', bachelor: { duration: '3 years', tuition: '£15,000-22,000/year', gpa: '3.4+', sat: '1200+', toefl: '80+', deadline: 'February 28' }, master: { duration: '1 year', tuition: '£15,000-25,000/year', gpa: '2.9+', gre: '280+', toefl: '80+', deadline: 'April 30' }, phd: { duration: '3-4 years', tuition: 'Partially Funded', gpa: '3.2+', gre: '295+', toefl: '80+', deadline: 'February 28' } },
+    qub: { name: 'Queen\'s University Belfast', logo: '👸', bachelor: { duration: '3-4 years', tuition: '£14,000-20,000/year', gpa: '3.4+', sat: '1200+', toefl: '85+', deadline: 'January 31' }, master: { duration: '1 year', tuition: '£14,000-23,000/year', gpa: '2.9+', gre: '285+', toefl: '85+', deadline: 'March 31' }, phd: { duration: '3-4 years', tuition: 'Partially Funded', gpa: '3.2+', gre: '300+', toefl: '85+', deadline: 'February 28' } },
+    ulster: { name: 'Ulster University', logo: '🇬🇧', bachelor: { duration: '3-4 years', tuition: '£12,000-18,000/year', gpa: '3.2+', sat: '1150+', toefl: '80+', deadline: 'March 15' }, master: { duration: '1 year', tuition: '£12,000-20,000/year', gpa: '2.7+', gre: '270+', toefl: '80+', deadline: 'April 30' }, phd: { duration: '3-4 years', tuition: 'Partially Funded', gpa: '3.0+', gre: '285+', toefl: '80+', deadline: 'March 15' } }
 };
 
 function renderUniversities(state) {
@@ -180,9 +254,9 @@ function renderUniversities(state) {
 function showPrograms(uniKey) {
     const prog = programs[uniKey];
     document.getElementById('uniNameHeader').textContent = prog.name + ' - Programs';
-    let html = `<div class="program-card"><div class="program-type">ðŸŽ“ Bachelor's Degree</div><div class="program-detail"><div class="program-label">Duration</div><div class="program-value">${prog.bachelor.duration}</div></div><div class="program-detail"><div class="program-label">Tuition</div><div class="program-value">${prog.bachelor.tuition}</div></div><div class="program-detail"><div class="program-label">Min GPA</div><div class="program-value">${prog.bachelor.gpa}</div></div><div class="program-detail"><div class="program-label">SAT Score</div><div class="program-value">${prog.bachelor.sat}</div></div><div class="program-detail"><div class="program-label">TOEFL</div><div class="program-value">${prog.bachelor.toefl}</div></div><div class="program-detail"><div class="program-label">Deadline</div><div class="program-value">${prog.bachelor.deadline}</div></div></div>`;
-    html += `<div class="program-card"><div class="program-type">ðŸ“– Master's Degree</div><div class="program-detail"><div class="program-label">Duration</div><div class="program-value">${prog.master.duration}</div></div><div class="program-detail"><div class="program-label">Tuition</div><div class="program-value">${prog.master.tuition}</div></div><div class="program-detail"><div class="program-label">Min GPA</div><div class="program-value">${prog.master.gpa}</div></div><div class="program-detail"><div class="program-label">GRE Score</div><div class="program-value">${prog.master.gre}</div></div><div class="program-detail"><div class="program-label">TOEFL</div><div class="program-value">${prog.master.toefl}</div></div><div class="program-detail"><div class="program-label">Deadline</div><div class="program-value">${prog.master.deadline}</div></div></div>`;
-    html += `<div class="program-card"><div class="program-type">ðŸ”¬ PhD</div><div class="program-detail"><div class="program-label">Duration</div><div class="program-value">${prog.phd.duration}</div></div><div class="program-detail"><div class="program-label">Tuition</div><div class="program-value">${prog.phd.tuition}</div></div><div class="program-detail"><div class="program-label">Min GPA</div><div class="program-value">${prog.phd.gpa}</div></div><div class="program-detail"><div class="program-label">GRE Score</div><div class="program-value">${prog.phd.gre}</div></div><div class="program-detail"><div class="program-label">TOEFL</div><div class="program-value">${prog.phd.toefl}</div></div><div class="program-detail"><div class="program-label">Deadline</div><div class="program-value">${prog.phd.deadline}</div></div></div>`;
+    let html = `<div class="program-card"><div class="program-type">🎓 Bachelor's Degree</div><div class="program-detail"><div class="program-label">Duration</div><div class="program-value">${prog.bachelor.duration}</div></div><div class="program-detail"><div class="program-label">Tuition</div><div class="program-value">${prog.bachelor.tuition}</div></div><div class="program-detail"><div class="program-label">Min GPA</div><div class="program-value">${prog.bachelor.gpa}</div></div><div class="program-detail"><div class="program-label">SAT Score</div><div class="program-value">${prog.bachelor.sat}</div></div><div class="program-detail"><div class="program-label">TOEFL</div><div class="program-value">${prog.bachelor.toefl}</div></div><div class="program-detail"><div class="program-label">Deadline</div><div class="program-value">${prog.bachelor.deadline}</div></div></div>`;
+    html += `<div class="program-card"><div class="program-type">📖 Master's Degree</div><div class="program-detail"><div class="program-label">Duration</div><div class="program-value">${prog.master.duration}</div></div><div class="program-detail"><div class="program-label">Tuition</div><div class="program-value">${prog.master.tuition}</div></div><div class="program-detail"><div class="program-label">Min GPA</div><div class="program-value">${prog.master.gpa}</div></div><div class="program-detail"><div class="program-label">GRE Score</div><div class="program-value">${prog.master.gre}</div></div><div class="program-detail"><div class="program-label">TOEFL</div><div class="program-value">${prog.master.toefl}</div></div><div class="program-detail"><div class="program-label">Deadline</div><div class="program-value">${prog.master.deadline}</div></div></div>`;
+    html += `<div class="program-card"><div class="program-type">🔬 PhD</div><div class="program-detail"><div class="program-label">Duration</div><div class="program-value">${prog.phd.duration}</div></div><div class="program-detail"><div class="program-label">Tuition</div><div class="program-value">${prog.phd.tuition}</div></div><div class="program-detail"><div class="program-label">Min GPA</div><div class="program-value">${prog.phd.gpa}</div></div><div class="program-detail"><div class="program-label">GRE Score</div><div class="program-value">${prog.phd.gre}</div></div><div class="program-detail"><div class="program-label">TOEFL</div><div class="program-value">${prog.phd.toefl}</div></div><div class="program-detail"><div class="program-label">Deadline</div><div class="program-value">${prog.phd.deadline}</div></div></div>`;
     document.getElementById('programsContainer').innerHTML = html;
     document.getElementById('programView').style.display = 'block';
     document.querySelectorAll('.state-view').forEach(v => v.style.display = 'none');
@@ -212,5 +286,6 @@ renderUniversities('england');
 </script>
 </body>
 </html>
+
 
 

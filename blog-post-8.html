@@ -4,21 +4,63 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Building Your Professional Network Abroad – AbroadLearn Blog</title>
+    <link rel="stylesheet" href="style-modern.css">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
-<header>
-    <h1>AbroadLearn</h1>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="programs.html">Programs</a>
-        <a href="jobs.html">Jobs</a>
-        <a href="blog.html">Blog</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-    </nav>
-</header>
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+        <a href="index.html" class="logo-section">
+            <div class="logo-icon">🎓</div>
+            <div class="logo-text">
+                <div class="company-name">AbroadLearn</div>
+                <div class="tagline">Study Global</div>
+            </div>
+        </a>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="career-learning-paths.html">🎯 Career Learning Paths</a></li>
+            <li class="dropdown">
+                <a href="countries.html">Countries</a>
+                <div class="dropdown-content">
+                    <a href="usa.html">🇺🇸 United States</a>
+                    <a href="uk.html">🇬🇧 United Kingdom</a>
+                    <a href="canada.html">🇨🇦 Canada</a>
+                    <a href="australia.html">🇦🇺 Australia</a>
+                    <a href="germany.html">🇩🇪 Germany</a>
+                    <a href="countries.html">📋 All Countries</a>
+                </div>
+            </li>
+
+            <li class="dropdown">
+                <a href="blog.html">Blog</a>
+                <div class="dropdown-content">
+                    <a href="blog.html">📰 Read Blog Posts</a>
+                    <a href="blog.html#categories">📂 Categories</a>
+                </div>
+            </li>
+            <li><a href="Contact.html">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+    <style>
+        .navbar { background: linear-gradient(135deg, #1f2937 0%, #374151 100%); color: white; padding: 15px 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+        .logo { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; text-decoration: none; color: white; }
+        .nav-menu { list-style: none; display: flex; gap: 30px; align-items: center; }
+        .nav-menu a { color: white; text-decoration: none; font-size: 15px; font-weight: 500; padding: 15px 15px; border-bottom: 3px solid transparent; transition: all 0.3s; }
+        .nav-menu a:hover { color: #667eea; border-bottom-color: #667eea; }
+        .dropdown { position: relative; }
+        .dropdown > a:after { content: ' ▾'; font-size: 12px; }
+        .dropdown-content { position: absolute; top: 100%; left: 0; background: white; border-radius: 8px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); min-width: 200px; padding: 10px 0; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s; }
+        .dropdown:hover .dropdown-content { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-content a { color: #1f2937; padding: 12px 20px; display: block; border: none; }
+        .dropdown-content a:hover { background: #f5f7fa; color: #667eea; }
+    </style>
+</nav>
 
 <section class="blog-post">
     <a href="blog.html" class="back-link">← Back to Blog</a>
@@ -302,8 +344,32 @@
 </section>
 
 <footer>
-    <p>© 2025 AbroadLearn – www.abroadlearn.com</p>
+    <div class="footer-container">
+        <div class="footer-section">
+            <h4>About</h4>
+            <p>Global education guide with university info, visa support, and scholarships.</p>
+        </div>
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="programs.html">Programs</a></li>
+                <li><a href="countries.html">Countries</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h4>Contact</h4>
+            <ul>
+                <li><a href="mailto:info@abroadeduhub.com">info@abroadeduhub.com</a></li>
+                <li><a href="tel:+1234567890">+1 (234) 567-890</a></li>
+                <li><a href="Contact.html">Contact Form</a></li>
+            </ul>
+        </div>
+    </div>
 </footer>
 
 </body>
 </html>
+

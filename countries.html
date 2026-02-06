@@ -3,360 +3,1667 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Study Abroad By Country - Abroad Education Hub</title>
+    <title>Study Abroad Universities - Abroad Education Hub</title>
+    <link rel="stylesheet" href="style-modern.css">
     <link rel="stylesheet" href="style.css">
     <style>
-        .countries-header-scroll {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 20px 0;
-            margin-bottom: 20px;
-            overflow-x: auto;
-            overflow-y: hidden;
-            white-space: nowrap;
-        }
-        .countries-header-scroll::-webkit-scrollbar {
-            height: 8px;
-        }
-        .countries-header-scroll::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.1);
-        }
-        .countries-header-scroll::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 4px;
-        }
-        .countries-header-scroll::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.5);
-        }
-        .country-header-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            padding: 15px 25px;
-            background: rgba(255, 255, 255, 0.1);
-            margin: 0 10px;
-            border-radius: 8px;
-            color: white;
-            text-decoration: none;
-            transition: all 0.3s;
-            cursor: pointer;
-            border: 2px solid transparent;
-        }
-        .country-header-item:hover {
-            background: rgba(255, 255, 255, 0.25);
-            border-color: white;
-            transform: scale(1.05);
-        }
-        .flag-large {
-            font-size: 32px;
-            display: inline-block;
-        }
-        .country-name {
-            font-weight: 600;
-            font-size: 16px;
-            white-space: nowrap;
-        }
-        
-        .countries-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin: 30px 0;
-            padding: 20px;
-        }
-        .country-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-            transition: transform 0.3s, box-shadow 0.3s;
-            cursor: pointer;
-            text-decoration: none;
-            display: block;
-        }
-        .country-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-        }
-        .country-card.usa { color: #fff; background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); }
-        .country-card.uk { background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%); }
-        .country-card.canada { background: linear-gradient(135deg, #7c2d12 0%, #ea580c 100%); }
-        .country-card.australia { background: linear-gradient(135deg, #065f46 0%, #10b981 100%); }
-        .country-card.germany { background: linear-gradient(135deg, #1f2937 0%, #4b5563 100%); }
-        .country-card h3 {
-            margin-top: 0;
-            font-size: 28px;
-            border-bottom: 2px solid rgba(255,255,255,0.3);
-            padding-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .country-flag {
-            font-size: 36px;
-            display: inline-block;
-        }
-        .country-card p {
-            margin: 10px 0;
-            font-size: 14px;
-            opacity: 0.9;
-        }
-        .country-card .features {
-            margin-top: 15px;
-            font-size: 12px;
-        }
-        .feature-tag {
-            display: inline-block;
-            background: rgba(255,255,255,0.2);
-            padding: 5px 10px;
-            border-radius: 5px;
-            margin: 5px 5px 5px 0;
-        }
-        .hero-section {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 60px 20px;
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        .hero-section h1 {
-            font-size: 42px;
-            margin: 0;
-            margin-bottom: 10px;
-        }
-        .hero-section p {
-            font-size: 18px;
-            opacity: 0.9;
-        }
-        
-        @media (max-width: 768px) {
-            .country-header-item {
-                padding: 12px 15px;
-                margin: 0 5px;
-                font-size: 14px;
-            }
-            .flag-large {
-                font-size: 24px;
-            }
-        }
+        .universities-section { margin-top: 20px; padding: 20px 20px; background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%); border-radius: 12px; box-shadow: 0 4px 20px rgba(102, 126, 234, 0.1); border: 2px solid #e5e7eb; }
+        .universities-section h2 { text-align: center; font-size: 32px; color: #1f2937; margin-bottom: 30px; }
+        .universities-tabs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 30px; }
+        .tab-button { padding: 12px 24px; border: 2px solid #667eea; background: white; color: #667eea; border-radius: 25px; cursor: pointer; font-weight: 600; transition: all 0.3s; }
+        .tab-button.active { background: #667eea; color: white; }
+        .universities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 25px; }
+        .university-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s; display: flex; flex-direction: column; }
+        .university-card:hover { transform: translateY(-8px); box-shadow: 0 12px 25px rgba(102,126,234,0.2); border-top: 4px solid #667eea; }
+        .university-logo { height: 140px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 12px; }
+        .university-logo img { max-height: 130px; max-width: 100%; object-fit: contain; }
+        .university-info { padding: 18px; flex-grow: 1; display: flex; flex-direction: column; }
+        .university-name { font-size: 16px; font-weight: 700; color: #1f2937; margin-bottom: 4px; }
+        .university-location { font-size: 12px; color: #667eea; margin-bottom: 10px; font-weight: 500; }
+        .university-description { font-size: 12px; color: #6b7280; line-height: 1.4; margin-bottom: 12px; }
+        .university-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+        .uni-stat { background: #f3f4f6; padding: 8px; border-radius: 6px; font-size: 10px; text-align: center; }
+        .uni-stat-label { color: #6b7280; font-weight: 600; display: block; }
+        .uni-stat-value { color: #667eea; font-weight: 700; display: block; margin-top: 2px; }
+        .admission-info { background: #f0f4f8; padding: 10px; border-radius: 6px; border-left: 3px solid #667eea; margin-bottom: 10px; }
+        .admission-title { font-size: 10px; font-weight: 700; color: #667eea; margin-bottom: 4px; }
+        .admission-text { font-size: 10px; color: #4b5563; line-height: 1.3; }
+        .university-rankings { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+        .rank-item { background: #f9fafb; padding: 6px; border-radius: 4px; font-size: 9px; text-align: center; border-left: 2px solid #667eea; }
+        .rank-label { color: #6b7280; font-weight: 600; font-size: 9px; }
+        .rank-value { color: #667eea; font-weight: 700; display: block; margin-top: 1px; font-size: 11px; }
+        .country-university-section { display: none; animation: fadeIn 0.4s ease-in; }
+        .country-university-section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 768px) { .universities-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="logo">🌍 Abroad Education</a>
-            <ul class="nav-menu">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="programs.html">Programs</a></li>
-                <li class="dropdown">
-                    <a href="countries.html" class="active">Countries</a>
-                    <div class="dropdown-content">
-                        <a href="usa.html">🇺🇸 United States</a>
-                        <a href="uk.html">🇬🇧 United Kingdom</a>
-                        <a href="canada.html">🇨🇦 Canada</a>
-                        <a href="australia.html">🇦🇺 Australia</a>
-                        <a href="germany.html">🇩🇪 Germany</a>
-                        <a href="countries.html">📋 All Countries</a>
-                    </div>
-                </li>
-                <li><a href="jobs.html">Jobs</a></li>
-                <li><a href="blog.html">Blog</a></li>
-                <li><a href="Contact.html">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <!-- Scrollable Countries Header -->
-    <div class="countries-header-scroll">
-        <div style="display: flex; padding: 0 20px;">
-            <a href="usa.html" class="country-header-item" title="Study in United States">
-                <span class="flag-large">🇺🇸</span>
-                <span class="country-name">USA</span>
-            </a>
-            <a href="uk.html" class="country-header-item" title="Study in United Kingdom">
-                <span class="flag-large">🇬🇧</span>
-                <span class="country-name">UK</span>
-            </a>
-            <a href="canada.html" class="country-header-item" title="Study in Canada">
-                <span class="flag-large">🇨🇦</span>
-                <span class="country-name">Canada</span>
-            </a>
-            <a href="australia.html" class="country-header-item" title="Study in Australia">
-                <span class="flag-large">🇦🇺</span>
-                <span class="country-name">Australia</span>
-            </a>
-            <a href="germany.html" class="country-header-item" title="Study in Germany">
-                <span class="flag-large">🇩🇪</span>
-                <span class="country-name">Germany</span>
-            </a>
-        </div>
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+        <a href="index.html" class="logo-section">
+            <div class="logo-icon">🎓</div>
+            <div class="logo-text">
+                <div class="company-name">AbroadLearn</div>
+                <div class="tagline">Study Global</div>
+            </div>
+        </a>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="career-learning-paths.html">🎯 Career Learning Paths</a></li>
+            <li class="dropdown">
+                <a href="countries.html">Countries</a>
+                <div class="dropdown-content">
+                    <a href="usa.html">🇺🇸 United States</a>
+                    <a href="uk.html">🇬🇧 United Kingdom</a>
+                    <a href="canada.html">🇨🇦 Canada</a>
+                    <a href="australia.html">🇦🇺 Australia</a>
+                    <a href="germany.html">🇩🇪 Germany</a>
+                    <a href="countries.html">📋 All Countries</a>
+                </div>
+            </li>
+
+            <li class="dropdown">
+                <a href="blog.html">Blog</a>
+                <div class="dropdown-content">
+                    <a href="blog.html">📰 Read Blog Posts</a>
+                    <a href="blog.html#categories">📂 Categories</a>
+                </div>
+            </li>
+            <li><a href="Contact.html">Contact</a></li>
+        </ul>
     </div>
+</nav>
 
-    <div class="hero-section">
-        <h1>📚 Study Abroad Destinations</h1>
-        <p>Explore detailed guides, requirements, and processes for each country</p>
-    </div>
-
-    <div class="container">
-        <h2 style="text-align: center; margin-bottom: 30px;">Choose Your Study Destination</h2>
+    <!-- Interactive World Map Section -->
+    <div class="map-section">
+        <div class="map-header">
+            <div class="map-header-content">
+                <div class="map-badge">🌍 INTERACTIVE MAP</div>
+                <h1>Discover Universities Worldwide</h1>
+                <p>Click on any country to explore universities, see detailed statistics, and learn about admission requirements. Find your perfect study destination.</p>
+            </div>
+            <div class="map-header-stats">
+                <div class="mini-stat">
+                    <span class="mini-stat-number">4000+</span>
+                    <span class="mini-stat-label">Universities</span>
+                </div>
+                <div class="mini-stat">
+                    <span class="mini-stat-number">20+</span>
+                    <span class="mini-stat-label">Countries</span>
+                </div>
+                <div class="mini-stat">
+                    <span class="mini-stat-number">5</span>
+                    <span class="mini-stat-label">Featured</span>
+                </div>
+            </div>
+        </div>
         
-        <div class="countries-grid">
-            <a href="usa.html" class="country-card usa">
-                <h3><span class="country-flag">🇺🇸</span> USA</h3>
-                <p>Study at world-class universities with diverse programs</p>
-                <div class="features">
-                    <span class="feature-tag">F-1 Visa</span>
-                    <span class="feature-tag">Universities</span>
-                    <span class="feature-tag">Scholarships</span>
+        <div id="chartdiv" class="world-map-container" role="region" aria-label="Interactive world map showing universities by country"></div>
+        
+        <div id="countryInfo" class="country-info-box" style="display: none;" role="alert">
+            <div class="info-header">
+                <h3 id="countryName"></h3>
+                <button class="info-close" onclick="document.getElementById('countryInfo').style.display='none';" aria-label="Close information">✕</button>
+            </div>
+            <div class="info-content">
+                <div class="info-stat">
+                    <span class="info-stat-label">Total Universities</span>
+                    <span class="info-stat-value" id="totalUnis">0</span>
                 </div>
-            </a>
+                <div class="info-stat">
+                    <span class="info-stat-label">Public Universities</span>
+                    <span class="info-stat-value" id="publicUnis">0</span>
+                </div>
+                <div class="info-stat">
+                    <span class="info-stat-label">Private Universities</span>
+                    <span class="info-stat-value" id="privateUnis">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
 
-            <a href="uk.html" class="country-card uk">
-                <h3><span class="country-flag">🇬🇧</span> UK</h3>
-                <p>Experience historic universities and prestigious institutions</p>
-                <div class="features">
-                    <span class="feature-tag">Student Visa</span>
-                    <span class="feature-tag">Russell Group</span>
-                    <span class="feature-tag">Grants</span>
-                </div>
-            </a>
+    <style>
+        .map-section { 
+            padding: 60px 20px; 
+            text-align: center; 
+            background: linear-gradient(135deg, #f8f9fb 0%, #ffffff 100%);
+            border-radius: 15px;
+            margin-bottom: 60px;
+        }
+        
+        .map-header {
+            margin-bottom: 50px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 40px;
+            align-items: center;
+        }
 
-            <a href="canada.html" class="country-card canada">
-                <h3><span class="country-flag">🇨🇦</span> Canada</h3>
-                <p>Pursue education with post-study work opportunities</p>
-                <div class="features">
-                    <span class="feature-tag">Study Permit</span>
-                    <span class="feature-tag">Work Rights</span>
-                    <span class="feature-tag">PR Path</span>
-                </div>
-            </a>
+        .map-header-content {
+            text-align: left;
+        }
 
-            <a href="australia.html" class="country-card australia">
-                <h3><span class="country-flag">🇦🇺</span> Australia</h3>
-                <p>Study in a vibrant environment with quality education</p>
-                <div class="features">
-                    <span class="feature-tag">Student Visa</span>
-                    <span class="feature-tag">Work Options</span>
-                    <span class="feature-tag">Sponsorship</span>
-                </div>
-            </a>
+        .map-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
 
-            <a href="germany.html" class="country-card germany">
-                <h3><span class="country-flag">🇩🇪</span> Germany</h3>
-                <p>Access affordable education with strong academics</p>
-                <div class="features">
-                    <span class="feature-tag">Visa</span>
-                    <span class="feature-tag">Tuition-Free</span>
-                    <span class="feature-tag">Scholarships</span>
+        .map-section h1 { 
+            font-size: 3em; 
+            color: #1f2937; 
+            margin-bottom: 15px; 
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .map-section > p { 
+            font-size: 16px; 
+            color: #6b7280; 
+            margin-bottom: 0;
+            line-height: 1.6;
+            max-width: 600px;
+        }
+
+        .map-header-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        .mini-stat {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mini-stat-number {
+            font-size: 28px;
+            font-weight: 800;
+            color: #667eea;
+        }
+
+        .mini-stat-label {
+            font-size: 12px;
+            color: #6b7280;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .world-map-container { 
+            width: 100%; 
+            max-width: 1200px; 
+            height: 600px; 
+            margin: 0 auto 40px; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.2); 
+            overflow: hidden;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .country-info-box { 
+            max-width: 450px; 
+            margin: 30px auto 0; 
+            padding: 30px; 
+            background: white; 
+            border-radius: 12px; 
+            box-shadow: 0 12px 40px rgba(102, 126, 234, 0.15); 
+            border-left: 4px solid #667eea; 
+            animation: slideUp 0.4s ease;
+            position: relative;
+        }
+
+        .info-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .country-info-box h3 { 
+            font-size: 28px; 
+            color: #1f2937; 
+            margin: 0; 
+            font-weight: 700;
+        }
+
+        .info-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #6b7280;
+            cursor: pointer;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .info-close:hover {
+            background: #f3f4f6;
+            color: #1f2937;
+        }
+
+        .info-close:focus {
+            outline: 2px solid #667eea;
+            outline-offset: 2px;
+        }
+
+        .info-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+        }
+
+        .info-stat {
+            background: linear-gradient(135deg, #f0f4f8 0%, #f8f9fb 100%);
+            padding: 18px;
+            border-radius: 8px;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .info-stat-label { 
+            display: block;
+            font-size: 12px; 
+            color: #6b7280; 
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-stat-value { 
+            display: block;
+            font-size: 24px;
+            font-weight: 800;
+            color: #667eea;
+        }
+
+        @keyframes slideUp { 
+            from { opacity: 0; transform: translateY(20px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+
+        @media (max-width: 768px) { 
+            .map-header {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .map-header-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .map-header-content {
+                text-align: center;
+            }
+
+            .map-section h1 {
+                font-size: 2.2em;
+            }
+
+            .world-map-container { height: 400px; } 
+
+            .info-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <div class="container" id="main-content" role="main">
+        <!-- University Search Section -->
+        <div class="university-search-section">
+            <div class="search-container">
+                <div class="search-header">
+                    <h2>🔍 Search Universities</h2>
+                    <p>Find universities by name, location, or domain</p>
                 </div>
-            </a>
+                
+                <div class="search-form">
+                    <div class="search-input-group">
+                        <div class="search-input-wrapper">
+                            <input 
+                                type="text" 
+                                id="universitySearchInput" 
+                                class="search-input" 
+                                placeholder="Search university name, location, or domain..."
+                                aria-label="Search universities by name, location, or domain"
+                                aria-describedby="search-hint"
+                                aria-expanded="false"
+                                aria-controls="suggestionsDropdown"
+                                aria-autocomplete="list"
+                                autocomplete="off"
+                                role="combobox"
+                            >
+                            <div id="suggestionsDropdown" class="suggestions-container" role="listbox" aria-label="University suggestions"></div>
+                        </div>
+                        <button 
+                            class="search-btn" 
+                            onclick="performUniversitySearch()"
+                            aria-label="Search universities"
+                            title="Click to search or press Enter"
+                        >
+                            🔍 Search
+                        </button>
+                    </div>
+                    <p id="search-hint" class="search-hint">Start typing to see suggestions • Use arrow keys to navigate • Press Enter to search</p>
+                    
+                    <!-- Enhanced Filter Section -->
+                    <div class="advanced-filters-container">
+                        <!-- Quick Country Filters -->
+                        <div class="filter-group" role="group" aria-label="Filter universities by country">
+                            <div class="filter-group-title">🌍 By Country</div>
+                            <div class="search-filters">
+                                <button 
+                                    class="filter-btn filter-btn-modern active" 
+                                    onclick="filterSearchByCountry('all')"
+                                    aria-pressed="true"
+                                    title="View universities from all countries"
+                                >
+                                    <span class="filter-emoji">🌍</span>
+                                    <span class="filter-label">All</span>
+                                </button>
+                                <button 
+                                    class="filter-btn filter-btn-modern" 
+                                    onclick="filterSearchByCountry('US')"
+                                    aria-pressed="false"
+                                    title="View universities in United States"
+                                >
+                                    <span class="filter-emoji">🇺🇸</span>
+                                    <span class="filter-label">USA</span>
+                                </button>
+                                <button 
+                                    class="filter-btn filter-btn-modern" 
+                                    onclick="filterSearchByCountry('GB')"
+                                    aria-pressed="false"
+                                    title="View universities in United Kingdom"
+                                >
+                                    <span class="filter-emoji">🇬🇧</span>
+                                    <span class="filter-label">UK</span>
+                                </button>
+                                <button 
+                                    class="filter-btn filter-btn-modern" 
+                                    onclick="filterSearchByCountry('CA')"
+                                    aria-pressed="false"
+                                    title="View universities in Canada"
+                                >
+                                    <span class="filter-emoji">🇨🇦</span>
+                                    <span class="filter-label">Canada</span>
+                                </button>
+                                <button 
+                                    class="filter-btn filter-btn-modern" 
+                                    onclick="filterSearchByCountry('AU')"
+                                    aria-pressed="false"
+                                    title="View universities in Australia"
+                                >
+                                    <span class="filter-emoji">🇦🇺</span>
+                                    <span class="filter-label">Australia</span>
+                                </button>
+                                <button 
+                                    class="filter-btn filter-btn-modern" 
+                                    onclick="filterSearchByCountry('DE')"
+                                    aria-pressed="false"
+                                    title="View universities in Germany"
+                                >
+                                    <span class="filter-emoji">🇩🇪</span>
+                                    <span class="filter-label">Germany</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Advanced Filters Row -->
+                        <div class="advanced-filters-row">
+                            <!-- University Type Filter -->
+                            <div class="filter-group" role="group" aria-label="Filter by university type">
+                                <div class="filter-group-title">🏛️ Type</div>
+                                <div class="filter-options">
+                                    <button 
+                                        class="filter-chip active" 
+                                        onclick="filterByType('all')"
+                                        aria-pressed="true"
+                                    >
+                                        All Types
+                                    </button>
+                                    <button 
+                                        class="filter-chip" 
+                                        onclick="filterByType('Public')"
+                                        aria-pressed="false"
+                                    >
+                                        🏫 Public
+                                    </button>
+                                    <button 
+                                        class="filter-chip" 
+                                        onclick="filterByType('Private')"
+                                        aria-pressed="false"
+                                    >
+                                        💼 Private
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Course/Program Filter -->
+                            <div class="filter-group" role="group" aria-label="Filter by program">
+                                <div class="filter-group-title">📚 Programs</div>
+                                <select 
+                                    id="courseFilter" 
+                                    class="filter-select"
+                                    onchange="filterByCourse(this.value)"
+                                    aria-label="Select program of interest"
+                                >
+                                    <option value="">All Programs</option>
+                                    <option value="Engineering">🔧 Engineering</option>
+                                    <option value="Business">💰 Business</option>
+                                    <option value="Medicine">🏥 Medicine</option>
+                                    <option value="Law">⚖️ Law</option>
+                                    <option value="Science">🔬 Science</option>
+                                    <option value="Computer Science">💻 Computer Science</option>
+                                    <option value="Technology">🖥️ Technology</option>
+                                    <option value="Education">🎓 Education</option>
+                                </select>
+                            </div>
+
+                            <!-- Founded Year Filter -->
+                            <div class="filter-group" role="group" aria-label="Filter by establishment year">
+                                <div class="filter-group-title">📅 Founded</div>
+                                <div class="filter-options">
+                                    <button 
+                                        class="filter-chip active" 
+                                        onclick="filterByYear('all')"
+                                        aria-pressed="true"
+                                    >
+                                        Any Year
+                                    </button>
+                                    <button 
+                                        class="filter-chip" 
+                                        onclick="filterByYear('modern')"
+                                        aria-pressed="false"
+                                    >
+                                        2000+
+                                    </button>
+                                    <button 
+                                        class="filter-chip" 
+                                        onclick="filterByYear('recent')"
+                                        aria-pressed="false"
+                                    >
+                                        1950+
+                                    </button>
+                                    <button 
+                                        class="filter-chip" 
+                                        onclick="filterByYear('historic')"
+                                        aria-pressed="false"
+                                    >
+                                        Historic
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="searchResults" class="search-results" style="display: none;">
+                    <div class="results-header">
+                        <h3>Search Results</h3>
+                        <span id="resultsCount" class="results-count">Showing 0 universities</span>
+                        <button class="close-results" onclick="clearSearchResults()" aria-label="Clear search results">✕</button>
+                    </div>
+                    <div id="resultsContainer" class="results-container"></div>
+                </div>
+            </div>
         </div>
 
-        <div style="background: #f0f4f8; padding: 30px; border-radius: 10px; margin-top: 40px;">
-            <h3>How to Use This Guide</h3>
-            <ol>
-                <li><strong>Select a Country:</strong> Click on any country card above to view detailed information</li>
-                <li><strong>Read FAQs:</strong> Find answers to common questions about each country</li>
-                <li><strong>View Application Process:</strong> Step-by-step roadmap for the application process</li>
-                <li><strong>Check Documentation:</strong> Complete list of required documents</li>
-                <li><strong>Download Resources:</strong> Access guides and checklists</li>
-            </ol>
+        <div class="universities-section">
+            <h2>Choose Your Destination Country</h2>
+            
+            <div class="universities-tabs">
+                <button class="tab-button active" onclick="showUniversities('usa', event)">🇺🇸 USA</button>
+                <button class="tab-button" onclick="showUniversities('uk', event)">🇬🇧 UK</button>
+                <button class="tab-button" onclick="showUniversities('canada', event)">🇨🇦 Canada</button>
+                <button class="tab-button" onclick="showUniversities('australia', event)">🇦🇺 Australia</button>
+                <button class="tab-button" onclick="showUniversities('germany', event)">🇩🇪 Germany</button>
+            </div>
+
+            <!-- USA UNIVERSITIES -->
+            <div class="country-university-section active" id="usa-unis">
+                <div class="universities-grid">
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/b/b7/Harvard_University_logo.svg/220px-Harvard_University_logo.svg.png" alt="Harvard"></div>
+                        <div class="university-info">
+                            <div class="university-name">Harvard University</div>
+                            <div class="university-location">📍 Cambridge, Massachusetts</div>
+                            <div class="university-description">World's #1 research institution with Harvard Business School and Harvard Law School.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">3.2%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">$59,598</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">GPA: 3.9+ | SAT: 1510-1570 | TOEFL: 100+ | Essays: Required</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#5</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#4</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1636</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Stanford_University_logo.svg/220px-Stanford_University_logo.svg.png" alt="Stanford"></div>
+                        <div class="university-info">
+                            <div class="university-name">Stanford University</div>
+                            <div class="university-location">📍 Palo Alto, California</div>
+                            <div class="university-description">Leading tech university with world-class Engineering and Computer Science programs.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">3.3%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">$59,200</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">GPA: 3.9+ | SAT: 1500-1570 | TOEFL: 100+ | Portfolio: Often required</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#5</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#1</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1891</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/a/a9/MIT_logo.svg/220px-MIT_logo.svg.png" alt="MIT"></div>
+                        <div class="university-info">
+                            <div class="university-name">MIT</div>
+                            <div class="university-location">📍 Cambridge, Massachusetts</div>
+                            <div class="university-description">World's leading engineering school focused on science, technology, and innovation.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">2.7%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">$59,750</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">GPA: 3.9+ | SAT: 1520-1580 | TOEFL: 100+ | Projects: Required</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#1</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#2</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1861</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/0/0b/University_of_Pennsylvania_logo.svg/220px-University_of_Pennsylvania_logo.svg.png" alt="UPenn"></div>
+                        <div class="university-info">
+                            <div class="university-name">University of Pennsylvania</div>
+                            <div class="university-location">📍 Philadelphia, Pennsylvania</div>
+                            <div class="university-description">Ivy League institution with prestigious Wharton School and comprehensive research programs.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">3.8%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">$58,070</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">GPA: 3.8-3.9 | SAT: 1480-1560 | TOEFL: 100+ | Essays: Required</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#12</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#10</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1740</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/2/28/University_of_Chicago_logo.svg/220px-University_of_Chicago_logo.svg.png" alt="Chicago"></div>
+                        <div class="university-info">
+                            <div class="university-name">University of Chicago</div>
+                            <div class="university-location">📍 Chicago, Illinois</div>
+                            <div class="university-description">Top research university renowned for Economics, Law, and Business programs.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">5.7%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">$60,552</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">GPA: 3.8+ | SAT: 1480-1580 | TOEFL: 100+ | Essays: Very Important</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#11</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#13</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1890</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/9/9d/Yale_University_logo.svg/220px-Yale_University_logo.svg.png" alt="Yale"></div>
+                        <div class="university-info">
+                            <div class="university-name">Yale University</div>
+                            <div class="university-location">📍 New Haven, Connecticut</div>
+                            <div class="university-description">Prestigious Ivy League with strength in humanities, sciences, and professional studies.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">4.2%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">$59,550</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">GPA: 3.9+ | SAT: 1490-1570 | TOEFL: 100+ | Essays: Required</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#20</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#5</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1701</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- UK UNIVERSITIES -->
+            <div class="country-university-section" id="uk-unis">
+                <div class="universities-grid">
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/2/28/University_of_Oxford_logo.svg/220px-University_of_Oxford_logo.svg.png" alt="Oxford"></div>
+                        <div class="university-info">
+                            <div class="university-name">University of Oxford</div>
+                            <div class="university-location">📍 Oxford, England</div>
+                            <div class="university-description">World's oldest university with exceptional programs in Law, Medicine, and Liberal Arts.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">17%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">£9,250</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">A-Level: A* or IB: 40+ | IELTS: 7.0+ | Entrance Exam: Required</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#3</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#7</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1096</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/8b/University_of_Cambridge_logo.svg/220px-University_of_Cambridge_logo.svg.png" alt="Cambridge"></div>
+                        <div class="university-info">
+                            <div class="university-name">University of Cambridge</div>
+                            <div class="university-location">📍 Cambridge, England</div>
+                            <div class="university-description">Elite institution known for excellence in Mathematics, Engineering, and Natural Sciences.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">18%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">£9,250</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">A-Level: A* or IB: 40-41 | IELTS: 7.5+ | College Interview: Required</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#2</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#3</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1209</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/5/5e/London_School_of_Economics_logo.svg/220px-London_School_of_Economics_logo.svg.png" alt="LSE"></div>
+                        <div class="university-info">
+                            <div class="university-name">LSE</div>
+                            <div class="university-location">📍 London, England</div>
+                            <div class="university-description">World-leading school for social sciences, business, economics, and law studies.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">9%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">£9,650</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">IB: 39-40+ or A-Level: A* | IELTS: 7.0+ | GMAT/GRE: For some programs</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#37</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#29</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1895</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/1/19/University_College_London_logo.svg/220px-University_College_London_logo.svg.png" alt="UCL"></div>
+                        <div class="university-info">
+                            <div class="university-name">UCL (University College London)</div>
+                            <div class="university-location">📍 London, England</div>
+                            <div class="university-description">Top research university with strong programs across all academic disciplines.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">20%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">£9,250</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">IB: 38-39+ or A-Level: A*/A | IELTS: 6.5-7.5 | Strong subject grades</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#8</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#16</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1826</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/b/b9/University_of_Manchester_logo.svg/220px-University_of_Manchester_logo.svg.png" alt="Manchester"></div>
+                        <div class="university-info">
+                            <div class="university-name">University of Manchester</div>
+                            <div class="university-location">📍 Manchester, England</div>
+                            <div class="university-description">Leading research institution with strong Engineering, Science, and Social Sciences.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">30%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">£9,250</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">IB: 35-38 or A-Level: A/B | IELTS: 6.0-6.5 | Competitive grades</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#34</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#54</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1824</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/d/da/University_of_Edinburgh_logo.svg/220px-University_of_Edinburgh_logo.svg.png" alt="Edinburgh"></div>
+                        <div class="university-info">
+                            <div class="university-name">University of Edinburgh</div>
+                            <div class="university-location">📍 Edinburgh, Scotland</div>
+                            <div class="university-description">Prestigious research university with excellence in Law, Medicine, and Engineering.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">45%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">£9,250</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">IB: 34+ or A-Level: A/B | IELTS: 6.0 | Good subject grades</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#23</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#31</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1582</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CANADA UNIVERSITIES -->
+            <div class="country-university-section" id="canada-unis">
+                <div class="universities-grid">
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/1/1a/University_of_Toronto_logo.svg/220px-University_of_Toronto_logo.svg.png" alt="Toronto"></div>
+                        <div class="university-info">
+                            <div class="university-name">University of Toronto</div>
+                            <div class="university-location">📍 Toronto, Ontario</div>
+                            <div class="university-description">Canada's top-ranked university with excellent Engineering, Medicine, and Business.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">5.6%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">CAD 35,570</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">GPA: 3.8+ | SAT: 1450+ | TOEFL: 93+ | Essays: Important</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#26</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#18</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1827</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/b/b6/UBC_logo.svg/220px-UBC_logo.svg.png" alt="UBC"></div>
+                        <div class="university-info">
+                            <div class="university-name">University of British Columbia</div>
+                            <div class="university-location">📍 Vancouver, BC</div>
+                            <div class="university-description">Leading research institution in Pacific region with strong STEM programs.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">39%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">CAD 36,000</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">GPA: 3.5+ | SAT: 1350+ | TOEFL: 90+ | Strong academics required</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#47</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#40</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1908</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/9/94/McGill_University_logo.svg/220px-McGill_University_logo.svg.png" alt="McGill"></div>
+                        <div class="university-info">
+                            <div class="university-name">McGill University</div>
+                            <div class="university-location">📍 Montreal, Quebec</div>
+                            <div class="university-description">Research-intensive university with strong Medicine and Law programs.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">25%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">CAD 32,200</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">GPA: 3.5-3.8 | SAT: 1360+ | TOEFL: 90+ | Entrance exams: For some programs</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#31</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#44</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1821</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/44/McMaster_University_logo.svg/220px-McMaster_University_logo.svg.png" alt="McMaster"></div>
+                        <div class="university-info">
+                            <div class="university-name">McMaster University</div>
+                            <div class="university-location">📍 Hamilton, Ontario</div>
+                            <div class="university-description">Known for innovative problem-based learning and Health Sciences programs.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">42%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">CAD 31,000</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">GPA: 3.0+ | SAT: 1200+ | TOEFL: 86+ | Reference letters: Required</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#112</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#60</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1887</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/6/6b/University_of_Alberta_logo.svg/220px-University_of_Alberta_logo.svg.png" alt="Alberta"></div>
+                        <div class="university-info">
+                            <div class="university-name">University of Alberta</div>
+                            <div class="university-location">📍 Edmonton, Alberta</div>
+                            <div class="university-description">Research-driven university with excellent Engineering and Science programs.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">50%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">CAD 28,000</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">GPA: 3.0+ | SAT: 1200+ | TOEFL: 86+ | Competitive grades</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#109</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#84</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1908</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/8a/University_of_Waterloo_logo.svg/220px-University_of_Waterloo_logo.svg.png" alt="Waterloo"></div>
+                        <div class="university-info">
+                            <div class="university-name">University of Waterloo</div>
+                            <div class="university-location">📍 Waterloo, Ontario</div>
+                            <div class="university-description">Leading Engineering school with world's largest co-op program for students.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">48%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">CAD 34,000</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">GPA: 3.2+ | SAT: 1300+ | TOEFL: 88+ | Entrance exams: For Engineering</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#70</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#68</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1957</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AUSTRALIA UNIVERSITIES -->
+            <div class="country-university-section" id="australia-unis">
+                <div class="universities-grid">
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/e/e2/University_of_Melbourne_logo.svg/220px-University_of_Melbourne_logo.svg.png" alt="Melbourne"></div>
+                        <div class="university-info">
+                            <div class="university-name">University of Melbourne</div>
+                            <div class="university-location">📍 Melbourne, Victoria</div>
+                            <div class="university-description">Australia's leading research university with excellence across all disciplines.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">35%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">AUD 45,000</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">Equivalent GPA: 3.5+ | IELTS: 6.5-7.0 | Bachelor's degree required</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#37</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#37</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1853</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/4b/University_of_Sydney_logo.svg/220px-University_of_Sydney_logo.svg.png" alt="Sydney"></div>
+                        <div class="university-info">
+                            <div class="university-name">University of Sydney</div>
+                            <div class="university-location">📍 Sydney, NSW</div>
+                            <div class="university-description">Historic institution with strong Law, Medicine, and Engineering programs.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">40%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">AUD 42,000</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">Equivalent GPA: 3.3+ | IELTS: 6.5 | Academic transcripts: Important</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#60</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#54</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1850</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/1/1d/University_of_New_South_Wales_logo.svg/220px-University_of_New_South_Wales_logo.svg.png" alt="UNSW"></div>
+                        <div class="university-info">
+                            <div class="university-name">UNSW Sydney</div>
+                            <div class="university-location">📍 Sydney, NSW</div>
+                            <div class="university-description">Research leader in Engineering, Science, and Business studies.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">37%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">AUD 44,000</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">Equivalent GPA: 3.5+ | IELTS: 6.5-7.0 | Work experience: Some programs</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#84</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#84</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1949</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/b/bd/Australian_National_University_logo.svg/220px-Australian_National_University_logo.svg.png" alt="ANU"></div>
+                        <div class="university-info">
+                            <div class="university-name">Australian National University</div>
+                            <div class="university-location">📍 Canberra, ACT</div>
+                            <div class="university-description">Australia's premier research institution with focus on research and innovation.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">40%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">AUD 43,000</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">Equivalent GPA: 3.3+ | IELTS: 6.5 | Research proposal: For postgrad</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#61</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#76</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1946</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/f/f0/Monash_University_logo.svg/220px-Monash_University_logo.svg.png" alt="Monash"></div>
+                        <div class="university-info">
+                            <div class="university-name">Monash University</div>
+                            <div class="university-location">📍 Melbourne, Victoria</div>
+                            <div class="university-description">Major research university with strong Engineering and Business programs.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">45%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">AUD 40,000</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">Equivalent GPA: 3.0+ | IELTS: 6.0-6.5 | Statement of purpose: Required</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#54</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#54</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1958</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/4d/University_of_Western_Australia_logo.svg/220px-University_of_Western_Australia_logo.svg.png" alt="UWA"></div>
+                        <div class="university-info">
+                            <div class="university-name">University of Western Australia</div>
+                            <div class="university-location">📍 Perth, WA</div>
+                            <div class="university-description">Go8 member with strong research in Science and Engineering disciplines.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">50%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">AUD 39,000</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">Equivalent GPA: 3.0+ | IELTS: 6.5 | Moderate entry standards</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#70</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#70</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1911</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GERMANY UNIVERSITIES -->
+            <div class="country-university-section" id="germany-unis">
+                <div class="universities-grid">
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/b/b3/LMU_Logo.svg/220px-LMU_Logo.svg.png" alt="LMU"></div>
+                        <div class="university-info">
+                            <div class="university-name">LMU Munich</div>
+                            <div class="university-location">📍 Munich, Bavaria</div>
+                            <div class="university-description">Germany's leading university with strength in Science, Medicine, and Humanities.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">40%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">Minimal fees</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">German: B2+ or C1 | Equivalent degree | DAAD Scholarship: Possible</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#62</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#32</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1472</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/0/09/TU_Munich_logo.svg/220px-TU_Munich_logo.svg.png" alt="TUM"></div>
+                        <div class="university-info">
+                            <div class="university-name">TU Munich</div>
+                            <div class="university-location">📍 Munich, Bavaria</div>
+                            <div class="university-description">World's top engineering school with focus on innovation and technology.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">35%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">Minimal fees</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">German: B2+ | Strong Math/Physics | DAAD Scholarship: Available</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#50</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#38</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1868</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/5/54/Heidelberg_University_logo.svg/220px-Heidelberg_University_logo.svg.png" alt="Heidelberg"></div>
+                        <div class="university-info">
+                            <div class="university-name">University of Heidelberg</div>
+                            <div class="university-location">📍 Heidelberg, Baden-Württemberg</div>
+                            <div class="university-description">Germany's oldest university with tradition of excellence in research.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">45%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">Minimal fees</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">German: B2+ | Bachelor's degree | Strong academic background</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#65</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#39</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1386</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/a/a7/University_of_Berlin_logo.svg/220px-University_of_Berlin_logo.svg.png" alt="HU Berlin"></div>
+                        <div class="university-info">
+                            <div class="university-name">Humboldt University Berlin</div>
+                            <div class="university-location">📍 Berlin</div>
+                            <div class="university-description">Elite research university with strong Humanities and Natural Sciences.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">50%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">Minimal fees</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">German: B2 | Good subject knowledge | Open admission for some programs</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#83</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#60</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1810</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/3/3e/University_of_Bonn_logo.svg/220px-University_of_Bonn_logo.svg.png" alt="Bonn"></div>
+                        <div class="university-info">
+                            <div class="university-name">University of Bonn</div>
+                            <div class="university-location">📍 Bonn, NRW</div>
+                            <div class="university-description">Premier research institution with excellence in Mathematics and Physics.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">55%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">Minimal fees</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">German: B2 | Math/Physics background | Moderate entry requirements</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#100</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#102</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1818</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="university-card">
+                        <div class="university-logo"><img src="https://upload.wikimedia.org/wikipedia/en/thumb/7/7b/University_of_Frankfurt_logo.svg/220px-University_of_Frankfurt_logo.svg.png" alt="Frankfurt"></div>
+                        <div class="university-info">
+                            <div class="university-name">Goethe University Frankfurt</div>
+                            <div class="university-location">📍 Frankfurt, Hesse</div>
+                            <div class="university-description">Strong research university with leading Business and Economics programs.</div>
+                            <div class="university-stats">
+                                <div class="uni-stat"><span class="uni-stat-label">Acceptance</span><span class="uni-stat-value">60%</span></div>
+                                <div class="uni-stat"><span class="uni-stat-label">Tuition</span><span class="uni-stat-value">Minimal fees</span></div>
+                            </div>
+                            <div class="admission-info">
+                                <div class="admission-title">ADMISSION REQUIREMENTS:</div>
+                                <div class="admission-text">German: B1-B2 | Bachelor's degree | Accessible for international students</div>
+                            </div>
+                            <div class="university-rankings">
+                                <div class="rank-item"><span class="rank-label">QS Ranking</span><span class="rank-value">#130</span></div>
+                                <div class="rank-item"><span class="rank-label">THE Ranking</span><span class="rank-value">#127</span></div>
+                                <div class="rank-item"><span class="rank-label">Founded</span><span class="rank-value">1914</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
     <footer>
-        <div class="newsletter-section">
-            <h5>📬 Subscribe to Our Newsletter</h5>
-            <p style="margin: 10px 0 15px 0; color: #d1d5db; font-size: 14px;">Get latest updates on study abroad opportunities, visa changes, and scholarship deadlines!</p>
-            <form class="newsletter-form" onsubmit="handleSubscribe(event)">
-                <input type="email" placeholder="Enter your email" required>
-                <button type="submit">Subscribe</button>
-            </form>
-            <div class="social-links">
-                <a href="#" title="Facebook">f</a>
-                <a href="#" title="Twitter">𝕏</a>
-                <a href="#" title="LinkedIn">in</a>
-                <a href="#" title="Instagram">📷</a>
-            </div>
-        </div>
-
         <div class="footer-container">
             <div class="footer-section">
-                <h4>🌍 About Us</h4>
-                <p style="color: #d1d5db; font-size: 14px; line-height: 1.6;">Abroad Education Hub is your comprehensive guide to studying globally. We provide detailed information on universities, visa processes, scholarships, and job opportunities across 5 major destinations.</p>
-                <p style="color: #9ca3af; font-size: 12px; margin-top: 10px;"><strong>Est:</strong> 2025 | <strong>Students Served:</strong> 5000+ | <strong>Universities:</strong> 50+</p>
+                <h4>About</h4>
+                <p>Global education guide with university info, visa support, and scholarships.</p>
             </div>
             
             <div class="footer-section">
-                <h4>📚 Explore</h4>
+                <h4>Quick Links</h4>
                 <ul>
-                    <li><a href="index.html">🏠 Home</a></li>
-                    <li><a href="programs.html">📖 Study Programs</a></li>
-                    <li><a href="countries.html">🗺️ All Countries</a></li>
-                    <li><a href="jobs.html">💼 Job Opportunities</a></li>
-                    <li><a href="blog.html">📰 Blog & Resources</a></li>
-                    <li><a href="Contact.html">✉️ Contact Us</a></li>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="programs.html">Programs</a></li>
+                    <li><a href="countries.html">Countries</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="Contact.html">Contact</a></li>
                 </ul>
             </div>
             
             <div class="footer-section">
-                <h4>🌐 Study Destinations</h4>
-                <div class="country-links">
-                    <a href="usa.html">🇺🇸 USA</a>
-                    <a href="uk.html">🇬🇧 UK</a>
-                    <a href="canada.html">🇨🇦 Canada</a>
-                    <a href="australia.html">🇦🇺 Australia</a>
-                    <a href="germany.html">🇩🇪 Germany</a>
-                </div>
-            </div>
-            
-            <div class="footer-section">
-                <h4>🛠️ Resources</h4>
+                <h4>Contact</h4>
                 <ul>
-                    <li><a href="blog.html">💡 Visa Guides</a></li>
-                    <li><a href="blog.html">📋 Application Checklists</a></li>
-                    <li><a href="blog.html">💰 Scholarship Info</a></li>
-                    <li><a href="blog.html">🎓 Test Prep Tips</a></li>
-                    <li><a href="blog.html">✈️ Travel Planning</a></li>
-                    <li><a href="About.html">❓ FAQs</a></li>
+                    <li><a href="mailto:info@abroadeduhub.com">info@abroadeduhub.com</a></li>
+                    <li><a href="tel:+1234567890">+1 (234) 567-890</a></li>
+                    <li><a href="Contact.html">Contact Form</a></li>
                 </ul>
             </div>
-
-            <div class="footer-section">
-                <h4>📞 Contact & Support</h4>
-                <ul>
-                    <li><strong style="color: #fff;">Email:</strong><br><a href="mailto:info@abroadeduhub.com">info@abroadeduhub.com</a></li>
-                    <li><strong style="color: #fff;">Support:</strong><br><a href="mailto:support@abroadeduhub.com">support@abroadeduhub.com</a></li>
-                    <li><strong style="color: #fff;">Phone:</strong><br><a href="tel:+18001234567">+1 (800) 123-4567</a></li>
-                    <li><strong style="color: #fff;">Hours:</strong><br>Mon-Fri: 9AM-6PM EST</li>
-                </ul>
-            </div>
-
-            <div class="footer-section">
-                <h4>⚖️ Legal</h4>
-                <ul>
-                    <li><a href="Contact.html">📋 Privacy Policy</a></li>
-                    <li><a href="Contact.html">📜 Terms of Service</a></li>
-                    <li><a href="Contact.html">🍪 Cookie Policy</a></li>
-                    <li><a href="Contact.html">📝 Disclaimer</a></li>
-                    <li><a href="Contact.html">♿ Accessibility</a></li>
-                    <li><a href="Contact.html">📧 Sitemap</a></li>
-                </ul>
-            </div>
-        </div>
-        
-        <div class="footer-bottom">
-            <p>&copy; 2025 Abroad Education Hub. All rights reserved. | Helping students achieve their global education dreams 🌟</p>
-            <p style="font-size: 12px; margin-top: 10px; color: #6b7280;">Disclaimer: Information provided is for educational purposes. Please verify with official sources.</p>
         </div>
     </footer>
 
     <script>
-    function handleSubscribe(event) {
-        event.preventDefault();
-        alert('Thank you for subscribing! Check your email for confirmation.');
-        event.target.reset();
-    }
+        function showUniversities(country, event) {
+            document.querySelectorAll('.country-university-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            const section = document.getElementById(country + '-unis');
+            if (section) section.classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+
+    <!-- Universities Database -->
+    <script src="universities-database.js"></script>
+
+    <!-- AmCharts 5 Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/amcharts5/5.10.5/index.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/amcharts5/5.10.5/xy.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/amcharts5/5.10.5/themes/Animated.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/amcharts5/5.10.5/map.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/amcharts5/5.10.5/geodata/worldLow.js"></script>
+
+    <script>
+        // University data by country
+        const universityData = {
+            'US': { name: 'United States', total: 4000, public: 700, private: 3300 },
+            'GB': { name: 'United Kingdom', total: 160, public: 130, private: 30 },
+            'CA': { name: 'Canada', total: 225, public: 80, private: 145 },
+            'AU': { name: 'Australia', total: 140, public: 41, private: 99 },
+            'DE': { name: 'Germany', total: 414, public: 240, private: 174 }
+        };
+
+        let selectedPolygon = null;
+
+        // Create root element
+        var root = am5.Root.new("chartdiv");
+        
+        root.setThemes([
+            am5themes_Animated.new(root)
+        ]);
+
+        // Create map container
+        var container = root.container.children.push(am5.Container.new(root, {
+            layout: root.verticalLayout
+        }));
+
+        // Create geomap
+        var chart = container.children.push(am5map.MapChart.new(root, {
+            panX: "translateX",
+            panY: "translateY",
+            wheelX: "none",
+            wheelY: "none",
+            pinchZoom: true
+        }));
+
+        // Create series for world map
+        var polygonSeries = chart.series.push(am5map.MapPolygonSeries.new(root, {
+            geoJSON: am5geodata_worldLow
+        }));
+
+        polygonSeries.mapPolygons.template.setAll({
+            strokeOpacity: 0.4,
+            fillOpacity: 0.8,
+            stroke: am5.color(0xffffff)
+        });
+
+        // Set colors based on university count
+        polygonSeries.mapPolygons.template.adapters.add("fill", function(fill, target) {
+            let dataContext = target.dataItem.dataContext;
+            if (dataContext) {
+                let id = dataContext.id;
+                if (universityData[id]) {
+                    let count = universityData[id].total;
+                    if (count > 2000) return am5.color(0x667eea);
+                    if (count > 500) return am5.color(0x764ba2);
+                    if (count > 200) return am5.color(0xf59e0b);
+                    if (count > 100) return am5.color(0x10b981);
+                    return am5.color(0x94a3b8);
+                }
+            }
+            return am5.color(0x6b7280);
+        });
+
+        // Create country tooltip
+        var polygonTemplate = polygonSeries.mapPolygons.template;
+        var tooltip = am5.Tooltip.new(root, {
+            labelText: "{name}"
+        });
+        polygonTemplate.set("tooltip", tooltip);
+        
+        polygonTemplate.events.on("click", function(ev) {
+            // Remove glossy effect from previous selection
+            if (selectedPolygon) {
+                selectedPolygon.states.apply("default");
+            }
+            
+            // Apply glossy highlight to selected country
+            ev.target.states.apply("selected");
+            selectedPolygon = ev.target;
+            
+            let id = ev.target.dataItem.dataContext.id;
+            if (universityData[id]) {
+                let data = universityData[id];
+                document.getElementById('countryName').textContent = data.name;
+                document.getElementById('totalUnis').textContent = data.total;
+                document.getElementById('publicUnis').textContent = data.public;
+                document.getElementById('privateUnis').textContent = data.private;
+                document.getElementById('countryInfo').style.display = 'block';
+            }
+        });
+
+        // Regular hover state
+        polygonTemplate.states.create("hover", {
+            fillOpacity: 0.9,
+            strokeOpacity: 0.6,
+            stroke: am5.color(0xffffff)
+        });
+
+        // Glossy selected state with shine effect
+        polygonTemplate.states.create("selected", {
+            fillOpacity: 1,
+            strokeOpacity: 1,
+            stroke: am5.color(0xffffff),
+            strokeWidth: 3,
+            filter: am5.new(am5.DropShadowFilter, {
+                dx: 0,
+                dy: 0,
+                radius: 10,
+                color: am5.color(0x667eea),
+                opacity: 0.8
+            })
+        });
+
+        // Add glossy shine animation on selection
+        polygonTemplate.events.on("click", function(ev) {
+            if (selectedPolygon === ev.target) {
+                // Create glossy shine effect with animation
+                let animation = ev.target.animate({
+                    key: "strokeOpacity",
+                    to: 1,
+                    from: 0.5,
+                    duration: 800,
+                    loop: true
+                });
+            }
+        });
+
+        // Zoom control
+        var zoomControl = chart.children.push(am5map.ZoomControl.new(root, {}));
+        zoomControl.homeButton.events.on("click", function() {
+            chart.goHome();
+            if (selectedPolygon) {
+                selectedPolygon.states.apply("default");
+                selectedPolygon = null;
+            }
+        });
+
+        // ==================== UNIVERSITY SEARCH FUNCTIONALITY ====================
+
+        let currentSearchFilter = 'all';
+        let currentSuggestionIndex = -1;
+        let currentSuggestions = [];
+
+        /**
+         * Show suggestions dropdown as user types
+         */
+        function showSuggestions(query) {
+            const suggestionsDiv = document.getElementById('suggestionsDropdown');
+            const searchInput = document.getElementById('universitySearchInput');
+            
+            if (!query || query.length < 1) {
+                suggestionsDiv.style.display = 'none';
+                searchInput.setAttribute('aria-expanded', 'false');
+                currentSuggestions = [];
+                return;
+            }
+
+            // Get suggestions based on current filter
+            let suggestions;
+            if (currentSearchFilter === 'all') {
+                suggestions = searchUniversities(query);
+            } else {
+                suggestions = searchUniversities(query, currentSearchFilter);
+            }
+
+            // Limit to 8 suggestions for better UX
+            suggestions = suggestions.slice(0, 8);
+            currentSuggestions = suggestions;
+            currentSuggestionIndex = -1;
+
+            if (suggestions.length === 0) {
+                suggestionsDiv.innerHTML = '<div class="suggestion-no-match">No universities match "' + query + '"</div>';
+                suggestionsDiv.style.display = 'block';
+                searchInput.setAttribute('aria-expanded', 'true');
+                return;
+            }
+
+            let html = '';
+            suggestions.forEach((uni, index) => {
+                html += `
+                    <button class="suggestion-item" 
+                            role="option"
+                            data-index="${index}"
+                            onclick="selectSuggestion(${index})"
+                            onmouseover="highlightSuggestion(${index})"
+                            onmouseout="clearHighlightSuggestion()">
+                        <div class="suggestion-name">${uni.name}</div>
+                        <div class="suggestion-meta">${uni.location || uni.country} • ${uni.type}</div>
+                    </button>
+                `;
+            });
+
+            suggestionsDiv.innerHTML = html;
+            suggestionsDiv.style.display = 'block';
+            searchInput.setAttribute('aria-expanded', 'true');
+        }
+
+        /**
+         * Hide suggestions dropdown
+         */
+        function hideSuggestions() {
+            const suggestionsDiv = document.getElementById('suggestionsDropdown');
+            suggestionsDiv.style.display = 'none';
+            document.getElementById('universitySearchInput').setAttribute('aria-expanded', 'false');
+        }
+
+        /**
+         * Select a suggestion
+         */
+        function selectSuggestion(index) {
+            const suggestion = currentSuggestions[index];
+            document.getElementById('universitySearchInput').value = suggestion.name;
+            performUniversitySearch();
+            hideSuggestions();
+        }
+
+        /**
+         * Highlight suggestion on hover or keyboard navigation
+         */
+        function highlightSuggestion(index) {
+            document.querySelectorAll('.suggestion-item').forEach((item, i) => {
+                item.classList.remove('highlighted');
+                if (i === index) {
+                    item.classList.add('highlighted');
+                    item.setAttribute('aria-selected', 'true');
+                }
+            });
+            currentSuggestionIndex = index;
+        }
+
+        /**
+         * Clear suggestion highlight
+         */
+        function clearHighlightSuggestion() {
+            document.querySelectorAll('.suggestion-item').forEach(item => {
+                item.classList.remove('highlighted');
+                item.setAttribute('aria-selected', 'false');
+            });
+        }
+
+        /**
+         * Perform university search
+         */
+        function performUniversitySearch() {
+            const searchInput = document.getElementById('universitySearchInput');
+            const query = searchInput.value.trim();
+
+            if (!query) {
+                alert('Please enter a search term');
+                return;
+            }
+
+            // Get results based on current filter
+            let results;
+            if (currentSearchFilter === 'all') {
+                results = searchUniversities(query);
+            } else {
+                results = searchUniversities(query, currentSearchFilter);
+            }
+
+            // Display results
+            displaySearchResults(results, query);
+            hideSuggestions();
+        }
+
+        /**
+         * Display search results
+         */
+        function displaySearchResults(results, query) {
+            const searchResultsDiv = document.getElementById('searchResults');
+            const resultsContainer = document.getElementById('resultsContainer');
+
+            if (results.length === 0) {
+                resultsContainer.innerHTML = `
+                    <div class="no-results">
+                        <h4>No universities found</h4>
+                        <p>No universities match "<strong>${query}</strong>" in the selected countries. Try different search terms.</p>
+                    </div>
+                `;
+            } else {
+                // Sort results by country then by name
+                results.sort((a, b) => {
+                    if (a.country !== b.country) {
+                        return a.country.localeCompare(b.country);
+                    }
+                    return a.name.localeCompare(b.name);
+                });
+
+                let html = '';
+                results.forEach(uni => {
+                    html += formatUniversityCard(uni);
+                });
+
+                resultsContainer.innerHTML = html;
+            }
+
+            // Show results section
+            searchResultsDiv.style.display = 'block';
+            searchResultsDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        /**
+         * Filter search by country
+         */
+        function filterSearchByCountry(countryCode) {
+            currentSearchFilter = countryCode;
+
+            // Update active button and aria-pressed
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.setAttribute('aria-pressed', 'false');
+            });
+            event.target.classList.add('active');
+            event.target.setAttribute('aria-pressed', 'true');
+
+            // Re-run search or show suggestions if there's a query
+            const searchInput = document.getElementById('universitySearchInput');
+            if (searchInput.value.trim()) {
+                const query = searchInput.value.trim();
+                showSuggestions(query);
+                performUniversitySearch();
+            }
+        }
+
+        /**
+         * Clear search results
+         */
+        function clearSearchResults() {
+            document.getElementById('searchResults').style.display = 'none';
+            document.getElementById('universitySearchInput').value = '';
+            document.getElementById('universitySearchInput').focus();
+        }
+
+        /**
+         * Handle keyboard navigation and events in search input
+         */
+        document.getElementById('universitySearchInput').addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                if (currentSuggestions.length > 0) {
+                    currentSuggestionIndex = Math.min(currentSuggestionIndex + 1, currentSuggestions.length - 1);
+                    highlightSuggestion(currentSuggestionIndex);
+                }
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (currentSuggestions.length > 0) {
+                    currentSuggestionIndex = Math.max(currentSuggestionIndex - 1, -1);
+                    if (currentSuggestionIndex >= 0) {
+                        highlightSuggestion(currentSuggestionIndex);
+                    } else {
+                        clearHighlightSuggestion();
+                    }
+                }
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                if (currentSuggestionIndex >= 0) {
+                    selectSuggestion(currentSuggestionIndex);
+                } else {
+                    performUniversitySearch();
+                }
+            } else if (e.key === 'Escape') {
+                e.preventDefault();
+                hideSuggestions();
+            }
+        });
+
+        /**
+         * Show suggestions as user types
+         */
+        document.getElementById('universitySearchInput').addEventListener('input', function(e) {
+            const query = e.target.value.trim();
+            if (!query) {
+                hideSuggestions();
+                document.getElementById('searchResults').style.display = 'none';
+            } else {
+                showSuggestions(query);
+            }
+        });
+
+        /**
+         * Hide suggestions when clicking outside
+         */
+        document.addEventListener('click', function(e) {
+            const searchInputWrapper = document.querySelector('.search-input-wrapper');
+            if (searchInputWrapper && !searchInputWrapper.contains(e.target)) {
+                hideSuggestions();
+            }
+        });
     </script>
 </body>
 </html>

@@ -3,29 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog – AbroadLearn</title>
+    <title>Blog – Abroad Education Hub</title>
+    <link rel="stylesheet" href="style-modern.css">
     <link rel="stylesheet" href="style.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f7fa; }
+        .navbar { background: linear-gradient(135deg, #1f2937 0%, #374151 100%); color: white; padding: 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 15px 20px; }
+        .logo { font-size: 24px; font-weight: 800; text-decoration: none; color: white; letter-spacing: -0.5px; }
+        .nav-menu { list-style: none; display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+        .nav-menu > li { position: relative; }
+        .nav-menu > li > a { display: block; color: white; text-decoration: none; padding: 15px 15px; font-size: 14px; font-weight: 500; transition: all 0.3s; border-bottom: 3px solid transparent; }
+        .nav-menu > li > a:hover,
+        .nav-menu > li > a.active { color: #667eea; border-bottom-color: #667eea; }
+        .dropdown { position: relative; }
+        .dropdown-content { display: none; position: absolute; background: white; min-width: 200px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); z-index: 1; border-radius: 8px; top: 100%; left: 0; margin-top: 0; }
+        .dropdown:hover .dropdown-content { display: block; }
+        .dropdown-content a { color: #1f2937; padding: 12px 16px; text-decoration: none; display: block; transition: all 0.3s; font-size: 13px; }
+        .dropdown-content a:hover { background: #f0f4f8; color: #667eea; padding-left: 20px; }
+        .dropdown-content a:first-child { border-radius: 8px 8px 0 0; }
+        .dropdown-content a:last-child { border-radius: 0 0 8px 8px; }
+        footer { background: linear-gradient(135deg, #1f2937 0%, #374151 100%); }
+    </style>
 </head>
 <body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
-<header>
-    <h1>AbroadLearn</h1>
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="programs.html">Programs</a>
-        <a href="jobs.html">Jobs</a>
-        <a href="blog.html">Blog</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-    </nav>
-</header>
-
-<nav class="navbar">
+<nav class="navbar" role="navigation" aria-label="Main navigation">
     <div class="nav-container">
-        <a href="index.html" class="logo">🌍 Abroad Education</a>
+        <a href="index.html" class="logo-section">
+            <div class="logo-icon">🎓</div>
+            <div class="logo-text">
+                <div class="company-name">AbroadLearn</div>
+                <div class="tagline">Study Global</div>
+            </div>
+        </a>
         <ul class="nav-menu">
             <li><a href="index.html">Home</a></li>
             <li><a href="programs.html">Programs</a></li>
+            <li><a href="career-learning-paths.html">🎯 Career Learning Paths</a></li>
             <li class="dropdown">
                 <a href="countries.html">Countries</a>
                 <div class="dropdown-content">
@@ -37,12 +54,11 @@
                     <a href="countries.html">📋 All Countries</a>
                 </div>
             </li>
-            <li><a href="jobs.html">Jobs</a></li>
+
             <li class="dropdown">
                 <a href="blog.html" class="active">Blog</a>
                 <div class="dropdown-content">
                     <a href="blog.html">📰 Read Blog Posts</a>
-                    <a href="blog.html#add-post">✍️ Add New Post</a>
                     <a href="blog.html#categories">📂 Categories</a>
                 </div>
             </li>
@@ -322,17 +338,6 @@
         </div>
         
         <div class="footer-section">
-            <h4>🌐 Study Destinations</h4>
-            <div class="country-links">
-                <a href="usa.html">🇺🇸 USA</a>
-                <a href="uk.html">🇬🇧 UK</a>
-                <a href="canada.html">🇨🇦 Canada</a>
-                <a href="australia.html">🇦🇺 Australia</a>
-                <a href="germany.html">🇩🇪 Germany</a>
-            </div>
-        </div>
-        
-        <div class="footer-section">
             <h4>🛠️ Resources</h4>
             <ul>
                 <li><a href="blog.html">💡 Visa Guides</a></li>
@@ -377,3 +382,4 @@
 
 </body>
 </html>
+

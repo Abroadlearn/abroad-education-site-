@@ -1,9 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Study in USA - Universities & Programs</title>
+    <link rel="stylesheet" href="style-modern.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { 
@@ -59,23 +60,69 @@
     </style>
 </head>
 <body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
 
-<nav class="navbar">
+<nav class="navbar" role="navigation" aria-label="Main navigation">
     <div class="nav-container">
-        <a href="index.html" class="logo">ðŸŒ Education</a>
-        <ul class="nav-menu"><li><a href="countries.html">Countries</a></li></ul>
+        <a href="index.html" class="logo-section">
+            <div class="logo-icon">🎓</div>
+            <div class="logo-text">
+                <div class="company-name">AbroadLearn</div>
+                <div class="tagline">Study Global</div>
+            </div>
+        </a>
+        <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="career-learning-paths.html">🎯 Career Learning Paths</a></li>
+            <li class="dropdown">
+                <a href="countries.html">Countries</a>
+                <div class="dropdown-content">
+                    <a href="usa.html">🇺🇸 United States</a>
+                    <a href="uk.html">🇬🇧 United Kingdom</a>
+                    <a href="canada.html">🇨🇦 Canada</a>
+                    <a href="australia.html">🇦🇺 Australia</a>
+                    <a href="germany.html">🇩🇪 Germany</a>
+                    <a href="countries.html">📋 All Countries</a>
+                </div>
+            </li>
+
+            <li class="dropdown">
+                <a href="blog.html">Blog</a>
+                <div class="dropdown-content">
+                    <a href="blog.html">📰 Read Blog Posts</a>
+                    <a href="blog.html#categories">📂 Categories</a>
+                </div>
+            </li>
+            <li><a href="Contact.html">Contact</a></li>
+        </ul>
     </div>
+</nav>
+    <style>
+        .navbar { background: linear-gradient(135deg, #1f2937 0%, #374151 100%); color: white; padding: 15px 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+        .logo { font-size: 24px; font-weight: 800; letter-spacing: -0.5px; text-decoration: none; color: white; }
+        .nav-menu { list-style: none; display: flex; gap: 30px; align-items: center; }
+        .nav-menu a { color: white; text-decoration: none; font-size: 15px; font-weight: 500; padding: 15px 15px; border-bottom: 3px solid transparent; transition: all 0.3s; }
+        .nav-menu a:hover { color: #667eea; border-bottom-color: #667eea; }
+        .dropdown { position: relative; }
+        .dropdown > a:after { content: ' ▾'; font-size: 12px; }
+        .dropdown-content { position: absolute; top: 100%; left: 0; background: white; border-radius: 8px; box-shadow: 0 8px 16px rgba(0,0,0,0.1); min-width: 200px; padding: 10px 0; opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s; }
+        .dropdown:hover .dropdown-content { opacity: 1; visibility: visible; transform: translateY(0); }
+        .dropdown-content a { color: #1f2937; padding: 12px 20px; display: block; border: none; }
+        .dropdown-content a:hover { background: #f5f7fa; color: #667eea; }
+    </style>
 </nav>
 
 <div class="course-header">
-    <span class="flag">ðŸ‡ºðŸ‡¸</span>
+    <span class="flag">🇺🇸</span>
     <h1>Study in USA</h1>
     <p>Explore Universities Across American States</p>
 </div>
 
 <div class="main-container">
     <aside class="sidebar">
-        <h3>ðŸ“ States</h3>
+        <h3>📍 States</h3>
         <ul class="state-nav" id="stateNav">
             <li><a href="#" class="state-link active" data-state="california">California</a>
                 <ul class="uni-submenu show" id="sub-california"></ul>
@@ -96,7 +143,7 @@
     </aside>
 
     <main class="content-area">
-        <button class="back-btn" onclick="window.location.href='countries.html'">â† Back</button>
+        <button class="back-btn" onclick="window.location.href='countries.html'">← Back</button>
 
         <!-- CALIFORNIA -->
         <div id="california" class="state-view active">
@@ -135,48 +182,75 @@
 
         <!-- PROGRAM DETAILS -->
         <div id="programView" class="program-view" style="display: none;">
-            <button class="back-btn" id="backBtn">â† Back to Universities</button>
+            <button class="back-btn" id="backBtn">← Back to Universities</button>
             <h2 id="uniNameHeader"></h2>
             <div id="programsContainer" class="programs-container"></div>
         </div>
     </main>
 </div>
 
-<footer><p>&copy; 2025 Abroad Education Hub</p></footer>
+<footer>
+    <div class="footer-container">
+        <div class="footer-section">
+            <h4>About</h4>
+            <p>Global education guide with university info, visa support, and scholarships.</p>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="programs.html">Programs</a></li>
+                <li><a href="countries.html">Countries</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Contact</h4>
+            <ul>
+                <li><a href="mailto:info@abroadeduhub.com">info@abroadeduhub.com</a></li>
+                <li><a href="tel:+1234567890">+1 (234) 567-890</a></li>
+                <li><a href="Contact.html">Contact Form</a></li>
+            </ul>
+        </div>
+    </div>
+</footer>
 
 <script>
 const universities = {
     california: [
-        { name: 'Stanford University', logo: 'ðŸŒ³', shortName: 'stanford' },
-        { name: 'UC Berkeley', logo: 'ðŸ»', shortName: 'berkeley' },
-        { name: 'Caltech', logo: 'ðŸ”¬', shortName: 'caltech' },
-        { name: 'UCLA', logo: 'ðŸ“š', shortName: 'ucla' }
+        { name: 'Stanford University', logo: '🌳', shortName: 'stanford' },
+        { name: 'UC Berkeley', logo: '🐻', shortName: 'berkeley' },
+        { name: 'Caltech', logo: '🔬', shortName: 'caltech' },
+        { name: 'UCLA', logo: '📚', shortName: 'ucla' }
     ],
     texas: [
-        { name: 'UT Austin', logo: 'ðŸ¤˜', shortName: 'utaustin' },
-        { name: 'Rice University', logo: 'ðŸŽ“', shortName: 'rice' },
-        { name: 'SMU', logo: 'ðŸ“–', shortName: 'smu' }
+        { name: 'UT Austin', logo: '🤘', shortName: 'utaustin' },
+        { name: 'Rice University', logo: '🎓', shortName: 'rice' },
+        { name: 'SMU', logo: '📖', shortName: 'smu' }
     ],
     newyork: [
-        { name: 'Columbia University', logo: 'ðŸ—½', shortName: 'columbia' },
-        { name: 'NYU', logo: 'ðŸ™ï¸', shortName: 'nyu' },
-        { name: 'Cornell University', logo: 'ðŸŒ²', shortName: 'cornell' }
+        { name: 'Columbia University', logo: '🗽', shortName: 'columbia' },
+        { name: 'NYU', logo: '🏙️', shortName: 'nyu' },
+        { name: 'Cornell University', logo: '🌲', shortName: 'cornell' }
     ],
     florida: [
-        { name: 'University of Florida', logo: 'ðŸŠ', shortName: 'uflorida' },
-        { name: 'Miami University', logo: 'â˜€ï¸', shortName: 'miami' }
+        { name: 'University of Florida', logo: '🐊', shortName: 'uflorida' },
+        { name: 'Miami University', logo: '☀️', shortName: 'miami' }
     ],
     massachusetts: [
-        { name: 'Harvard University', logo: 'ðŸŽ©', shortName: 'harvard' },
-        { name: 'MIT', logo: 'ðŸ¤–', shortName: 'mit' },
-        { name: 'Boston College', logo: 'â›ª', shortName: 'bc' }
+        { name: 'Harvard University', logo: '🎩', shortName: 'harvard' },
+        { name: 'MIT', logo: '🤖', shortName: 'mit' },
+        { name: 'Boston College', logo: '⛪', shortName: 'bc' }
     ]
 };
 
 const programs = {
     stanford: {
         name: 'Stanford University',
-        logo: 'ðŸŒ³',
+        logo: '🌳',
         bachelor: {
             duration: '4 years',
             tuition: '$59,688/year',
@@ -204,7 +278,7 @@ const programs = {
     },
     berkeley: {
         name: 'UC Berkeley',
-        logo: 'ðŸ»',
+        logo: '🐻',
         bachelor: {
             duration: '4 years',
             tuition: '$48,000/year',
@@ -232,7 +306,7 @@ const programs = {
     },
     caltech: {
         name: 'Caltech',
-        logo: 'ðŸ”¬',
+        logo: '🔬',
         bachelor: {
             duration: '4 years',
             tuition: '$62,472/year',
@@ -260,7 +334,7 @@ const programs = {
     },
     ucla: {
         name: 'UCLA',
-        logo: 'ðŸ“š',
+        logo: '📚',
         bachelor: {
             duration: '4 years',
             tuition: '$48,000/year',
@@ -288,7 +362,7 @@ const programs = {
     },
     utaustin: {
         name: 'UT Austin',
-        logo: 'ðŸ¤˜',
+        logo: '🤘',
         bachelor: {
             duration: '4 years',
             tuition: '$40,000/year',
@@ -316,7 +390,7 @@ const programs = {
     },
     rice: {
         name: 'Rice University',
-        logo: 'ðŸŽ“',
+        logo: '🎓',
         bachelor: {
             duration: '4 years',
             tuition: '$61,120/year',
@@ -344,7 +418,7 @@ const programs = {
     },
     smu: {
         name: 'SMU',
-        logo: 'ðŸ“–',
+        logo: '📖',
         bachelor: {
             duration: '4 years',
             tuition: '$58,990/year',
@@ -372,7 +446,7 @@ const programs = {
     },
     columbia: {
         name: 'Columbia University',
-        logo: 'ðŸ—½',
+        logo: '🗽',
         bachelor: {
             duration: '4 years',
             tuition: '$63,690/year',
@@ -400,7 +474,7 @@ const programs = {
     },
     nyu: {
         name: 'NYU',
-        logo: 'ðŸ™ï¸',
+        logo: '🏙️',
         bachelor: {
             duration: '4 years',
             tuition: '$60,510/year',
@@ -428,7 +502,7 @@ const programs = {
     },
     cornell: {
         name: 'Cornell University',
-        logo: 'ðŸŒ²',
+        logo: '🌲',
         bachelor: {
             duration: '4 years',
             tuition: '$63,522/year',
@@ -456,7 +530,7 @@ const programs = {
     },
     uflorida: {
         name: 'University of Florida',
-        logo: 'ðŸŠ',
+        logo: '🐊',
         bachelor: {
             duration: '4 years',
             tuition: '$30,000/year',
@@ -484,7 +558,7 @@ const programs = {
     },
     miami: {
         name: 'Miami University',
-        logo: 'â˜€ï¸',
+        logo: '☀️',
         bachelor: {
             duration: '4 years',
             tuition: '$58,012/year',
@@ -512,7 +586,7 @@ const programs = {
     },
     harvard: {
         name: 'Harvard University',
-        logo: 'ðŸŽ©',
+        logo: '🎩',
         bachelor: {
             duration: '4 years',
             tuition: '$63,025/year',
@@ -540,7 +614,7 @@ const programs = {
     },
     mit: {
         name: 'MIT',
-        logo: 'ðŸ¤–',
+        logo: '🤖',
         bachelor: {
             duration: '4 years',
             tuition: '$61,990/year',
@@ -568,7 +642,7 @@ const programs = {
     },
     bc: {
         name: 'Boston College',
-        logo: 'â›ª',
+        logo: '⛪',
         bachelor: {
             duration: '4 years',
             tuition: '$62,484/year',
@@ -621,7 +695,7 @@ function showPrograms(uniKey) {
     // Bachelor
     programsHTML += `
         <div class="program-card">
-            <div class="program-type">ðŸŽ“ Bachelor's Degree</div>
+            <div class="program-type">🎓 Bachelor's Degree</div>
             <div class="program-detail">
                 <div class="program-label">Duration</div>
                 <div class="program-value">${prog.bachelor.duration}</div>
@@ -652,7 +726,7 @@ function showPrograms(uniKey) {
     // Master
     programsHTML += `
         <div class="program-card">
-            <div class="program-type">ðŸ“– Master's Degree</div>
+            <div class="program-type">📖 Master's Degree</div>
             <div class="program-detail">
                 <div class="program-label">Duration</div>
                 <div class="program-value">${prog.master.duration}</div>
@@ -683,7 +757,7 @@ function showPrograms(uniKey) {
     // PhD
     programsHTML += `
         <div class="program-card">
-            <div class="program-type">ðŸ”¬ PhD</div>
+            <div class="program-type">🔬 PhD</div>
             <div class="program-detail">
                 <div class="program-label">Duration</div>
                 <div class="program-value">${prog.phd.duration}</div>
@@ -750,5 +824,6 @@ renderUniversities('california');
 </script>
 </body>
 </html>
+
 
 

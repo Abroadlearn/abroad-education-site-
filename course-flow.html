@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive Course Flow Mapping - Visual pathway from courses to topics, skills, and career outcomes. Explore hierarchical learning paths and job opportunities.">
+    <meta name="keywords" content="course mapping, learning flow, career paths, skill progression, interactive visualization">
+    <meta name="author" content="Abroad Education Hub">
+    <title>Course Flow Mapping – Abroad Education Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding-top: 60px;
+        }
+
+        /* Navigation Styles */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #000000 0%, #1a1a2e 100%);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            border-bottom: 2px solid #6366f1;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 15px 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #6366f1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(30, 41, 59, 0.5);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 18px;
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        .header-badges {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #a5b4fc;
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            padding: 30px 20px;
+            background: rgba(30, 41, 59, 0.3);
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+            flex-wrap: wrap;
+        }
+
+        .control-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .control-label {
+            color: #94a3b8;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .filter-btn {
+            padding: 10px 18px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: #a5b4fc;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+
+        .filter-btn.active {
+            background: #6366f1;
+            border-color: #6366f1;
+            color: white;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .flow-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        /* Flow Diagram Section */
+        .flow-diagram-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .flow-diagram-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #e2e8f0;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .flow-diagram {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 12px;
+            padding: 30px;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            overflow-y: auto;
+        }
+
+        /* Flow Level */
+        .flow-level {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .flow-level-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .flow-level-content {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* Flow Node */
+        .flow-node {
+            position: relative;
+            padding: 15px 20px;
+            background: rgba(30, 41, 59, 0.8);
+            border: 2px solid rgba(99, 102, 241, 0.3);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        .flow-node:hover {
+            background: rgba(30, 41, 59, 0.95);
+            border-color: rgba(99, 102, 241, 0.6);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .flow-node.active {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: #6366f1;
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+        }
+
+        .flow-node-emoji {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .flow-node-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 5px;
+        }
+
+        .flow-node-subtitle {
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        .flow-arrow {
+            text-align: center;
+            color: #6366f1;
+            font-size: 24px;
+            opacity: 0.5;
+        }
+
+        /* Details Section */
+        .details-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .details-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #e2e8f0;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .details-panel {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 12px;
+            padding: 25px;
+            overflow-y: auto;
+            max-height: 800px;
+        }
+
+        .details-empty {
+            text-align: center;
+            padding: 40px;
+            color: #64748b;
+            font-size: 16px;
+        }
+
+        /* Topic Card */
+        .topic-card {
+            background: rgba(30, 41, 59, 0.8);
+            border-left: 4px solid #6366f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .topic-card:hover {
+            background: rgba(30, 41, 59, 0.95);
+            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.2);
+            transform: translateX(5px);
+        }
+
+        .topic-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .topic-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .expand-icon {
+            font-size: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .topic-card.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .topic-description {
+            font-size: 13px;
+            color: #cbd5e1;
+            margin-bottom: 12px;
+        }
+
+        .topic-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .topic-card.expanded .topic-content {
+            max-height: 500px;
+        }
+
+        .subtopic-list {
+            margin: 15px 0;
+        }
+
+        .subtopic-item {
+            background: rgba(15, 23, 42, 0.5);
+            padding: 10px 12px;
+            margin: 8px 0;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #cbd5e1;
+            border-left: 2px solid #8b5cf6;
+        }
+
+        .skills-section {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .skills-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #94a3b8;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .skill-badge {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            color: #a5b4fc;
+            margin: 4px 4px 4px 0;
+        }
+
+        /* Job Card */
+        .job-card {
+            background: rgba(30, 41, 59, 0.8);
+            border-left: 4px solid #10b981;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .job-card:hover {
+            background: rgba(30, 41, 59, 0.95);
+            box-shadow: 0 5px 20px rgba(16, 185, 129, 0.2);
+            transform: translateX(5px);
+        }
+
+        .job-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 5px;
+        }
+
+        .job-level {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.1);
+            color: #6ee7b7;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .job-info {
+            font-size: 12px;
+            color: #cbd5e1;
+            margin: 5px 0;
+        }
+
+        .job-salary {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #6ee7b7;
+        }
+
+        /* Tree Visualization */
+        .tree-section {
+            grid-column: 1 / -1;
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 2px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .tree-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 10px;
+        }
+
+        .tree-description {
+            color: #cbd5e1;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+
+        .tree-visualization {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 12px;
+            padding: 30px;
+            overflow-x: auto;
+            min-height: 600px;
+        }
+
+        .tree-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            min-width: 100%;
+        }
+
+        /* Tree Branch */
+        .tree-branch {
+            margin-left: 20px;
+            padding-left: 20px;
+            border-left: 2px solid rgba(99, 102, 241, 0.3);
+            position: relative;
+        }
+
+        .tree-node {
+            background: rgba(30, 41, 59, 0.8);
+            border: 2px solid rgba(99, 102, 241, 0.3);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tree-node::before {
+            content: '';
+            position: absolute;
+            left: -22px;
+            top: 50%;
+            width: 20px;
+            height: 2px;
+            background: rgba(99, 102, 241, 0.3);
+        }
+
+        .tree-node:hover {
+            background: rgba(99, 102, 241, 0.15);
+            border-color: #6366f1;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+            transform: translateX(5px);
+        }
+
+        .tree-node-content {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .tree-node-emoji {
+            font-size: 28px;
+        }
+
+        .tree-node-info h4 {
+            color: #e2e8f0;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .tree-node-info p {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        /* Root Level */
+        .tree-root {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+            border: 2px solid #6366f1;
+            margin-left: 0;
+            padding-left: 0;
+            border-left: none;
+        }
+
+        .tree-root .tree-node {
+            margin-left: 0;
+            border: 2px solid rgba(99, 102, 241, 0.5);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .tree-root .tree-node::before {
+            display: none;
+        }
+
+        /* Level Indicators */
+        .level-indicator {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            color: #a5b4fc;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.8);
+            border-top: 1px solid rgba(99, 102, 241, 0.2);
+            padding: 30px;
+            text-align: center;
+            color: #94a3b8;
+            margin-top: 60px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .flow-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                gap: 20px;
+                padding: 12px 20px;
+            }
+
+            .header h1 {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .flow-diagram {
+                min-height: 400px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .control-group {
+                width: 100%;
+                flex-wrap: wrap;
+            }
+
+            .filter-btn {
+                flex: 1;
+                min-width: 100px;
+            }
+
+            .tree-visualization {
+                min-height: 400px;
+            }
+        }
+
+        /* Animations */
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .container {
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        .flow-node {
+            animation: slideInUp 0.6s ease-out backwards;
+        }
+
+        .topic-card {
+            animation: slideInUp 0.6s ease-out backwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="index.html">🏠 Home</a></li>
+            <li><a href="programs.html">📚 Programs</a></li>
+            <li><a href="courses.html">🎓 Courses</a></li>
+            <li><a href="course-flow.html">📊 Course Flow</a></li>
+            <li><a href="career-maps.html">💼 Career Maps</a></li>
+            <li><a href="countries.html">🌍 Countries</a></li>
+        </ul>
+    </nav>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>📊 Course Flow Mapping</h1>
+        <p>Interactive hierarchical visualization of courses, topics, skills, and career outcomes</p>
+        <div class="header-badges">
+            <span class="badge">📚 8 Courses</span>
+            <span class="badge">🎯 50+ Topics</span>
+            <span class="badge">💡 200+ Skills</span>
+            <span class="badge">🚀 100+ Jobs</span>
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <div class="control-group">
+            <span class="control-label">Filter by Course:</span>
+            <button class="filter-btn active" onclick="filterCourse('all')">All Courses</button>
+            <button class="filter-btn" onclick="filterCourse('web')">💻 Web Dev</button>
+            <button class="filter-btn" onclick="filterCourse('mobile')">📱 Mobile</button>
+            <button class="filter-btn" onclick="filterCourse('backend')">⚙️ Backend</button>
+            <button class="filter-btn" onclick="filterCourse('data')">📊 Data</button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Flow Diagram -->
+        <div class="flow-wrapper">
+            <!-- Flow Diagram Section -->
+            <div class="flow-diagram-section">
+                <h2 class="flow-diagram-title">📈 Learning Progression Flow</h2>
+                <div class="flow-diagram" id="flowDiagram">
+                    <div class="flow-level">
+                        <div class="flow-level-label">Level 1: Foundation</div>
+                        <div class="flow-level-content">
+                            <div class="flow-node" onclick="selectFlowNode('fundamentals', this)">
+                                <div class="flow-node-emoji">📚</div>
+                                <div class="flow-node-name">Fundamentals</div>
+                                <div class="flow-node-subtitle">Core Concepts</div>
+                            </div>
+                            <div class="flow-node" onclick="selectFlowNode('basics', this)">
+                                <div class="flow-node-emoji">🔧</div>
+                                <div class="flow-node-name">Basics</div>
+                                <div class="flow-node-subtitle">Setup & Tools</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-arrow">↓</div>
+
+                    <div class="flow-level">
+                        <div class="flow-level-label">Level 2: Learning</div>
+                        <div class="flow-level-content">
+                            <div class="flow-node" onclick="selectFlowNode('frameworks', this)">
+                                <div class="flow-node-emoji">🏗️</div>
+                                <div class="flow-node-name">Frameworks</div>
+                                <div class="flow-node-subtitle">Libraries</div>
+                            </div>
+                            <div class="flow-node" onclick="selectFlowNode('patterns', this)">
+                                <div class="flow-node-emoji">🎨</div>
+                                <div class="flow-node-name">Patterns</div>
+                                <div class="flow-node-subtitle">Best Practices</div>
+                            </div>
+                            <div class="flow-node" onclick="selectFlowNode('architecture', this)">
+                                <div class="flow-node-emoji">🏛️</div>
+                                <div class="flow-node-name">Architecture</div>
+                                <div class="flow-node-subtitle">Design</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-arrow">↓</div>
+
+                    <div class="flow-level">
+                        <div class="flow-level-label">Level 3: Advanced</div>
+                        <div class="flow-level-content">
+                            <div class="flow-node" onclick="selectFlowNode('optimization', this)">
+                                <div class="flow-node-emoji">⚡</div>
+                                <div class="flow-node-name">Optimization</div>
+                                <div class="flow-node-subtitle">Performance</div>
+                            </div>
+                            <div class="flow-node" onclick="selectFlowNode('deployment', this)">
+                                <div class="flow-node-emoji">🚀</div>
+                                <div class="flow-node-name">Deployment</div>
+                                <div class="flow-node-subtitle">Production</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flow-arrow">↓</div>
+
+                    <div class="flow-level">
+                        <div class="flow-level-label">Level 4: Professional</div>
+                        <div class="flow-level-content">
+                            <div class="flow-node" onclick="selectFlowNode('jobs', this)">
+                                <div class="flow-node-emoji">💼</div>
+                                <div class="flow-node-name">Career Ready</div>
+                                <div class="flow-node-subtitle">Job Market</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Details Section -->
+            <div class="details-section">
+                <h2 class="details-title">📋 Details & Skills</h2>
+                <div class="details-panel" id="detailsPanel">
+                    <div class="details-empty">
+                        <p>👈 Select a node to see details</p>
+                        <p style="font-size: 13px; margin-top: 10px; color: #475569;">Choose a step in the learning progression to explore topics, subtopics, required skills, and related job opportunities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tree Visualization Section -->
+        <div class="tree-section">
+            <h2 class="tree-title">🌳 Hierarchical Course-to-Career Tree</h2>
+            <p class="tree-description">Complete learning pathway from course enrollment to career placement. Click any node to expand details about the learning modules, skill requirements, and job opportunities.</p>
+
+            <div class="tree-visualization">
+                <div class="tree-container">
+                    <!-- Web Development Tree -->
+                    <div class="tree-root">
+                        <div class="tree-node" onclick="toggleTree(this)">
+                            <div class="tree-node-content">
+                                <div class="tree-node-emoji">💻</div>
+                                <div class="tree-node-info">
+                                    <h4>Web Development</h4>
+                                    <p>Frontend, Backend, Full-Stack</p>
+                                </div>
+                                <span style="margin-left: auto; font-size: 20px;">⬇️</span>
+                            </div>
+                        </div>
+                        <div class="tree-branch" style="display: none;">
+                            <div class="tree-node" onclick="toggleTree(this)">
+                                <div class="tree-node-content">
+                                    <div class="tree-node-emoji">🎨</div>
+                                    <div class="tree-node-info">
+                                        <h4>Frontend Development</h4>
+                                        <p>HTML, CSS, JavaScript, React, Vue</p>
+                                    </div>
+                                    <span style="margin-left: auto; font-size: 18px;">📍</span>
+                                </div>
+                            </div>
+                            <div class="tree-branch" style="display: none;">
+                                <div class="tree-node">
+                                    <div class="tree-node-content">
+                                        <div class="tree-node-emoji">📚</div>
+                                        <div class="tree-node-info">
+                                            <h4>Skills Required</h4>
+                                            <p>HTML5, CSS3, JavaScript, Responsive Design, Git, React</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tree-branch" style="display: none;">
+                                <div class="tree-node">
+                                    <div class="tree-node-content">
+                                        <div class="tree-node-emoji">💼</div>
+                                        <div class="tree-node-info">
+                                            <h4>Career Outcomes</h4>
+                                            <p>Frontend Dev ($50-75K) → Senior Dev ($120-180K)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tree-branch" style="display: none;">
+                            <div class="tree-node" onclick="toggleTree(this)">
+                                <div class="tree-node-content">
+                                    <div class="tree-node-emoji">⚙️</div>
+                                    <div class="tree-node-info">
+                                        <h4>Backend Development</h4>
+                                        <p>Python, Java, Node.js, Databases</p>
+                                    </div>
+                                    <span style="margin-left: auto; font-size: 18px;">📍</span>
+                                </div>
+                            </div>
+                            <div class="tree-branch" style="display: none;">
+                                <div class="tree-node">
+                                    <div class="tree-node-content">
+                                        <div class="tree-node-emoji">📚</div>
+                                        <div class="tree-node-info">
+                                            <h4>Skills Required</h4>
+                                            <p>Server-side Programming, Databases, APIs, Microservices</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tree-branch" style="display: none;">
+                                <div class="tree-node">
+                                    <div class="tree-node-content">
+                                        <div class="tree-node-emoji">💼</div>
+                                        <div class="tree-node-info">
+                                            <h4>Career Outcomes</h4>
+                                            <p>Backend Dev ($60-85K) → Architect ($150-250K)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Science Tree -->
+                    <div class="tree-root">
+                        <div class="tree-node" onclick="toggleTree(this)">
+                            <div class="tree-node-content">
+                                <div class="tree-node-emoji">📊</div>
+                                <div class="tree-node-info">
+                                    <h4>Data Science</h4>
+                                    <p>Analytics, Machine Learning, AI</p>
+                                </div>
+                                <span style="margin-left: auto; font-size: 20px;">⬇️</span>
+                            </div>
+                        </div>
+                        <div class="tree-branch" style="display: none;">
+                            <div class="tree-node" onclick="toggleTree(this)">
+                                <div class="tree-node-content">
+                                    <div class="tree-node-emoji">📈</div>
+                                    <div class="tree-node-info">
+                                        <h4>Data Analysis</h4>
+                                        <p>Python, R, SQL, Statistics</p>
+                                    </div>
+                                    <span style="margin-left: auto; font-size: 18px;">📍</span>
+                                </div>
+                            </div>
+                            <div class="tree-branch" style="display: none;">
+                                <div class="tree-node">
+                                    <div class="tree-node-content">
+                                        <div class="tree-node-emoji">📚</div>
+                                        <div class="tree-node-info">
+                                            <h4>Skills Required</h4>
+                                            <p>Statistics, Python, SQL, Data Visualization, Excel</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tree-branch" style="display: none;">
+                                <div class="tree-node">
+                                    <div class="tree-node-content">
+                                        <div class="tree-node-emoji">💼</div>
+                                        <div class="tree-node-info">
+                                            <h4>Career Outcomes</h4>
+                                            <p>Data Analyst ($55-80K) → Senior Analyst ($120-180K)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tree-branch" style="display: none;">
+                            <div class="tree-node" onclick="toggleTree(this)">
+                                <div class="tree-node-content">
+                                    <div class="tree-node-emoji">🤖</div>
+                                    <div class="tree-node-info">
+                                        <h4>Machine Learning</h4>
+                                        <p>TensorFlow, Scikit-learn, Neural Networks</p>
+                                    </div>
+                                    <span style="margin-left: auto; font-size: 18px;">📍</span>
+                                </div>
+                            </div>
+                            <div class="tree-branch" style="display: none;">
+                                <div class="tree-node">
+                                    <div class="tree-node-content">
+                                        <div class="tree-node-emoji">📚</div>
+                                        <div class="tree-node-info">
+                                            <h4>Skills Required</h4>
+                                            <p>ML Algorithms, Deep Learning, TensorFlow, PyTorch</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tree-branch" style="display: none;">
+                                <div class="tree-node">
+                                    <div class="tree-node-content">
+                                        <div class="tree-node-emoji">💼</div>
+                                        <div class="tree-node-info">
+                                            <h4>Career Outcomes</h4>
+                                            <p>ML Engineer ($80-120K) → Senior Scientist ($200-280K)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Development Tree -->
+                    <div class="tree-root">
+                        <div class="tree-node" onclick="toggleTree(this)">
+                            <div class="tree-node-content">
+                                <div class="tree-node-emoji">📱</div>
+                                <div class="tree-node-info">
+                                    <h4>Mobile Development</h4>
+                                    <p>iOS, Android, Cross-Platform</p>
+                                </div>
+                                <span style="margin-left: auto; font-size: 20px;">⬇️</span>
+                            </div>
+                        </div>
+                        <div class="tree-branch" style="display: none;">
+                            <div class="tree-node">
+                                <div class="tree-node-content">
+                                    <div class="tree-node-emoji">📚</div>
+                                    <div class="tree-node-info">
+                                        <h4>iOS Development</h4>
+                                        <p>Swift, UIKit, Xcode, CocoaPods</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tree-branch" style="display: none;">
+                                <div class="tree-node">
+                                    <div class="tree-node-content">
+                                        <div class="tree-node-emoji">💡</div>
+                                        <div class="tree-node-info">
+                                            <h4>Skills: Swift, UIKit, iOS Architecture, Unit Testing</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tree-branch" style="display: none;">
+                            <div class="tree-node">
+                                <div class="tree-node-content">
+                                    <div class="tree-node-emoji">📚</div>
+                                    <div class="tree-node-info">
+                                        <h4>Android Development</h4>
+                                        <p>Kotlin, Android Studio, Jetpack</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Abroad Education Hub. All rights reserved. | <a href="Legal.html" style="color: #6366f1; text-decoration: none;">Privacy Policy</a></p>
+    </footer>
+
+    <script>
+        // Flow Node Selection
+        function selectFlowNode(nodeType, element) {
+            // Remove active class from all nodes
+            document.querySelectorAll('.flow-node').forEach(node => {
+                node.classList.remove('active');
+            });
+            
+            // Add active class to clicked node
+            element.classList.add('active');
+            
+            // Show details based on selection
+            showDetails(nodeType);
+        }
+
+        // Show Details Panel
+        function showDetails(nodeType) {
+            const detailsPanel = document.getElementById('detailsPanel');
+            
+            const details = {
+                'fundamentals': {
+                    title: '📚 Fundamentals',
+                    topics: [
+                        {
+                            name: 'Core Programming Concepts',
+                            subtopics: ['Variables & Data Types', 'Operators & Control Flow', 'Functions & Scope', 'Loops & Conditionals'],
+                            skills: ['Logic', 'Problem Solving', 'Debugging']
+                        },
+                        {
+                            name: 'Basic Architecture',
+                            subtopics: ['Client-Server Model', 'Request-Response Cycle', 'Data Flow', 'Basic Networking'],
+                            skills: ['System Design', 'Architecture', 'Networking Basics']
+                        }
+                    ],
+                    jobs: [
+                        { title: 'Junior Developer', level: 'Entry Level', salary: '$50K - $75K', requirements: '0-1 years, High School/Associates' },
+                        { title: 'Support Developer', level: 'Entry Level', salary: '$45K - $60K', requirements: '0-1 years, Boot Camp Graduate' }
+                    ]
+                },
+                'basics': {
+                    title: '🔧 Tools & Setup',
+                    topics: [
+                        {
+                            name: 'Development Environment',
+                            subtopics: ['IDE/Code Editors', 'Version Control (Git)', 'Package Managers', 'Build Tools'],
+                            skills: ['Git', 'CLI', 'Configuration', 'Environment Setup']
+                        },
+                        {
+                            name: 'Workflow Essentials',
+                            subtopics: ['Terminal Basics', 'Project Structure', 'Documentation', 'Testing Basics'],
+                            skills: ['Terminal', 'Productivity', 'Organization']
+                        }
+                    ],
+                    jobs: [
+                        { title: 'DevOps Support', level: 'Entry Level', salary: '$55K - $70K', requirements: '0-2 years, Strong Linux knowledge' }
+                    ]
+                },
+                'frameworks': {
+                    title: '🏗️ Frameworks & Libraries',
+                    topics: [
+                        {
+                            name: 'Frontend Frameworks',
+                            subtopics: ['React Fundamentals', 'Component Architecture', 'State Management', 'Routing'],
+                            skills: ['React', 'Vue', 'Angular', 'JSX', 'Props & State']
+                        },
+                        {
+                            name: 'Backend Frameworks',
+                            subtopics: ['Express.js/Django', 'Middleware', 'Routing', 'Error Handling'],
+                            skills: ['Express', 'Django', 'Flask', 'Middleware']
+                        }
+                    ],
+                    jobs: [
+                        { title: 'Junior Frontend Dev', level: 'Mid Level', salary: '$70K - $95K', requirements: '1-3 years, React proficiency' },
+                        { title: 'Full Stack Developer', level: 'Mid Level', salary: '$80K - $110K', requirements: '2-4 years, Front & Backend skills' }
+                    ]
+                },
+                'patterns': {
+                    title: '🎨 Design Patterns',
+                    topics: [
+                        {
+                            name: 'Code Patterns',
+                            subtopics: ['Singleton Pattern', 'Factory Pattern', 'Observer Pattern', 'MVC/MVVM'],
+                            skills: ['Design Patterns', 'Clean Code', 'SOLID Principles']
+                        },
+                        {
+                            name: 'Best Practices',
+                            subtopics: ['Code Reviews', 'Testing Strategies', 'Documentation', 'Performance Tips'],
+                            skills: ['TDD', 'Code Quality', 'Documentation']
+                        }
+                    ],
+                    jobs: [
+                        { title: 'Software Engineer', level: 'Mid Level', salary: '$85K - $125K', requirements: '2-5 years, Strong fundamentals' }
+                    ]
+                },
+                'architecture': {
+                    title: '🏛️ System Architecture',
+                    topics: [
+                        {
+                            name: 'Design Architecture',
+                            subtopics: ['Monolithic vs Microservices', 'Event-Driven', 'Scalability', 'High Availability'],
+                            skills: ['Architecture', 'Scalability', 'System Design']
+                        },
+                        {
+                            name: 'Database Design',
+                            subtopics: ['Relational Design', 'NoSQL', 'Indexing', 'Query Optimization'],
+                            skills: ['Database Design', 'SQL', 'Performance Tuning']
+                        }
+                    ],
+                    jobs: [
+                        { title: 'Senior Software Engineer', level: 'Senior', salary: '$120K - $180K', requirements: '5-8 years, Architecture knowledge' },
+                        { title: 'Solutions Architect', level: 'Senior', salary: '$130K - $190K', requirements: '7-10 years, System design expertise' }
+                    ]
+                },
+                'optimization': {
+                    title: '⚡ Performance & Optimization',
+                    topics: [
+                        {
+                            name: 'Performance Optimization',
+                            subtopics: ['Code Profiling', 'Caching Strategies', 'Load Optimization', 'CDN Usage'],
+                            skills: ['Performance', 'Profiling', 'Optimization Techniques']
+                        },
+                        {
+                            name: 'Scaling',
+                            subtopics: ['Horizontal Scaling', 'Load Balancing', 'Caching Layers', 'Database Optimization'],
+                            skills: ['Scaling', 'Infrastructure', 'Performance Metrics']
+                        }
+                    ],
+                    jobs: [
+                        { title: 'Staff Engineer', level: 'Senior', salary: '$150K - $250K', requirements: '8-12 years, Deep expertise' }
+                    ]
+                },
+                'deployment': {
+                    title: '🚀 Deployment & DevOps',
+                    topics: [
+                        {
+                            name: 'Deployment Pipelines',
+                            subtopics: ['CI/CD Pipelines', 'Docker & Containers', 'Kubernetes Basics', 'Cloud Deployment'],
+                            skills: ['Docker', 'CI/CD', 'Kubernetes', 'AWS/Azure/GCP']
+                        },
+                        {
+                            name: 'Monitoring & Maintenance',
+                            subtopics: ['Log Aggregation', 'Monitoring Tools', 'Alerting', 'Incident Response'],
+                            skills: ['Monitoring', 'Logging', 'Incident Management']
+                        }
+                    ],
+                    jobs: [
+                        { title: 'DevOps Engineer', level: 'Mid Level', salary: '$90K - $140K', requirements: '2-5 years, CI/CD knowledge' },
+                        { title: 'Site Reliability Engineer', level: 'Senior', salary: '$140K - $220K', requirements: '5-10 years, System reliability' }
+                    ]
+                },
+                'jobs': {
+                    title: '💼 Career Opportunities',
+                    topics: [
+                        {
+                            name: 'Entry Level Positions',
+                            subtopics: ['Junior Developer', 'Support Engineer', 'QA Engineer', 'Technical Support'],
+                            skills: ['Fundamentals', 'Communication', 'Problem Solving']
+                        },
+                        {
+                            name: 'Mid-Level Positions',
+                            subtopics: ['Software Engineer', 'Full Stack Dev', 'DevOps Engineer', 'Data Analyst'],
+                            skills: ['Architecture', 'Leadership', 'Advanced Skills']
+                        },
+                        {
+                            name: 'Senior Positions',
+                            subtopics: ['Staff Engineer', 'Tech Lead', 'Solutions Architect', 'Engineering Manager'],
+                            skills: ['System Design', 'Leadership', 'Strategic Planning']
+                        }
+                    ],
+                    jobs: [
+                        { title: 'Junior Developer', level: 'Entry Level', salary: '$50K - $75K', requirements: '0-2 years' },
+                        { title: 'Software Engineer', level: 'Mid Level', salary: '$85K - $140K', requirements: '2-6 years' },
+                        { title: 'Senior Engineer', level: 'Senior', salary: '$140K - $250K', requirements: '6-12 years' },
+                        { title: 'Staff Engineer', level: 'Senior', salary: '$200K - $400K+', requirements: '10+ years' }
+                    ]
+                }
+            };
+
+            const data = details[nodeType];
+            if (!data) return;
+
+            let html = `<div>`;
+            html += `<h3 style="font-size: 18px; margin-bottom: 15px; color: #6366f1;">${data.title}</h3>`;
+            
+            // Topics
+            if (data.topics) {
+                data.topics.forEach(topic => {
+                    html += `<div class="topic-card" onclick="this.classList.toggle('expanded')">
+                        <div class="topic-header">
+                            <span class="topic-name">${topic.name}</span>
+                            <span class="expand-icon">▼</span>
+                        </div>
+                        <div class="topic-content">
+                            <div class="subtopic-list">`;
+                    
+                    topic.subtopics.forEach(subtopic => {
+                        html += `<div class="subtopic-item">✓ ${subtopic}</div>`;
+                    });
+                    
+                    html += `</div>`;
+                    
+                    if (topic.skills) {
+                        html += `<div class="skills-section">
+                            <div class="skills-label">Skills</div>`;
+                        topic.skills.forEach(skill => {
+                            html += `<span class="skill-badge">${skill}</span>`;
+                        });
+                        html += `</div>`;
+                    }
+                    
+                    html += `</div></div>`;
+                });
+            }
+
+            // Jobs
+            if (data.jobs) {
+                html += `<div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(99, 102, 241, 0.2);">
+                    <h4 style="font-size: 14px; color: #94a3b8; margin-bottom: 12px; text-transform: uppercase;">Related Job Opportunities</h4>`;
+                
+                data.jobs.forEach(job => {
+                    html += `<div class="job-card">
+                        <div class="job-title">${job.title}</div>
+                        <span class="job-level">${job.level}</span>
+                        <div class="job-info">📍 Experience: ${job.requirements}</div>
+                        <div class="job-salary">${job.salary}/year</div>
+                    </div>`;
+                });
+                
+                html += `</div>`;
+            }
+            
+            html += `</div>`;
+            detailsPanel.innerHTML = html;
+        }
+
+        // Toggle Tree Nodes
+        function toggleTree(node) {
+            const parent = node.parentElement;
+            const branches = parent.querySelectorAll(':scope > .tree-branch');
+            
+            branches.forEach(branch => {
+                const isHidden = branch.style.display === 'none';
+                branch.style.display = isHidden ? 'block' : 'none';
+            });
+
+            // Update arrow
+            const arrow = node.querySelector('[style*="margin-left: auto"]');
+            if (arrow) {
+                if (arrow.textContent === '⬇️') {
+                    arrow.textContent = '⬆️';
+                    branches.forEach(b => b.style.display = 'block');
+                } else if (arrow.textContent === '⬆️') {
+                    arrow.textContent = '⬇️';
+                    branches.forEach(b => b.style.display = 'none');
+                }
+            }
+        }
+
+        // Filter Courses
+        function filterCourse(course) {
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Could filter content based on course selection
+            console.log('Filtering by:', course);
+        }
+
+        // Initialize - Show fundamentals by default
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstNode = document.querySelector('.flow-node');
+            if (firstNode) {
+                firstNode.click();
+            }
+        });
+    </script>
+</body>
+</html>
