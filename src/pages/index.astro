@@ -1,0 +1,942 @@
+---
+// src/pages/index.astro
+import MainLayout from '@/layouts/MainLayout.astro';
+---
+
+<MainLayout title="AbroadLearn – Study Abroad Made Simple" description="Complete guide to studying abroad in USA, UK, Canada, Australia, and Germany with visa processes, university guides, and scholarship information.">
+    <section class="hero">
+        <div class="hero-content fade-in-left">
+            <h1 class="hero-title glow-text">Your Global Education Journey Starts Here</h1>
+            <p class="hero-subtitle slide-up">Join thousands of students studying at world-class universities. Get expert guidance on admissions, visas, and scholarships—all in one place.</p>
+            <div class="hero-cta slide-up-delayed">
+                <a class="btn btn-primary hover-lift" href="/countries">Explore Universities</a>
+                <a class="btn btn-secondary hover-lift" href="/contact">Get Free Consultation</a>
+            </div>
+        </div>
+        <div class="hero-image fade-in-right">
+            <div class="hero-badge floating-emoji">🌍 Study Worldwide</div>
+            <div class="floating-circle circle-1"></div>
+            <div class="floating-circle circle-2"></div>
+            <div class="floating-circle circle-3"></div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-card feature-stagger-1">
+            <div class="feature-icon icon-bounce">🏆</div>
+            <h3>Top Universities</h3>
+            <p>Access 4000+ universities across 20+ countries with verified information and real student experiences.</p>
+            <a href="/countries" class="feature-link">Explore →</a>
+            <div class="card-glow"></div>
+        </div>
+        <div class="feature-card feature-stagger-2">
+            <div class="feature-icon icon-bounce">💼</div>
+            <h3>Career Opportunities</h3>
+            <p>Internships and job placements with leading companies. Build your career while studying.</p>
+            <a href="/programs" class="feature-link">Learn More →</a>
+            <div class="card-glow"></div>
+        </div>
+        <div class="feature-card feature-stagger-3">
+            <div class="feature-icon icon-bounce">📋</div>
+            <h3>Visa Guidance</h3>
+            <p>Step-by-step support for student visas. Documentation checklists and expert tips included.</p>
+            <a href="/blog" class="feature-link">Read Guides →</a>
+            <div class="card-glow"></div>
+        </div>
+        <div class="feature-card feature-stagger-4">
+            <div class="feature-icon icon-bounce">💰</div>
+            <h3>Scholarship Support</h3>
+            <p>Find and apply for scholarships matching your profile. Save thousands on tuition fees.</p>
+            <a href="/contact" class="feature-link">Get Help →</a>
+            <div class="card-glow"></div>
+        </div>
+    </section>
+
+    <section class="quick-stats" id="stats-section">
+        <div class="stat stat-fade-in pulse-in">
+            <h2 class="stat-number" data-target="5000">0</h2>
+            <p>Students Placed</p>
+            <div class="stat-bar"><div class="stat-fill"></div></div>
+        </div>
+        <div class="stat stat-fade-in pulse-in">
+            <h2 class="stat-number" data-target="4000">0</h2>
+            <p>Partner Universities</p>
+            <div class="stat-bar"><div class="stat-fill"></div></div>
+        </div>
+        <div class="stat stat-fade-in pulse-in">
+            <h2 class="stat-number" data-target="20">0</h2>
+            <p>Countries Covered</p>
+            <div class="stat-bar"><div class="stat-fill"></div></div>
+        </div>
+        <div class="stat stat-fade-in pulse-in">
+            <h2 class="stat-number" data-target="95">0</h2>
+            <p>Success Rate</p>
+            <div class="stat-bar"><div class="stat-fill"></div></div>
+        </div>
+    </section>
+
+    <section class="world-map-section">
+        <h2 class="section-title fade-in-section">🗺️ Study Destinations Worldwide</h2>
+        <p class="section-subtitle fade-in-section" style="color: #666; margin-bottom: 40px; font-size: 16px;">Choose your dream study destination and explore top universities, admission requirements, and opportunities.</p>
+        
+        <div class="destinations-grid">
+            <div class="destination-card destination-flip dest-card-1">
+                <div class="destination-inner">
+                    <div class="destination-flag">🇺🇸</div>
+                    <h3>🇺🇸 United States</h3>
+                    <p>Work visa options (OPT), high-quality education, diverse universities</p>
+                    <a href="/countries/usa" class="destination-link">Learn More →</a>
+                </div>
+            </div>
+            <div class="destination-card destination-flip dest-card-2">
+                <div class="destination-inner">
+                    <div class="destination-flag">🇬🇧</div>
+                    <h3>🇬🇧 United Kingdom</h3>
+                    <p>Historic universities, shorter courses (1 year), post-study work visa</p>
+                    <a href="/countries/uk" class="destination-link">Learn More →</a>
+                </div>
+            </div>
+            <div class="destination-card destination-flip dest-card-3">
+                <div class="destination-inner">
+                    <div class="destination-flag">🇨🇦</div>
+                    <h3>🇨🇦 Canada</h3>
+                    <p>Affordable tuition, PR pathways, world-class institutions</p>
+                    <a href="/countries/canada" class="destination-link">Learn More →</a>
+                </div>
+            </div>
+            <div class="destination-card destination-flip dest-card-4">
+                <div class="destination-inner">
+                    <div class="destination-flag">🇦🇺</div>
+                    <h3>🇦🇺 Australia</h3>
+                    <p>Vibrant student life, work-while-study options, leading universities</p>
+                    <a href="/countries/australia" class="destination-link">Learn More →</a>
+                </div>
+            </div>
+            <div class="destination-card destination-flip dest-card-5">
+                <div class="destination-inner">
+                    <div class="destination-flag">🇩🇪</div>
+                    <h3>🇩🇪 Germany</h3>
+                    <p>Low/free tuition fees, research opportunities, European hub</p>
+                    <a href="/countries/germany" class="destination-link">Learn More →</a>
+                </div>
+            </div>
+            <div class="destination-card destination-flip dest-card-6">
+                <div class="destination-inner">
+                    <div class="destination-flag">🌐</div>
+                    <h3>More Countries</h3>
+                    <p>Explore 20+ other destinations and find your perfect fit</p>
+                    <a href="/countries" class="destination-link">View All →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section fade-in-up">
+        <h2 class="cta-title">Ready to Study Abroad?</h2>
+        <p class="cta-subtitle">Let our experts guide you through every step of your study abroad journey.</p>
+        <div class="cta-buttons">
+            <a href="/programs" class="btn btn-primary hover-lift">Explore Programs</a>
+            <a href="/contact" class="btn btn-secondary hover-lift">Schedule Consultation</a>
+        </div>
+        <div class="cta-glow"></div>
+    </section>
+</MainLayout>
+
+<script>
+    // Counter Animation for Stats
+    function animateCounters() {
+        const statNumbers = document.querySelectorAll('.stat-number');
+        const isInViewport = (el) => {
+            const rect = el.getBoundingClientRect();
+            return rect.top <= window.innerHeight && rect.bottom >= 0;
+        };
+
+        const animateNumber = (element) => {
+            if (element.animated) return;
+            
+            const target = parseInt(element.dataset.target);
+            const suffix = element.parentElement.textContent.includes('%') ? '%' : '+';
+            const duration = 2000;
+            const start = Date.now();
+
+            element.animated = true;
+
+            const animate = () => {
+                const progress = Math.min((Date.now() - start) / duration, 1);
+                const current = Math.floor(progress * target);
+                element.textContent = current + suffix;
+
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                }
+            };
+            animate();
+        };
+
+        window.addEventListener('scroll', () => {
+            statNumbers.forEach(stat => {
+                if (isInViewport(stat) && !stat.animated) {
+                    animateNumber(stat);
+                }
+            });
+        });
+    }
+
+    // Scroll animations for elements
+    function observeElements() {
+        const options = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, options);
+
+        document.querySelectorAll('.fade-in-section, .feature-card, .destination-card, .cta-section').forEach(el => {
+            observer.observe(el);
+        });
+    }
+
+    // Initialize animations
+    document.addEventListener('DOMContentLoaded', () => {
+        animateCounters();
+        observeElements();
+    });
+
+    // Mouse follow effect for hero section
+    const heroImage = document.querySelector('.hero-image');
+    if (heroImage) {
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            heroImage.style.transform = `perspective(1000px) rotateX(${-y}deg) rotateY(${x}deg)`;
+        });
+    }
+</script>
+
+<style>
+    :global(body) {
+        overflow-x: hidden;
+    }
+
+    /* ===== KEYFRAME ANIMATIONS ===== */
+    @keyframes fadeInLeft {
+        from {
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes fadeInRight {
+        from {
+            opacity: 0;
+            transform: translateX(50px);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes slideUpDelayed {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0) rotateZ(-5deg); }
+        50% { transform: translateY(-30px) rotateZ(5deg); }
+    }
+
+    @keyframes floatEmoji {
+        0%, 100% { transform: translateY(0) scale(1); }
+        50% { transform: translateY(-25px) scale(1.1); }
+    }
+
+    @keyframes glowPulse {
+        0%, 100% { text-shadow: 0 0 10px rgba(99, 102, 241, 0.5); }
+        50% { text-shadow: 0 0 20px rgba(236, 72, 153, 0.7), 0 0 30px rgba(99, 102, 241, 0.5); }
+    }
+
+    @keyframes iconBounce {
+        0%, 100% { transform: translateY(0) scale(1); }
+        50% { transform: translateY(-10px) scale(1.15); }
+    }
+
+    @keyframes staggerFade1 {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes staggerFade2 {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes staggerFade3 {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes staggerFade4 {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes cardGlow {
+        0%, 100% { box-shadow: 0 0 0px rgba(99, 102, 241, 0.3); }
+        50% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.5); }
+    }
+
+    @keyframes rotateCircle {
+        0% { transform: rotate(0deg) translateX(100px) rotate(0deg); }
+        100% { transform: rotate(360deg) translateX(100px) rotate(-360deg); }
+    }
+
+    @keyframes pulseIn {
+        0% { transform: scale(0.8); opacity: 0; }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes destinationFlip {
+        from {
+            opacity: 0;
+            transform: rotateY(90deg) rotateX(10deg);
+        }
+        to {
+            opacity: 1;
+            transform: rotateY(0deg) rotateX(0deg);
+        }
+    }
+
+    @keyframes ctaGlow {
+        0%, 100% { opacity: 0.3; transform: scale(1); }
+        50% { opacity: 0.6; transform: scale(1.1); }
+    }
+
+    @keyframes statBarFill {
+        from { width: 0%; }
+        to { width: 100%; }
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: center;
+        padding: 80px 0;
+        position: relative;
+    }
+
+    .fade-in-left {
+        animation: fadeInLeft 1s ease-out forwards;
+    }
+
+    .fade-in-right {
+        animation: fadeInRight 1s ease-out forwards;
+    }
+
+    .hero-content h1 {
+        font-size: 48px;
+        font-weight: 800;
+        margin-bottom: 20px;
+        background: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .hero-title.glow-text {
+        animation: glowPulse 3s ease-in-out infinite;
+    }
+
+    .hero-subtitle {
+        font-size: 18px;
+        color: #666;
+        margin-bottom: 30px;
+        line-height: 1.6;
+    }
+
+    .hero-subtitle.slide-up {
+        animation: slideUp 1s ease-out 0.2s both;
+    }
+
+    .hero-cta {
+        display: flex;
+        gap: 16px;
+    }
+
+    .hero-cta.slide-up-delayed {
+        animation: slideUp 1s ease-out 0.4s both;
+    }
+
+    .hero-image {
+        position: relative;
+        height: 400px;
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        transition: transform 0.5s ease-out;
+    }
+
+    .hero-badge {
+        font-size: 48px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .floating-emoji {
+        animation: floatEmoji 3s ease-in-out infinite;
+    }
+
+    .floating-circle {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.15;
+    }
+
+    .circle-1 {
+        width: 150px;
+        height: 150px;
+        background: linear-gradient(135deg, #6366f1, #ec4899);
+        animation: rotateCircle 8s linear infinite;
+        top: 10%;
+        right: 10%;
+    }
+
+    .circle-2 {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, #06b6d4, #6366f1);
+        animation: rotateCircle 10s linear infinite reverse;
+        bottom: 15%;
+        left: 5%;
+    }
+
+    .circle-3 {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #ec4899, #06b6d4);
+        animation: rotateCircle 12s linear infinite;
+        top: 50%;
+        right: 5%;
+    }
+
+    /* ===== FEATURES SECTION ===== */
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 24px;
+        margin: 80px 0;
+    }
+
+    .feature-card {
+        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        padding: 32px;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .feature-stagger-1 {
+        animation: staggerFade1 0.8s ease-out 0.1s both;
+    }
+
+    .feature-stagger-2 {
+        animation: staggerFade2 0.8s ease-out 0.2s both;
+    }
+
+    .feature-stagger-3 {
+        animation: staggerFade3 0.8s ease-out 0.3s both;
+    }
+
+    .feature-stagger-4 {
+        animation: staggerFade4 0.8s ease-out 0.4s both;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-12px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
+        border-color: #6366f1;
+    }
+
+    .feature-card .card-glow {
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(99, 102, 241, 0.3) 0%, transparent 70%);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+    }
+
+    .feature-card:hover .card-glow {
+        opacity: 1;
+    }
+
+    .feature-icon {
+        font-size: 48px;
+        margin-bottom: 16px;
+    }
+
+    .icon-bounce {
+        animation: iconBounce 2s ease-in-out infinite;
+    }
+
+    .feature-card h3 {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 12px;
+        color: #1a202c;
+    }
+
+    .feature-card p {
+        color: #666;
+        font-size: 14px;
+        line-height: 1.6;
+        margin-bottom: 16px;
+    }
+
+    .feature-link {
+        color: #6366f1;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        display: inline-block;
+    }
+
+    .feature-link:hover {
+        color: #ec4899;
+        transform: translateX(6px);
+    }
+
+    /* ===== STATS SECTION ===== */
+    .quick-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 24px;
+        margin: 80px 0;
+        padding: 40px;
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(236, 72, 153, 0.05) 100%);
+        border-radius: 16px;
+    }
+
+    .stat {
+        text-align: center;
+        padding: 20px;
+    }
+
+    .stat-fade-in {
+        animation: fadeInUp 0.8s ease-out both;
+    }
+
+    .stat:nth-child(1) {
+        animation-delay: 0.1s;
+    }
+
+    .stat:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+
+    .stat:nth-child(3) {
+        animation-delay: 0.3s;
+    }
+
+    .stat:nth-child(4) {
+        animation-delay: 0.4s;
+    }
+
+    .pulse-in {
+        animation: pulseIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .stat-number {
+        font-size: 36px;
+        font-weight: 700;
+        background: linear-gradient(135deg, #6366f1, #ec4899);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .stat:hover .stat-number {
+        font-size: 42px;
+    }
+
+    .stat p {
+        color: #666;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .stat-bar {
+        width: 100%;
+        height: 4px;
+        background: #e2e8f0;
+        border-radius: 2px;
+        margin-top: 12px;
+        overflow: hidden;
+    }
+
+    .stat-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #6366f1, #ec4899);
+        border-radius: 2px;
+        animation: statBarFill 2s ease-out forwards;
+    }
+
+    .stat:nth-child(1) .stat-fill {
+        animation-delay: 0.1s;
+        width: 85%;
+    }
+
+    .stat:nth-child(2) .stat-fill {
+        animation-delay: 0.2s;
+        width: 80%;
+    }
+
+    .stat:nth-child(3) .stat-fill {
+        animation-delay: 0.3s;
+        width: 75%;
+    }
+
+    .stat:nth-child(4) .stat-fill {
+        animation-delay: 0.4s;
+        width: 95%;
+    }
+
+    /* ===== DESTINATIONS SECTION ===== */
+    .world-map-section {
+        margin: 80px 0;
+    }
+
+    .world-map-section h2 {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 16px;
+        color: #1a202c;
+    }
+
+    .section-title {
+        animation: fadeInUp 0.8s ease-out both;
+    }
+
+    .section-subtitle {
+        animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+
+    .destinations-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 24px;
+    }
+
+    .destination-card {
+        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+        padding: 28px;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+        perspective: 1000px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .dest-card-1 {
+        animation: destinationFlip 0.8s ease-out 0.1s both;
+    }
+
+    .dest-card-2 {
+        animation: destinationFlip 0.8s ease-out 0.15s both;
+    }
+
+    .dest-card-3 {
+        animation: destinationFlip 0.8s ease-out 0.2s both;
+    }
+
+    .dest-card-4 {
+        animation: destinationFlip 0.8s ease-out 0.25s both;
+    }
+
+    .dest-card-5 {
+        animation: destinationFlip 0.8s ease-out 0.3s both;
+    }
+
+    .dest-card-6 {
+        animation: destinationFlip 0.8s ease-out 0.35s both;
+    }
+
+    .destination-flip {
+        transform-style: preserve-3d;
+    }
+
+    .destination-inner {
+        transform-style: preserve-3d;
+        transition: transform 0.6s ease-out;
+    }
+
+    .destination-card:hover {
+        transform: translateY(-12px) rotateY(5deg);
+        box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
+        border-color: #6366f1;
+    }
+
+    .destination-card:hover .destination-inner {
+        transform: rotateY(-5deg);
+    }
+
+    .destination-flag {
+        font-size: 40px;
+        margin-bottom: 12px;
+        animation: floatEmoji 2.5s ease-in-out infinite;
+    }
+
+    .destination-card h3 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: #1a202c;
+        transition: color 0.3s ease;
+    }
+
+    .destination-card:hover h3 {
+        color: #6366f1;
+    }
+
+    .destination-card p {
+        color: #666;
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 16px;
+    }
+
+    .destination-link {
+        color: #6366f1;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        display: inline-block;
+    }
+
+    .destination-link:hover {
+        color: #ec4899;
+        transform: translateX(6px);
+    }
+
+    /* ===== CTA SECTION ===== */
+    .cta-section {
+        text-align: center;
+        padding: 60px 40px;
+        background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+        border-radius: 16px;
+        margin: 80px 0;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .cta-section.fade-in-up {
+        animation: fadeInUp 1s ease-out both;
+    }
+
+    .cta-section .cta-glow {
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(99, 102, 241, 0.2) 0%, transparent 70%);
+        animation: ctaGlow 4s ease-in-out infinite;
+    }
+
+    .cta-title {
+        font-size: 36px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: #1a202c;
+        position: relative;
+        z-index: 1;
+    }
+
+    .cta-subtitle {
+        font-size: 16px;
+        color: #666;
+        margin-bottom: 30px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .cta-buttons {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hover-lift {
+        transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+        position: relative;
+    }
+
+    .hover-lift:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 15px 30px rgba(99, 102, 241, 0.3);
+    }
+
+    /* ===== ANIMATE-IN CLASS ===== */
+    .animate-in {
+        animation: fadeInUp 0.8s ease-out forwards;
+    }
+
+    /* ===== RESPONSIVE DESIGN ===== */
+    @media (max-width: 768px) {
+        .hero {
+            grid-template-columns: 1fr;
+            padding: 40px 0;
+        }
+
+        .hero-content h1 {
+            font-size: 32px;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+        }
+
+        .hero-cta {
+            flex-direction: column;
+        }
+
+        .hero-image {
+            height: 300px;
+        }
+
+        .hero-badge {
+            font-size: 36px;
+        }
+
+        .features {
+            grid-template-columns: 1fr;
+            margin: 60px 0;
+        }
+
+        .quick-stats {
+            grid-template-columns: repeat(2, 1fr);
+            margin: 60px 0;
+        }
+
+        .world-map-section {
+            margin: 60px 0;
+        }
+
+        .world-map-section h2 {
+            font-size: 28px;
+        }
+
+        .destinations-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .cta-section {
+            padding: 40px 24px;
+            margin: 60px 0;
+        }
+
+        .cta-section h2 {
+            font-size: 28px;
+        }
+
+        .cta-title {
+            font-size: 28px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .hero-content h1 {
+            font-size: 24px;
+        }
+
+        .features {
+            grid-template-columns: 1fr;
+        }
+
+        .quick-stats {
+            grid-template-columns: 1fr;
+            padding: 24px;
+        }
+
+        .destinations-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .cta-buttons {
+            flex-direction: column;
+        }
+
+        .cta-title {
+            font-size: 24px;
+        }
+
+        .hero-cta {
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: 28px;
+        }
+
+        .stat:hover .stat-number {
+            font-size: 28px;
+        }
+    }
+</style>

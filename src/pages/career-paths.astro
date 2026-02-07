@@ -1,0 +1,154 @@
+---
+import React from 'react';
+import PathTree from '../components/PathTree.jsx';
+import RoadmapView from '../components/RoadmapView.jsx';
+import paths from '../data/paths.json';
+
+const course = paths.course_path;
+const career = paths.career_path;
+
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Career Learning Paths</title>
+    <link rel="stylesheet" href="/src/styles/global.css" />
+    <style>
+      body{background:#000;color:#ebe7df;font-family:Segoe UI, Tahoma, sans-serif;padding:24px}
+      .wrap{max-width:1100px;margin:0 auto}
+      .tabs{display:flex;gap:8px;margin-bottom:18px}
+      .tab{padding:8px 12px;border-radius:8px;background:#101010;color:#cfc6b8;cursor:pointer}
+      .tab.active{background:#1f2937;color:#fff}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1 style="margin:0 0 12px 0">Career Learning Paths</h1>
+      <p style="color:#b8b3a8;margin-top:4px">Choose a track and interactively build a learning roadmap. Suggestions and guidelines appear as you select topics.</p>
+
+      <div class="tabs" id="choiceTabs">
+        <div class="tab active" data-track="course">Course Path</div>
+        <div class="tab" data-track="career">Career Path</div>
+      </div>
+
+      <div id="island-root"></div>
+
+      <!-- Modal: centered choice confirmation -->
+      <div id="choiceModal" style="display:none;position:fixed;inset:0;align-items:center;justify-content:center;z-index:9999;">
+        <div id="modalOverlay" style="position:absolute;inset:0;background:rgba(0,0,0,0.7);"></div>
+        <div style="position:relative;max-width:560px;width:90%;background:#0b0b0b;border-radius:10px;padding:22px;box-shadow:0 10px 40px rgba(0,0,0,0.6);border:1px solid #222;">
+          <h2 style="margin:0 0 8px 0;color:#ebe7df">Choose a track</h2>
+          <p style="color:#b8b3a8;margin:0 0 16px 0">Pick the path you want to explore. You can switch later from the tabs.</p>
+          <div style="display:flex;gap:12px;justify-content:center;margin-top:12px">
+            <button id="modalCourse" style="padding:10px 14px;border-radius:8px;background:#3b82f6;color:white;border:none;">Course Path</button>
+            <button id="modalCareer" style="padding:10px 14px;border-radius:8px;background:#10b981;color:white;border:none;">Career Path</button>
+          </div>
+          <div style="text-align:center;margin-top:12px"><button id="modalCancel" style="margin-top:8px;padding:8px 12px;border-radius:6px;background:transparent;border:1px solid #333;color:#cfc6b8">Cancel</button></div>
+        </div>
+      </div>
+
+    </div>
+
+    <script type="module">
+      import React from 'react';
+      import { hydrateRoot } from 'react-dom/client';
+      import PathTree from '../components/PathTree.jsx';
+      import RoadmapView from '../components/RoadmapView.jsx';
+      import paths from '../data/paths.json';
+
+      const container = document.getElementById('island-root');
+
+      // create a top-level react app to coordinate both components
+      function App(){
+        const [tree, setTree] = React.useState(paths.course_path);
+        const [roadmap, setRoadmap] = React.useState(null);
+
+        React.useEffect(()=>{
+          function handler(e){ setRoadmap(e.detail); }
+          window.addEventListener('roadmapGenerated', handler);
+          return ()=> window.removeEventListener('roadmapGenerated', handler);
+        },[]);
+
+        return (
+          React.createElement('div', {style:{display:'flex',flexDirection:'column',gap:16}},
+            React.createElement('div',{id:'controls'},
+              React.createElement(PathTree, {data: tree})
+            ),
+            React.createElement('div',{id:'roadmapArea'},
+              React.createElement(RoadmapView, {tree: roadmap})
+            )
+          )
+        )
+      }
+
+      hydrateRoot(container, React.createElement(App));
+
+      // modal + tabs behavior: show centered modal when a tab is clicked,
+      // then dispatch `replaceTree` with the selected track
+      const tabs = document.querySelectorAll('.tab');
+      const modal = document.getElementById('choiceModal');
+      const modalCourse = document.getElementById('modalCourse');
+      const modalCareer = document.getElementById('modalCareer');
+      const modalCancel = document.getElementById('modalCancel');
+
+      function openModal(whichTab){
+        modal.style.display = 'flex';
+        // store the choice on modal element
+        modal.dataset.pending = whichTab;
+      }
+
+      tabs.forEach(t=> t.addEventListener('click', ()=>{
+        // don't switch immediately; open modal
+        openModal(t.getAttribute('data-track'));
+      }));
+
+      modalCourse.addEventListener('click', ()=>{
+        const which = modal.dataset.pending || 'course';
+        modal.style.display = 'none';
+        // update active tab UI
+        tabs.forEach(x=> x.classList.toggle('active', x.getAttribute('data-track')===which));
+        const tree = which==='career' ? paths.career_path : paths.course_path;
+        window.dispatchEvent(new CustomEvent('replaceTree',{detail: tree}));
+      });
+
+      modalCareer.addEventListener('click', ()=>{
+        const which = modal.dataset.pending || 'career';
+        modal.style.display = 'none';
+        tabs.forEach(x=> x.classList.toggle('active', x.getAttribute('data-track')===which));
+        const tree = which==='career' ? paths.career_path : paths.course_path;
+        window.dispatchEvent(new CustomEvent('replaceTree',{detail: tree}));
+      });
+
+      modalCancel.addEventListener('click', ()=>{
+        modal.style.display = 'none';
+      });
+
+      // App listens for replaceTree and updates mounted react tree
+      window.addEventListener('replaceTree', (e)=>{
+        // remount App with new initial tree by dispatching globalReplaceTree
+        window.dispatchEvent(new CustomEvent('globalReplaceTree',{detail:e.detail}));
+      });
+
+      // remount handler: update App state when globalReplaceTree is emitted
+      window.addEventListener('globalReplaceTree', (e)=>{
+        hydrateRoot(container, React.createElement(() => {
+          const [tree, setTree] = React.useState(e.detail);
+          const [roadmap, setRoadmap] = React.useState(null);
+          React.useEffect(()=>{
+            function rhandler(ev){ setRoadmap(ev.detail); }
+            window.addEventListener('roadmapGenerated', rhandler);
+            return ()=> window.removeEventListener('roadmapGenerated', rhandler);
+          },[]);
+
+          return React.createElement('div', {style:{display:'flex',flexDirection:'column',gap:16}},
+            React.createElement('div', {id:'controls'}, React.createElement(PathTree, {data: tree})),
+            React.createElement('div', {id:'roadmapArea'}, React.createElement(RoadmapView, {tree: roadmap}))
+          );
+        }));
+      });
+
+    </script>
+  </body>
+</html>

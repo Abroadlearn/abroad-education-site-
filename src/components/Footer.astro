@@ -1,0 +1,201 @@
+---
+// src/components/Footer.astro
+---
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>About AbroadLearn</h3>
+            <p>Your guide to studying abroad and unlocking global education opportunities. We help students find the right programs, countries, and career paths.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Facebook">f</a>
+                <a href="#" aria-label="Twitter">𝕏</a>
+                <a href="#" aria-label="LinkedIn">in</a>
+            </div>
+        </div>
+
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/programs">Programs</a></li>
+                <li><a href="/countries">Countries</a></li>
+                <li><a href="/blog">Blog</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>Top Destinations</h3>
+            <ul>
+                <li><a href="/countries/usa">🇺🇸 United States</a></li>
+                <li><a href="/countries/uk">🇬🇧 United Kingdom</a></li>
+                <li><a href="/countries/canada">🇨🇦 Canada</a></li>
+                <li><a href="/countries/australia">🇦🇺 Australia</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>Learn & Grow</h3>
+            <ul>
+                <li><a href="/programs">Study Programs</a></li>
+                <li><a href="/career-learning-paths">Career Paths</a></li>
+                <li><a href="/blog">Latest Articles</a></li>
+                <li><a href="/contact">Get In Touch</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>Legal</h3>
+            <ul>
+                <li><a href="/legal">Legal</a></li>
+                <li><a href="/about">About Us</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2024 AbroadLearn. All rights reserved. | Study Abroad, Explore Global Opportunities</p>
+    </div>
+</footer>
+
+<style>
+    .footer {
+        background: linear-gradient(135deg, #1a1f36 0%, #2d3748 100%);
+        color: #e2e8f0;
+        padding: 50px 0 0;
+        margin-top: 80px;
+        border-top: 1px solid rgba(226, 232, 240, 0.1);
+    }
+
+    .footer-content {
+        max-width: 1280px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        padding: 40px 16px;
+    }
+
+    .footer-section h3 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: white;
+        position: relative;
+        padding-bottom: 10px;
+    }
+
+    .footer-section h3::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 30px;
+        height: 2px;
+        background: linear-gradient(90deg, #6366f1, #ec4899);
+        border-radius: 2px;
+    }
+
+    .footer-section p {
+        font-size: 13px;
+        line-height: 1.6;
+        color: #cbd5e1;
+        margin-bottom: 12px;
+    }
+
+    .footer-section ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .footer-section ul li {
+        margin-bottom: 10px;
+    }
+
+    .footer-section a {
+        color: #cbd5e1;
+        text-decoration: none;
+        font-size: 13px;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .footer-section a::before {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 1px;
+        background: linear-gradient(90deg, #6366f1, #ec4899);
+        transition: width 0.3s ease;
+    }
+
+    .footer-section a:hover {
+        color: white;
+    }
+
+    .footer-section a:hover::before {
+        width: 100%;
+    }
+
+    .social-links {
+        display: flex;
+        gap: 12px;
+        margin-top: 16px;
+    }
+
+    .social-links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        background: rgba(99, 102, 241, 0.1);
+        border: 1px solid rgba(99, 102, 241, 0.3);
+        border-radius: 50%;
+        color: #6366f1;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+        background: linear-gradient(135deg, #6366f1, #ec4899);
+        color: white;
+        border-color: transparent;
+    }
+
+    .footer-bottom {
+        text-align: center;
+        padding: 20px 16px;
+        border-top: 1px solid rgba(226, 232, 240, 0.1);
+        color: #94a3b8;
+        font-size: 12px;
+    }
+
+    @media (max-width: 768px) {
+        .footer-content {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            padding: 30px 16px;
+        }
+
+        .footer-section h3 {
+            font-size: 14px;
+        }
+
+        .footer-section a {
+            font-size: 12px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .footer-content {
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+    }
+</style>

@@ -1,0 +1,46 @@
+{
+  "course_path": {
+    "id": "course_root",
+    "title": "Full-Stack Web Development (Course Path)",
+    "description": "A sequence of courses to become a full-stack web developer.",
+    "children": [
+      {
+        "id": "frontend_basics",
+        "title": "Frontend Basics",
+        "topics": ["HTML", "CSS", "JavaScript"],
+        "description": "Foundational frontend skills.",
+        "children": [
+          { "id": "react_intro", "title": "React Basics", "topics": ["JSX", "Components", "State"], "description": "Learn React fundamentals." },
+          { "id": "css_advanced", "title": "Advanced CSS", "topics": ["Flexbox", "Grid", "Responsive"], "description": "Styling modern responsive UI." }
+        ]
+      },
+      {
+        "id": "backend_basics",
+        "title": "Backend Basics",
+        "topics": ["Node.js", "APIs", "Databases"],
+        "description": "Server-side fundamentals.",
+        "children": [
+          { "id": "node_express", "title": "Node + Express", "topics": ["Routing", "Middleware", "REST"], "description": "Build APIs." },
+          { "id": "databases", "title": "Databases", "topics": ["SQL", "NoSQL", "ORMs"], "description": "Store and query data." }
+        ]
+      },
+      {
+        "id": "deploy_test",
+        "title": "Deployment & Testing",
+        "topics": ["CI/CD", "Testing", "Docker"],
+        "description": "Put apps into production and test them.",
+        "children": []
+      }
+    ]
+  },
+  "career_path": {
+    "id": "career_root",
+    "title": "Career Path: Frontend Engineer",
+    "description": "Typical career progression and recommended skill checkpoints.",
+    "children": [
+      { "id": "junior_frontend", "title": "Junior Frontend", "topics": ["HTML", "CSS", "JS", "Frameworks"], "description": "Entry-level tasks: implement UI and bug fixes." },
+      { "id": "mid_frontend", "title": "Mid-Level Frontend", "topics": ["Performance", "Testing", "Architecture"], "description": "Build features, optimize performance, write tests." },
+      { "id": "senior_frontend", "title": "Senior Frontend", "topics": ["Design Systems", "Mentoring", "Architecture"], "description": "Lead frontend projects and mentor others." }
+    ]
+  }
+}

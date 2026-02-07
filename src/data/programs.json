@@ -1,0 +1,311 @@
+{
+  "programs": [
+    {
+      "id": "web-dev",
+      "name": "Full-Stack Web Development",
+      "description": "Complete journey from frontend to backend and deployment",
+      "duration": "12-16 weeks",
+      "level": "Beginner to Advanced",
+      "globalStandards": ["ISO/IEC 27001", "W3C Web Standards", "WCAG 2.1", "GDPR"],
+      "subjects": [
+        {
+          "id": "frontend",
+          "name": "Frontend Development",
+          "description": "Build responsive, accessible user interfaces",
+          "color": "#7ab8e8",
+          "careerRoles": ["Junior Frontend Developer", "UI/UX Developer", "Frontend Architect"],
+          "averageSalary": "$60k-$120k",
+          "jobMarket": "High demand globally",
+          "careerPathways": [
+            {
+              "level": "junior",
+              "roles": ["Junior Frontend Developer", "Web Developer"],
+              "salary": "$60,000 - $80,000",
+              "yearsExperience": "0-2 years",
+              "keyResponsibilities": [
+                "Implement UI designs using HTML, CSS, JavaScript",
+                "Build responsive layouts for multiple devices",
+                "Collaborate with designers on pixel-perfect implementation",
+                "Write clean, maintainable code following best practices"
+              ],
+              "requiredSkills": ["HTML5", "CSS3", "JavaScript", "Git", "Responsive Design", "DOM Manipulation"],
+              "topicsToPrioritize": ["HTML & CSS Fundamentals", "JavaScript Essentials", "React Basics"],
+              "pathToNext": "Deepen React expertise, learn state management (Redux), build complex component libraries"
+            },
+            {
+              "level": "mid",
+              "roles": ["Senior Frontend Developer", "Tech Lead"],
+              "salary": "$100,000 - $150,000",
+              "yearsExperience": "3-5 years",
+              "keyResponsibilities": [
+                "Design and implement scalable component architectures",
+                "Lead frontend development teams and code reviews",
+                "Optimize application performance and user experience",
+                "Mentor junior developers"
+              ],
+              "requiredSkills": ["React Expert", "State Management", "TypeScript", "Testing", "System Design", "CSS Architecture"],
+              "topicsToPrioritize": ["Advanced React", "Performance Optimization", "Testing Frameworks"],
+              "pathToNext": "Develop full-stack capabilities, learn backend technologies, prepare for architect role"
+            },
+            {
+              "level": "senior",
+              "roles": ["Frontend Architect", "Engineering Manager"],
+              "salary": "$150,000 - $250,000+",
+              "yearsExperience": "6+ years",
+              "keyResponsibilities": [
+                "Drive technical strategy and architectural decisions",
+                "Build and mentor high-performing teams",
+                "Improve system scalability, reliability, and performance",
+                "Shape company's frontend engineering practices"
+              ],
+              "requiredSkills": ["System Architecture", "Leadership", "Strategic Planning", "Advanced Performance", "Security", "Strategic Thinking"],
+              "topicsToPrioritize": ["System Design", "Advanced Optimization", "Team Leadership"],
+              "pathToNext": "Transition to VP/Director roles or specialize in AI/ML, DevOps"
+            }
+          ],
+          "topics": [
+            {
+              "id": "html-css",
+              "name": "HTML & CSS Fundamentals",
+              "duration": "2 weeks",
+              "subtopics": ["Semantic HTML5", "CSS Grid", "Flexbox", "Responsive Design", "CSS Animations"],
+              "learningOutcomes": ["Build semantic, accessible HTML", "Create responsive layouts", "Style modern web pages"],
+              "practicalTasks": [
+                "Build 5-page responsive website portfolio",
+                "Create component library with reusable styles",
+                "Implement mobile-first design"
+              ]
+            },
+            {
+              "id": "javascript",
+              "name": "JavaScript Essentials",
+              "duration": "3 weeks",
+              "subtopics": ["Variables & Data Types", "Functions", "DOM Manipulation", "APIs", "Async/Await"],
+              "learningOutcomes": ["Write clean, functional JavaScript", "Interact with APIs", "Handle asynchronous operations"],
+              "practicalTasks": [
+                "Build 5 mini-projects with vanilla JS",
+                "Create weather app using public API",
+                "Build expense tracker with localStorage"
+              ]
+            },
+            {
+              "id": "react",
+              "name": "React & Modern Frameworks",
+              "duration": "4 weeks",
+              "subtopics": ["JSX & Components", "Hooks & State", "Context API", "Routing", "Performance Optimization"],
+              "learningOutcomes": ["Build scalable React applications", "Manage complex state", "Optimize performance"],
+              "practicalTasks": [
+                "Build 3 full React projects",
+                "Implement advanced state management",
+                "Create reusable component library"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "backend",
+          "name": "Backend Development",
+          "description": "Build scalable server-side applications",
+          "color": "#10b981",
+          "careerRoles": ["Junior Backend Developer", "Full-Stack Developer", "DevOps Engineer"],
+          "averageSalary": "$70k-$140k",
+          "jobMarket": "Very high demand",
+          "careerPathways": [
+            {
+              "level": "junior",
+              "roles": ["Junior Backend Developer", "API Developer"],
+              "salary": "$70,000 - $90,000",
+              "yearsExperience": "0-2 years",
+              "keyResponsibilities": [
+                "Develop RESTful APIs and backend services",
+                "Write clean, tested code with documentation",
+                "Collaborate with frontend teams on API design",
+                "Debug and optimize application performance"
+              ],
+              "requiredSkills": ["Node.js", "Express.js", "SQL", "REST APIs", "Git", "Problem Solving"],
+              "topicsToPrioritize": ["Node.js & Express", "Databases & ORMs", "API Security"],
+              "pathToNext": "Master system design, learn microservices architecture, develop DevOps skills"
+            },
+            {
+              "level": "mid",
+              "roles": ["Senior Backend Developer", "Tech Lead"],
+              "salary": "$110,000 - $160,000",
+              "yearsExperience": "3-5 years",
+              "keyResponsibilities": [
+                "Design and implement microservices architecture",
+                "Lead backend team and conduct code reviews",
+                "Optimize system performance and scalability",
+                "Ensure security and data integrity"
+              ],
+              "requiredSkills": ["System Design", "Microservices", "Caching Strategies", "Database Optimization", "AWS/Cloud", "TypeScript"],
+              "topicsToPrioritize": ["Deployment & DevOps", "System Design", "Security Best Practices"],
+              "pathToNext": "Specialize in DevOps/Infrastructure or move toward architect roles"
+            },
+            {
+              "level": "senior",
+              "roles": ["Backend Architect", "Engineering Director"],
+              "salary": "$160,000 - $280,000+",
+              "yearsExperience": "6+ years",
+              "keyResponsibilities": [
+                "Define backend architecture and technology strategy",
+                "Lead large engineering teams and establish best practices",
+                "Make critical infrastructure and scalability decisions",
+                "Mentor architects and guide technical direction"
+              ],
+              "requiredSkills": ["Architecture Design", "Leadership", "DevOps Mastery", "Strategic Planning", "Cost Optimization", "Security"],
+              "topicsToPrioritize": ["Advanced System Design", "Infrastructure as Code", "Team Leadership"],
+              "pathToNext": "Progress to VP Engineering or CTO roles"
+            }
+          ],
+          "topics": [
+            {
+              "id": "nodejs",
+              "name": "Node.js & Express",
+              "duration": "3 weeks",
+              "subtopics": ["Event Loop", "Express.js", "Middleware", "REST APIs", "Error Handling"],
+              "learningOutcomes": ["Build RESTful APIs", "Handle requests/responses", "Implement authentication"],
+              "practicalTasks": [
+                "Build complete REST API from scratch",
+                "Implement JWT authentication",
+                "Create blog backend with CRUD operations"
+              ]
+            },
+            {
+              "id": "databases",
+              "name": "Databases & ORMs",
+              "duration": "2 weeks",
+              "subtopics": ["SQL Fundamentals", "NoSQL vs SQL", "MongoDB", "Prisma ORM", "Database Design"],
+              "learningOutcomes": ["Design database schemas", "Write complex queries", "Use ORMs effectively"],
+              "practicalTasks": [
+                "Design and build normalized database",
+                "Create data migration scripts",
+                "Optimize database queries for performance"
+              ]
+            },
+            {
+              "id": "deployment",
+              "name": "Deployment & DevOps",
+              "duration": "2 weeks",
+              "subtopics": ["Docker", "CI/CD Pipelines", "Cloud Platforms", "Monitoring", "Security"],
+              "learningOutcomes": ["Deploy applications to production", "Set up CI/CD", "Monitor application health"],
+              "practicalTasks": [
+                "Containerize full-stack application",
+                "Set up GitHub Actions pipeline",
+                "Deploy to cloud (AWS/Heroku)"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-science",
+      "name": "Data Science & Analytics",
+      "description": "Extract insights from data using statistics and ML",
+      "duration": "14-18 weeks",
+      "level": "Intermediate to Advanced",
+      "globalStandards": ["CRISP-DM", "ISO/IEC 27001", "GDPR Compliance"],
+      "subjects": [
+        {
+          "id": "python-data",
+          "name": "Python for Data Science",
+          "description": "Core programming for data analysis",
+          "color": "#f59e0b",
+          "careerRoles": ["Data Analyst", "Data Scientist", "ML Engineer"],
+          "averageSalary": "$80k-$160k",
+          "jobMarket": "Rapidly growing",
+          "careerPathways": [
+            {
+              "level": "junior",
+              "roles": ["Data Analyst", "Junior Data Scientist"],
+              "salary": "$80,000 - $110,000",
+              "yearsExperience": "0-2 years",
+              "keyResponsibilities": [
+                "Analyze datasets and create visualizations",
+                "Build basic statistical models and reports",
+                "Clean and prepare data for analysis",
+                "Present findings to stakeholders"
+              ],
+              "requiredSkills": ["Python", "Pandas", "SQL", "Matplotlib", "Statistics", "Excel"],
+              "topicsToPrioritize": ["Python Fundamentals", "Data Visualization", "SQL & Databases"],
+              "pathToNext": "Develop advanced statistics and machine learning expertise, learn data engineering"
+            },
+            {
+              "level": "mid",
+              "roles": ["Senior Data Scientist", "ML Engineer"],
+              "salary": "$130,000 - $190,000",
+              "yearsExperience": "3-5 years",
+              "keyResponsibilities": [
+                "Design and implement machine learning models",
+                "Optimize model performance and accuracy",
+                "Lead data science projects from conception to deployment",
+                "Mentor junior data scientists"
+              ],
+              "requiredSkills": ["Advanced ML", "Deep Learning", "PyTorch/TensorFlow", "Model Optimization", "Cloud ML", "Communication"],
+              "topicsToPrioritize": ["Machine Learning", "Deep Learning", "Advanced Statistics"],
+              "pathToNext": "Move to Data Engineering, MLOps, or specialize in specific domains (NLP, Computer Vision)"
+            },
+            {
+              "level": "senior",
+              "roles": ["Lead Data Scientist", "Data Science Director"],
+              "salary": "$190,000 - $300,000+",
+              "yearsExperience": "6+ years",
+              "keyResponsibilities": [
+                "Define data science strategy and roadmap",
+                "Lead cross-functional teams and drive innovation",
+                "Make architectural decisions for ML systems",
+                "Shape organization's AI/ML capabilities"
+              ],
+              "requiredSkills": ["Strategic Leadership", "System Design", "Advanced ML Architecture", "Product Thinking", "Team Building", "Domain Expertise"],
+              "topicsToPrioritize": ["AI/ML Architecture", "Leadership Skills", "Product Strategy"],
+              "pathToNext": "Progress to VP/Director of AI or Chief Data Officer roles"
+            }
+          ],
+          "topics": [
+            {
+              "id": "pandas-numpy",
+              "name": "Data Manipulation with Pandas & NumPy",
+              "duration": "2 weeks",
+              "subtopics": ["DataFrames", "Data Cleaning", "Aggregation", "Merging Datasets", "Vectorization"],
+              "learningOutcomes": ["Clean and transform data", "Handle missing values", "Perform complex aggregations"],
+              "practicalTasks": [
+                "Clean real-world messy dataset",
+                "Create data pipelines",
+                "Analyze e-commerce dataset"
+              ]
+            },
+            {
+              "id": "statistics",
+              "name": "Statistics & Probability",
+              "duration": "2 weeks",
+              "subtopics": ["Descriptive Statistics", "Hypothesis Testing", "Distributions", "Correlation"],
+              "learningOutcomes": ["Understand statistical concepts", "Perform hypothesis tests", "Interpret p-values"],
+              "practicalTasks": [
+                "Conduct A/B testing analysis",
+                "Perform statistical hypothesis tests",
+                "Create statistical visualizations"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "globalStandardsReference": {
+    "ISO/IEC 27001": "Information Security Management - International standard for data protection",
+    "W3C": "World Wide Web Consortium - Web standards and best practices",
+    "WCAG": "Web Content Accessibility Guidelines - Making web accessible to everyone",
+    "ABET": "Accreditation Board for Engineering and Technology - Engineering education standards",
+    "CRISP-DM": "Cross Industry Standard Process for Data Mining - Best practices in data science",
+    "GDPR": "General Data Protection Regulation - EU data privacy standards",
+    "Bologna": "Bologna Process - European Higher Education standards"
+  },
+  "careerpathways": [
+    {
+      "subject": "Full-Stack Web Development",
+      "junior": { "title": "Junior Frontend/Backend Developer", "skills": ["HTML/CSS", "JavaScript", "Node.js", "SQL"], "avgSalary": "$50k-70k" },
+      "mid": { "title": "Full-Stack Developer", "skills": ["React/Vue", "Node.js", "Databases", "APIs", "Testing"], "avgSalary": "$80k-120k" },
+      "senior": { "title": "Tech Lead / Architect", "skills": ["System Design", "DevOps", "Mentoring", "Performance"], "avgSalary": "$130k-200k+" }
+    }
+  ]
+}

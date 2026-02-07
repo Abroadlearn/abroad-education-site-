@@ -1,0 +1,37 @@
+---
+// src/pages/blog/blog-post-3.astro
+import MainLayout from '@/layouts/MainLayout.astro';
+---
+
+<MainLayout title="IELTS vs TOEFL: Complete Comparison" description="Compare IELTS and TOEFL: differences, difficulty, which universities accept each, and which test you should take.">
+    <article class="blog-post">
+        <header><h1>IELTS vs TOEFL: Which Test Should You Take?</h1></header>
+        <section>
+            <p>Both IELTS and TOEFL are widely accepted English language tests for international students. Here's how they compare.</p>
+            <table class="comparison">
+                <tr><th>Feature</th><th>IELTS</th><th>TOEFL</th></tr>
+                <tr><td>Format</td><td>Written and Spoken</td><td>Computer-based</td></tr>
+                <tr><td>Duration</td><td>2 hours 45 minutes</td><td>3 hours</td></tr>
+                <tr><td>Cost</td><td>$215-235</td><td>$205-245</td></tr>
+                <tr><td>Validity</td><td>2 years</td><td>2 years</td></tr>
+                <tr><td>Score Range</td><td>0-9</td><td>0-120</td></tr>
+            </table>
+            <h2>Speaking Component</h2>
+            <p>IELTS: Face-to-face with examiner (genuine interaction). TOEFL: Recorded responses to computer (less personal but no examiner bias).</p>
+            <h2>Which Should You Choose?</h2>
+            <p>Choose IELTS if you prefer face-to-face interaction. Choose TOEFL if you're more comfortable with technology. Both are equally accepted globally.</p>
+        </section>
+    </article>
+</MainLayout>
+
+<style>
+    .blog-post { max-width: 750px; margin: 60px auto 0; padding: 40px 0; }
+    header { text-align: center; margin-bottom: 40px; padding-bottom: 40px; border-bottom: 2px solid #e2e8f0; }
+    h1 { font-size: 36px; font-weight: 800; }
+    section { font-size: 15px; line-height: 1.8; color: #333; }
+    p { margin: 16px 0; }
+    h2 { font-size: 24px; font-weight: 700; margin: 32px 0 16px; }
+    .comparison { width: 100%; border-collapse: collapse; margin: 24px 0; }
+    .comparison th, .comparison td { padding: 12px; text-align: left; border: 1px solid #e2e8f0; }
+    .comparison th { background: linear-gradient(135deg, #6366f1, #ec4899); color: white; }
+</style>

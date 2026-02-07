@@ -1,0 +1,19 @@
+---
+// simple redirect page to the canonical path
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content="0; url=/career-paths" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting…</title>
+    <style>body{background:#000;color:#ebe7df;font-family:Segoe UI, Tahoma, sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}</style>
+  </head>
+  <body>
+    <div>
+      <p>Redirecting to <a href="/career-paths" style="color:#7ab8e8">/career-paths</a> — if you are not redirected, click the link.</p>
+    </div>
+    <script>location.replace('/career-paths');</script>
+  </body>
+</html>
